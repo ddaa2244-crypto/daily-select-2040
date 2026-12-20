@@ -1,0 +1,54 @@
+# daily-select-2040 · 오늘의 선택 2040 (통로 7 · 웹 큐레이션 허브)
+
+2040 여성(20~40대)을 위한 한국어 주간 생활 큐레이션 랜딩페이지입니다.
+기존 `blue-ocean-tools` 저장소·도메인·디자인·추적과 **완전히 분리**된 신규 GitHub Pages 사이트입니다.
+
+## 현재 상태 (2026-12-20)
+- 로컬 완성 + Playwright 검증 39개 항목 ALL PASS
+- **아직 GitHub 저장소 생성/푸시 안 함** (형욱님/메인 에이전트 승인 대기)
+- 쿠팡 파트너스 링크는 `AF1108222` 슬롯 20개로 **자리만** 잡아 둠 (`data-coupang-slot="beauty-01" … "gift-04"`)
+
+## 파일
+| 파일 | 설명 |
+|---|---|
+| `index.html` | 랜딩페이지 본체 (전체 20픽 · 5카테고리 필터 · 시즌 캘린더 · 대가성 고지) |
+| `og-cover.png` | 1200×630 OG/대표 이미지 |
+| `robots.txt` | 검색 로봇 허용 + 사이트맵 |
+| `sitemap.xml` | 단일 URL 사이트맵 (주간 갱신) |
+
+## 배포 정보 (메인 에이전트가 실행)
+- 저장소: `ddaa2244-crypto/daily-select-2040` (public)
+- 소스 경로: `work/women-coupang-10ch/hub/` → 저장소 **루트**
+- GitHub Pages: `main` 브랜치 `/` (root)
+- 최종 주소: `https://ddaa2244-crypto.github.io/daily-select-2040/`
+
+```bash
+cd /workspace/work/women-coupang-10ch/hub
+git init -b main
+git add .
+git commit -m "Init daily-select-2040 hub (2040 women Korean curation)"
+gh repo create ddaa2244-crypto/daily-select-2040 --public --source=. --remote=origin --push
+gh api -X POST repos/ddaa2244-crypto/daily-select-2040/pages \
+  -f "source[branch]=main" -f "source[path]=/"
+```
+
+배포 후: Google Search Console·네이버 서치어드바이저에 `sitemap.xml` 제출(새 계정/새 속성만 사용).
+공개 직후 `curl -I https://ddaa2244-crypto.github.io/daily-select-2040/`로 200 확인.
+
+## 쿠팡 파트너스 링크 교체 방법
+`index.html` 상단 주석 참고. 각 카드의 `<a class="pick-cta" …>` 에서
+1. `href` 에 쿠팡 파트너스에서 발급한 단축 링크(`https://link.coupang.com/a/XXXX`) 입력
+2. `data-link-ready="1"` 로 변경
+
+지금은 `href="#"`, `data-link-ready="0"` 이라 클릭하면 "링크를 준비하고 있어요" 토스트만 뜹니다.
+
+## 주간 갱신 규칙
+- 매주 월요일 오전: 부하1이 `picks` 20개(5카테고리 × 4) 초안 → 비씨야가 스펙·표현·대가성 고지·링크 검수 → `index.html` 카드 교체 → 푸시.
+- 카드마다 아래 문장이 **그대로** 들어가야 합니다:
+  `이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`
+- 상단 고지 바(`.notice-bar`)와 푸터(`.footer-legal`)에도 같은 문장이 있습니다.
+
+## 검증 기록
+- `../screenshots/verify-report.json` (39 checks ALL PASS)
+- `../screenshots/hub-desktop-1440-full.png`, `hub-mobile-390-full.png`, `hub-mobile-390-filter-beauty.png` 등
+- 검증 스크립트: `../_build/verify_hub.py` (Chromium은 `LD_LIBRARY_PATH=/workspace/.tmp/libs/usr/lib/x86_64-linux-gnu` 필요)
