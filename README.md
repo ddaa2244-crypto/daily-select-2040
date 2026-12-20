@@ -5,7 +5,7 @@
 
 ## 현재 상태 (2026-12-20)
 - 로컬 완성 + Playwright 검증 39개 항목 ALL PASS
-- **아직 GitHub 저장소 생성/푸시 안 함** (형욱님/메인 에이전트 승인 대기)
+- **GitHub Pages 라이브 완료**: https://ddaa2244-crypto.github.io/daily-select-2040/ (HTTP 200, `main` / root)
 - 쿠팡 파트너스 링크는 `AF1108222` 슬롯 20개로 **자리만** 잡아 둠 (`data-coupang-slot="beauty-01" … "gift-04"`)
 
 ## 파일
