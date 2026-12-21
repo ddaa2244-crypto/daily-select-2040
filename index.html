@@ -265,6 +265,82 @@
   }
   .toast.is-on{opacity:1; visibility:visible; transform:translate(-50%, 0)}
 
+  /* 과월호 아카이브 */
+  .archive{padding:8px 0 64px}
+  .archive .section-head{margin-bottom:22px}
+  .archive-tabs{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; margin:0 -2px 16px; scrollbar-width:thin}
+  .arch-tab{
+    display:inline-flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:52px; padding:9px 16px;
+    border:1px solid var(--line-2); border-radius:14px; background:rgba(255,253,248,.55); cursor:pointer;
+    text-align:left; white-space:nowrap;
+    transition:background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .arch-tab:hover{background:var(--card); border-color:var(--ink-2)}
+  .arch-tab.is-active{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+  .arch-tab-vol{font-family:var(--serif); font-size:16px; font-weight:600; letter-spacing:.02em; line-height:1.25}
+  .arch-tab-meta{font-size:11.5px; color:var(--ink-3); font-weight:500; letter-spacing:0}
+  .arch-tab.is-active .arch-tab-meta{color:#d9c9b9}
+  .arch-tab-meta em{font-style:normal; font-size:10.5px; font-weight:700; padding:1px 6px; margin-left:4px; border-radius:999px; background:var(--wine); color:#fff8ef}
+  .arch-panel{
+    background:var(--card); border:1px solid var(--line); border-radius:calc(var(--radius) + 4px);
+    padding:26px 26px 24px; box-shadow:0 22px 44px -38px rgba(60,40,25,.4);
+  }
+  .arch-masthead{
+    display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 28px; align-items:end;
+    padding-bottom:20px; margin-bottom:8px; border-bottom:3px double var(--line-2);
+  }
+  .arch-vol{
+    margin:0; font-family:var(--serif); font-size:clamp(34px, 5vw, 54px); font-weight:600;
+    line-height:1; letter-spacing:-.02em; color:var(--wine); white-space:nowrap;
+  }
+  .arch-now{
+    display:inline-block; vertical-align:middle; margin-left:8px; padding:3px 9px; border-radius:999px;
+    background:var(--wine-tint); color:var(--wine-deep); font-family:var(--sans); font-size:11px; font-weight:700; letter-spacing:0;
+  }
+  .arch-period{margin:0 0 6px; font-size:12.5px; font-weight:600; color:var(--ink-3); letter-spacing:.02em}
+  .arch-theme{margin:0 0 8px; font-family:var(--serif); font-size:clamp(19px, 2vw, 24px); font-weight:600; line-height:1.4; letter-spacing:-.02em}
+  .arch-desc{margin:0 0 12px; font-size:13.5px; line-height:1.7; color:var(--ink-2); max-width:760px}
+  .arch-stats{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0}
+  .arch-stats li{padding:3px 10px; border-radius:999px; background:var(--paper-2); font-size:11.5px; font-weight:600; color:var(--ink-2)}
+  .arch-stats b{color:var(--wine); font-weight:800; margin-left:2px}
+  .arch-group{border-top:1px solid var(--line)}
+  .arch-group summary{
+    display:flex; align-items:center; gap:10px; min-height:52px; padding:8px 2px; cursor:pointer;
+    list-style:none; font-size:14.5px; font-weight:700; color:var(--ink);
+  }
+  .arch-group summary::-webkit-details-marker{display:none}
+  .arch-group summary::after{content:"+"; margin-left:auto; font-family:var(--serif); font-size:20px; font-weight:500; color:var(--wine); line-height:1}
+  .arch-group[open] summary::after{content:"–"}
+  .arch-group summary:hover .arch-group-name{color:var(--wine-deep)}
+  .arch-group-name{letter-spacing:-.01em}
+  .arch-group summary .cat{min-height:22px; padding:2px 9px; font-size:11px}
+  .arch-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:10px; padding:2px 0 16px}
+  .arch-item{
+    display:flex; gap:12px; align-items:stretch; min-width:0; padding:12px;
+    border:1px solid var(--line); border-radius:14px; background:var(--paper); text-decoration:none;
+    transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+  }
+  .arch-item:hover{border-color:var(--line-2); background:#fff; transform:translateY(-2px); box-shadow:0 14px 24px -20px rgba(60,40,25,.45)}
+  .arch-item:active{transform:translateY(0)}
+  .arch-thumb{margin:0; flex:0 0 76px; width:76px; height:76px; border-radius:10px; overflow:hidden; background:#fff; border:1px solid var(--line)}
+  .arch-thumb img{display:block; width:100%; height:100%; object-fit:contain; padding:5px}
+  .arch-body{display:flex; flex-direction:column; min-width:0; flex:1; gap:3px}
+  .arch-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .arch-rank{font-family:var(--serif); font-size:15px; font-weight:500; color:var(--wine); letter-spacing:.02em; line-height:1.2}
+  .arch-flag{font-size:10.5px; font-weight:700; color:var(--wine-deep); letter-spacing:.01em}
+  .arch-title{
+    font-size:14px; font-weight:700; line-height:1.42; letter-spacing:-.01em; color:var(--ink);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+  .arch-price{font-size:12px; color:var(--ink-3); line-height:1.4; letter-spacing:-.01em}
+  .arch-price b{font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.02em; margin-right:4px}
+  .arch-price .was{text-decoration:line-through}
+  .arch-price .off{color:var(--wine); font-weight:700; margin-left:4px}
+  .arch-cta{margin-top:auto; padding-top:4px; font-size:12px; font-weight:700; color:var(--wine-deep); letter-spacing:-.01em}
+  .arch-cta span{display:inline-block; transition:transform .15s ease}
+  .arch-item:hover .arch-cta span{transform:translateX(3px)}
+  .archive-noscript{margin:8px 0 0; font-size:13.5px; color:var(--ink-3)}
+
   .pick.enter{animation:enter .26s ease both}
   @keyframes enter{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
   @media (prefers-reduced-motion:reduce){
@@ -295,6 +371,12 @@
     .season-list{grid-template-columns:1fr}
     .footer-inner{flex-direction:column; gap:14px}
     .footer-legal{flex-direction:column; gap:6px}
+    .archive{padding:6px 0 46px}
+    .arch-panel{padding:20px 16px 18px; border-radius:var(--radius)}
+    .arch-masthead{grid-template-columns:1fr; gap:12px; align-items:start; padding-bottom:16px; margin-bottom:4px}
+    .arch-vol{font-size:38px}
+    .arch-item{padding:10px; gap:10px}
+    .arch-thumb{flex-basis:68px; width:68px; height:68px}
   }
 </style>
 </head>
@@ -306,9 +388,13 @@
   - 2026-12-21 쿠팡 파트너스 상품 링크 생성 페이지에서 20종 모두 발급·연결 완료
   - 파트너스 ID: AF1108222 · 채널 아이디(Sub ID): dailyhub2040
   - 각 카드 <a class="pick-cta" href="https://link.coupang.com/a/XXXX" ... data-link-ready="1">
-  - 상품명·가격은 2026-12-21 12시경 쿠팡 기준. 가격·할인은 바뀔 수 있음.
+  - 2026-12-21 VOL. 01 25선 = 기존 20선 + 인스타그램 캐러셀 SET 1·2에서 소개한 신규 5선(beauty-05, home-05~08).
+  - 상품명·가격은 2026-12-21 쿠팡 기준. 가격·할인은 바뀔 수 있음.
   - 주간 갱신 시 발급 링크·상품명·가격·한 줄 코멘트를 함께 교체할 것.
   - 상품 사진: 쿠팡 파트너스 상품 검색 썸네일(쿠팡 이미지 CDN)을 560x560 JPEG로 저장한 로컬 파일 assets/products/{slot}.jpg (외부 핫링크 아님). 주간 갱신 시 사진도 함께 교체할 것.
+  - 과월호 아카이브: 아래 <script id="issueArchiveData" type="application/json"> 의 issues 배열이 데이터 소스다.
+    새 호 발행 시 (1) 이번 주 picks 카드를 지난 호 items로 옮겨 적고 (2) 새 호를 issues에 추가하고 current를 바꾸고 (3) 위 picks 그리드를 새 호로 교체한다.
+    아카이브 탭·카드·링크는 모두 이 JSON에서 렌더된다 (link.coupang.com 링크 → coupang_click 자동 추적).
 -->
 
 <div class="notice-bar" role="note">
@@ -323,6 +409,7 @@
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="#picks">이번 주 픽</a>
+      <a href="#archive">과월호 아카이브</a>
       <a href="#calendar">시즌 캘린더</a>
       <a href="#how">고르는 기준</a>
     </nav>
@@ -333,15 +420,15 @@
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">2026년 12월 넷째 주 · 매주 월요일 업데이트</p>
+        <p class="eyebrow">VOL. 01 · 2026년 12월 넷째 주 · 매주 월요일 업데이트</p>
         <h1 id="heroTitle">20~40대 여성의 하루를<br><em>조금 더 편하게</em><br>만드는 작은 선택들</h1>
         <p class="lede">살림, 뷰티, 홈카페, 웰니스, 선물. 찾아보기 번거로운 아이템을 한곳에 모았습니다. 가격보다 ‘왜 이걸 골랐는지’를 먼저 적었습니다.</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#picks">이번 주 20선 보기</a>
-          <a class="btn-ghost" href="#calendar">시즌 캘린더</a>
+          <a class="btn-primary" href="#picks">이번 주 25선 보기</a>
+          <a class="btn-ghost" href="#archive">과월호 아카이브</a>
         </div>
         <dl class="hero-stats">
-          <div><dt>이번 주 선정</dt><dd>20개</dd></div>
+          <div><dt>이번 주 선정</dt><dd>25개</dd></div>
           <div><dt>카테고리</dt><dd>5개</dd></div>
           <div><dt>고르는 기준</dt><dd>스펙·후기 공통점</dd></div>
         </dl>
@@ -362,19 +449,19 @@
   <section class="picks" id="picks" aria-labelledby="picksTitle">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="picksTitle">이번 주의 선택 <span class="count">20</span></h2>
-        <p>필터를 눌러 관심 카테고리만 볼 수 있어요. 가격은 2026년 12월 21일 쿠팡 기준이며, 할인율·가격은 바뀔 수 있어요.</p>
+        <h2 id="picksTitle">이번 주의 선택 <span class="count">25</span></h2>
+        <p>필터를 눌러 관심 카테고리만 볼 수 있어요. 인스타그램에서 소개한 신규 5선을 더한 25선이며, 가격은 2026년 12월 21일 쿠팡 기준이에요. 할인율·가격은 바뀔 수 있어요.</p>
       </div>
 
       <div class="filters" role="group" aria-label="카테고리 필터">
-        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">전체 <span>20</span></button>
-        <button type="button" class="filter" data-filter="beauty" aria-pressed="false">뷰티 <span>4</span></button>
-        <button type="button" class="filter" data-filter="home" aria-pressed="false">살림·주방 <span>4</span></button>
+        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">전체 <span>25</span></button>
+        <button type="button" class="filter" data-filter="beauty" aria-pressed="false">뷰티 <span>5</span></button>
+        <button type="button" class="filter" data-filter="home" aria-pressed="false">살림·주방 <span>8</span></button>
         <button type="button" class="filter" data-filter="cafe" aria-pressed="false">홈카페·가전 <span>4</span></button>
         <button type="button" class="filter" data-filter="wellness" aria-pressed="false">웰니스 <span>4</span></button>
         <button type="button" class="filter" data-filter="gift" aria-pressed="false">선물 <span>4</span></button>
       </div>
-      <p class="sr-only" id="filterStatus" aria-live="polite">20개 아이템을 표시 중</p>
+      <p class="sr-only" id="filterStatus" aria-live="polite">25개 아이템을 표시 중</p>
 
       <div class="grid" id="pickGrid">
 
@@ -424,9 +511,21 @@
           <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </article>
 
+        <article class="pick" data-cat="beauty">
+          <div class="pick-top"><span class="cat cat-beauty">뷰티</span><span class="rank">05</span></div>
+          <figure class="pick-thumb"><img src="assets/products/beauty-05.jpg" alt="닥터브이에스 세라마이드 판테놀 고보습 바디로션 대용량, 1개, 580ml" width="560" height="560" loading="lazy" decoding="async"></figure>
+          <p class="pick-flag">인스타그램 SET 2에서 소개</p>
+          <h3>닥터브이에스 세라마이드 판테놀 바디로션 대용량 580ml</h3>
+          <p class="pick-price"><span class="price-now">14,000원</span><span class="price-was">34,000원</span><span class="price-off">58%</span><span class="price-badge">무료배송</span></p>
+          <p class="reason">샤워 후 건조한 팔·종아리에 바르는 고보습 바디로션이에요. 세라마이드와 판테놀을 담은 580ml 대용량이라 온 가족이 겨울 내내 쓰기 좋고, 실리콘 프리 제형이에요.</p>
+          <ul class="tags"><li>#바디로션</li><li>#판테놀</li><li>#대용량</li></ul>
+          <a class="pick-cta" href="https://link.coupang.com/a/jEJvDUP87o" target="_blank" rel="nofollow sponsored noopener" data-coupang-slot="beauty-05" data-partner-id="AF1108222" data-link-ready="1">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
+          <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </article>
+
         <!-- 살림·주방 -->
         <article class="pick" data-cat="home">
-          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">05</span></div>
+          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">06</span></div>
           <figure class="pick-thumb"><img src="assets/products/home-01.jpg" alt="코멧 홈 오코텍스 인증을 받은 호텔 수건 150g 30수 코마사, 다크그레이, 10개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>코멧 홈 호텔 수건 150g 30수 코마사 10개 (다크그레이)</h3>
           <p class="pick-price"><span class="price-now">23,490원</span><span class="price-was">38,000원</span><span class="price-off">38%</span><span class="price-badge">로켓배송</span></p>
@@ -437,7 +536,7 @@
         </article>
 
         <article class="pick" data-cat="home">
-          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">06</span></div>
+          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">07</span></div>
           <figure class="pick-thumb"><img src="assets/products/home-02.jpg" alt="코멧 국내생산 BPA FREE 밀폐용기 10조 세트, 1세트, 400ml 2개+600ml 4개+900ml 2개+1300ml 2개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>코멧 국내생산 BPA FREE 밀폐용기 10조 세트</h3>
           <p class="pick-price"><span class="price-now">22,990원</span><span class="price-was">34,270원</span><span class="price-off">32%</span><span class="price-badge">로켓배송</span></p>
@@ -448,7 +547,7 @@
         </article>
 
         <article class="pick" data-cat="home">
-          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">07</span></div>
+          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">08</span></div>
           <figure class="pick-thumb"><img src="assets/products/home-03.jpg" alt="헤리터 메르디안 주방매트, 데이라잇, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>헤리터 메르디안 주방매트 (데이라잇)</h3>
           <p class="pick-price"><span class="price-now">57,200원</span><span class="price-badge">로켓배송</span></p>
@@ -459,7 +558,7 @@
         </article>
 
         <article class="pick" data-cat="home">
-          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">08</span></div>
+          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">09</span></div>
           <figure class="pick-thumb"><img src="assets/products/home-04.jpg" alt="DASH 워터팝 물때 클리너, 750ml, 2개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>DASH 워터팝 물때 클리너 750ml x 2개</h3>
           <p class="pick-price"><span class="price-now">14,500원</span><span class="price-was">28,400원</span><span class="price-off">48%</span><span class="price-badge">로켓배송</span></p>
@@ -469,9 +568,57 @@
           <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
         </article>
 
+        <article class="pick" data-cat="home">
+          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">10</span></div>
+          <figure class="pick-thumb"><img src="assets/products/home-05.jpg" alt="프롬루시 양념통 화장품 정리 다용도 회전 트레이 2단 대형, 투명, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
+          <p class="pick-flag">인스타그램 SET 1에서 소개</p>
+          <h3>프롬루시 2단 회전식 양념 선반 (투명 대형)</h3>
+          <p class="pick-price"><span class="price-now">15,900원</span><span class="price-was">42,000원</span><span class="price-off">62%</span><span class="price-badge">무료배송</span></p>
+          <p class="reason">싱크대 구석이나 냉장고 옆 좁은 자리에서 돌려 꺼내 쓰는 2단 회전 트레이예요. 양념통은 물론 화장품·영양제까지 한 바퀴 돌려 찾기 좋고, 42,000원짜리가 62% 내려 15,900원이에요.</p>
+          <ul class="tags"><li>#주방수납</li><li>#회전트레이</li><li>#양념정리</li></ul>
+          <a class="pick-cta" href="https://link.coupang.com/a/jEJqCjmjg4" target="_blank" rel="nofollow sponsored noopener" data-coupang-slot="home-05" data-partner-id="AF1108222" data-link-ready="1">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
+          <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </article>
+
+        <article class="pick" data-cat="home">
+          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">11</span></div>
+          <figure class="pick-thumb"><img src="assets/products/home-06.jpg" alt="리치덕 안떨어지는 초강력 무타공 욕실코너선반 2단 녹방지, 1세트, 실버" width="560" height="560" loading="lazy" decoding="async"></figure>
+          <p class="pick-flag">인스타그램 SET 1에서 소개</p>
+          <h3>리치덕 초강력 무타공 욕실 코너선반 2단 (실버)</h3>
+          <p class="pick-price"><span class="price-now">8,900원</span><span class="price-was">61,900원</span><span class="price-off">85%</span><span class="price-badge">무료배송</span></p>
+          <p class="reason">드릴 없이 붙여 쓰는 모서리형 욕실 선반이에요. 2단이라 샴푸·린스·바디워시를 층별로 올려 두기 좋고, 녹 방지 스테인리스라 물기 많은 욕실에 놓기 좋아요. 61,900원짜리가 85% 내려 8,900원이에요.</p>
+          <ul class="tags"><li>#욕실수납</li><li>#무타공</li><li>#코너선반</li></ul>
+          <a class="pick-cta" href="https://link.coupang.com/a/jEJrUeTsS4" target="_blank" rel="nofollow sponsored noopener" data-coupang-slot="home-06" data-partner-id="AF1108222" data-link-ready="1">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
+          <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </article>
+
+        <article class="pick" data-cat="home">
+          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">12</span></div>
+          <figure class="pick-thumb"><img src="assets/products/home-07.jpg" alt="해피니즈 싱크대 스텐 배수구망 + 커버 세트, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
+          <p class="pick-flag">인스타그램 SET 1에서 소개</p>
+          <h3>해피니즈 싱크대 스텐 배수구망 + 커버 세트</h3>
+          <p class="pick-price"><span class="price-now">13,900원</span><span class="price-badge">무료배송</span></p>
+          <p class="reason">싱크대 배수구에 끼워 음식물을 거르는 스테인리스 거름망과 커버 세트예요. 매일 물이 닿는 부품이라 스텐 소재가 좋고, 커버까지 세트라 한 번에 바꾸기 좋아요.</p>
+          <ul class="tags"><li>#싱크대</li><li>#배수구망</li><li>#주방용품</li></ul>
+          <a class="pick-cta" href="https://link.coupang.com/a/jEJs3LwD00" target="_blank" rel="nofollow sponsored noopener" data-coupang-slot="home-07" data-partner-id="AF1108222" data-link-ready="1">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
+          <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </article>
+
+        <article class="pick" data-cat="home">
+          <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">13</span></div>
+          <figure class="pick-thumb"><img src="assets/products/home-08.jpg" alt="HOMEY NEST 다용도 주방 슬라이딩 바구니 선반 HN-C14, 1개, 화이트" width="560" height="560" loading="lazy" decoding="async"></figure>
+          <p class="pick-flag">인스타그램 SET 1에서 소개</p>
+          <h3>HOMEY NEST 주방 슬라이딩 바구니 선반 HN-C14 (화이트)</h3>
+          <p class="pick-price"><span class="price-now">25,900원</span><span class="price-was">37,900원</span><span class="price-off">31%</span><span class="price-badge">무료배송</span></p>
+          <p class="reason">커피머신·오븐·전자레인지를 올려 두고 아래 바구니를 슬라이딩으로 당겨 꺼내 쓰는 2단 선반이에요. 좁은 주방 조리대 공간을 위아래로 나눠 쓰기 좋고, 화이트 프레임에 원목 상판이라 홈카페 느낌도 나요.</p>
+          <ul class="tags"><li>#주방정리</li><li>#슬라이딩선반</li><li>#홈카페</li></ul>
+          <a class="pick-cta" href="https://link.coupang.com/a/jEJulIdWPQ" target="_blank" rel="nofollow sponsored noopener" data-coupang-slot="home-08" data-partner-id="AF1108222" data-link-ready="1">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
+          <p class="pick-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        </article>
+
         <!-- 홈카페·가전 -->
         <article class="pick" data-cat="cafe">
-          <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">09</span></div>
+          <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">14</span></div>
           <figure class="pick-thumb"><img src="assets/products/cafe-01.jpg" alt="테팔 디스플레이 디지털 전기포트, KO8528KR" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>테팔 디스플레이 디지털 전기포트 KO8528KR</h3>
           <p class="pick-price"><span class="price-now">41,500원</span><span class="price-was">119,000원</span><span class="price-off">65%</span><span class="price-badge">로켓배송</span></p>
@@ -482,7 +629,7 @@
         </article>
 
         <article class="pick is-featured" data-cat="cafe">
-          <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">10</span></div>
+          <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">15</span></div>
           <figure class="pick-thumb"><img src="assets/products/cafe-02.jpg" alt="오아 듀얼미스트 미니 휴대용 초음파 탁상용 무선가습기, oa-hm048, 화이트" width="560" height="560" loading="lazy" decoding="async"></figure>
           <p class="pick-flag">이번 주 편집장 픽</p>
           <h3>오아 듀얼미스트 미니 무선가습기 oa-hm048 (화이트)</h3>
@@ -494,7 +641,7 @@
         </article>
 
         <article class="pick" data-cat="cafe">
-          <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">11</span></div>
+          <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">16</span></div>
           <figure class="pick-thumb"><img src="assets/products/cafe-03.jpg" alt="인콕 실리콘 에어프라이어 용기, 크림베이지, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>인콕 실리콘 에어프라이어 용기 (크림베이지)</h3>
           <p class="pick-price"><span class="price-now">14,250원</span><span class="price-badge">로켓배송</span></p>
@@ -505,7 +652,7 @@
         </article>
 
         <article class="pick" data-cat="cafe">
-          <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">12</span></div>
+          <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">17</span></div>
           <figure class="pick-thumb"><img src="assets/products/cafe-04.jpg" alt="코멧 자석 부착형 LED 무드등 3개 + 리모컨, 화이트" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>코멧 자석 부착형 LED 무드등 3개 + 리모컨</h3>
           <p class="pick-price"><span class="price-now">12,520원</span><span class="price-was">12,790원</span><span class="price-off">2%</span><span class="price-badge">로켓배송</span></p>
@@ -517,7 +664,7 @@
 
         <!-- 웰니스 -->
         <article class="pick" data-cat="wellness">
-          <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">13</span></div>
+          <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">18</span></div>
           <figure class="pick-thumb"><img src="assets/products/wellness-01.jpg" alt="락토핏 식물성, 120g, 2개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>락토핏 식물성 유산균 120g x 2개</h3>
           <p class="pick-price"><span class="price-now">19,220원</span><span class="price-was">51,800원</span><span class="price-off">62%</span><span class="price-badge">로켓배송</span></p>
@@ -528,7 +675,7 @@
         </article>
 
         <article class="pick" data-cat="wellness">
-          <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">14</span></div>
+          <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">19</span></div>
           <figure class="pick-thumb"><img src="assets/products/wellness-02.jpg" alt="닥터브라이언 써니업 비타민 D 파인애플맛, 100정, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>닥터브라이언 써니업 비타민 D 100정 (파인애플맛)</h3>
           <p class="pick-price"><span class="price-now">12,900원</span><span class="price-was">25,000원</span><span class="price-off">48%</span><span class="price-badge">로켓배송</span></p>
@@ -539,7 +686,7 @@
         </article>
 
         <article class="pick" data-cat="wellness">
-          <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">15</span></div>
+          <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">20</span></div>
           <figure class="pick-thumb"><img src="assets/products/wellness-03.jpg" alt="호바흐 마그네슘 글리시네이트 250mg 소프트젤, 1개, 120정" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>호바흐 마그네슘 글리시네이트 250mg 120정</h3>
           <p class="pick-price"><span class="price-now">13,840원</span><span class="price-was">17,530원</span><span class="price-off">21%</span><span class="price-badge">쿠팡 글로벌</span></p>
@@ -550,7 +697,7 @@
         </article>
 
         <article class="pick" data-cat="wellness">
-          <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">16</span></div>
+          <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">21</span></div>
           <figure class="pick-thumb"><img src="assets/products/wellness-04.jpg" alt="휴비딕 무선 C타입 수면 온열찜질 아이 마스크, HHE-1, 그레이" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>휴비딕 무선 수면 온열찜질 아이 마스크 HHE-1</h3>
           <p class="pick-price"><span class="price-now">24,900원</span><span class="price-was">39,900원</span><span class="price-off">37%</span><span class="price-badge">로켓배송</span></p>
@@ -562,7 +709,7 @@
 
         <!-- 선물 -->
         <article class="pick is-featured" data-cat="gift">
-          <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">17</span></div>
+          <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">22</span></div>
           <figure class="pick-thumb"><img src="assets/products/gift-01.jpg" alt="비욘드 핸드크림 30ml x 3종 기프트 세트, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <p class="pick-flag">이번 주 편집장 픽</p>
           <h3>비욘드 핸드크림 30ml x 3종 기프트 세트</h3>
@@ -574,7 +721,7 @@
         </article>
 
         <article class="pick" data-cat="gift">
-          <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">18</span></div>
+          <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">23</span></div>
           <figure class="pick-thumb"><img src="assets/products/gift-02.jpg" alt="개성상인 녹용 홍삼 스틱 + 쇼핑백, 300ml, 1세트" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>개성상인 녹용 홍삼 스틱 + 쇼핑백 300ml</h3>
           <p class="pick-price"><span class="price-now">15,900원</span><span class="price-was">24,900원</span><span class="price-off">36%</span><span class="price-badge">로켓배송</span></p>
@@ -585,7 +732,7 @@
         </article>
 
         <article class="pick" data-cat="gift">
-          <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">19</span></div>
+          <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">24</span></div>
           <figure class="pick-thumb"><img src="assets/products/gift-03.jpg" alt="쿤달 시그니처 퍼퓸 디퓨저 200ml x 2p + 캔들 500g 선물세트, 블랙체리, 베이비파우더" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>쿤달 시그니처 퍼퓸 디퓨저 2p + 캔들 500g 선물세트</h3>
           <p class="pick-price"><span class="price-now">26,870원</span><span class="price-was">31,620원</span><span class="price-off">15%</span><span class="price-badge">로켓배송</span></p>
@@ -596,7 +743,7 @@
         </article>
 
         <article class="pick" data-cat="gift">
-          <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">20</span></div>
+          <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">25</span></div>
           <figure class="pick-thumb"><img src="assets/products/gift-04.jpg" alt="아르디움 2027 먼슬리 13개월 플래너, 고양이의 하루, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>아르디움 2027 먼슬리 13개월 플래너 (고양이의 하루)</h3>
           <p class="pick-price"><span class="price-now">6,860원</span><span class="price-badge">로켓배송</span></p>
@@ -666,7 +813,22 @@
       </div>
     </div>
   </section>
+
+  <!-- 매거진 과월호 아카이브: #issueArchiveData(JSON) → 호수별 탭 + 카테고리 아코디언 카드 -->
+  <section class="archive" id="archive" aria-labelledby="archiveTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="archiveTitle">과월호 아카이브 <span class="count" id="archiveCount">1호</span></h2>
+        <p>지난 호 다시보기 · 호수를 누르면 그 주의 큐레이션이 펼쳐집니다. 매주 월요일 새 호가 쌓여요.</p>
+      </div>
+      <div class="archive-tabs" id="archiveTabs" role="tablist" aria-label="과월호 선택"></div>
+      <div class="archive-panels" id="archivePanels"></div>
+      <noscript><p class="archive-noscript">과월호 아카이브는 자바스크립트를 켜면 보여요. 이번 주 25선은 위 ‘이번 주의 선택’에서 모두 볼 수 있어요.</p></noscript>
+    </div>
+  </section>
+
 </main>
+
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -676,6 +838,7 @@
     </div>
     <nav class="footer-nav" aria-label="바닥글 메뉴">
       <a href="#picks">이번 주 픽</a>
+      <a href="#archive">과월호 아카이브</a>
       <a href="#calendar">시즌 캘린더</a>
       <a href="#how">고르는 기준</a>
       <a href="#top">맨 위로</a>
@@ -688,6 +851,552 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 과월호 아카이브 데이터 · 새 호 발행 시 issues 배열에 이전 호를 옮겨 적고 새 호를 추가한 뒤 current를 바꿉니다 -->
+<script type="application/json" id="issueArchiveData">
+{
+  "updated": "2026-12-21",
+  "current": "vol-01",
+  "issues": [
+    {
+      "id": "vol-01",
+      "vol": "VOL. 01",
+      "period": "2026.12 넷째 주",
+      "dateRange": "2026.12.21 ~ 12.27",
+      "published": "2026-12-21",
+      "theme": "건조한 실내, 연말 선물, 그리고 좁은 주방·욕실 수납 — 25선",
+      "description": "난방 켜둔 실내의 가습·보습 루틴, 포장 걱정 없는 연말 선물, 그리고 인스타그램 SET 1·2에서 먼저 소개한 주방·욕실 수납 신상품 5선을 함께 담았습니다. 시즌이 바뀌어도 지난 호의 픽과 단품 링크는 이 아카이브에 그대로 남아요.",
+      "items": [
+        {
+          "rank": "01",
+          "cat": "beauty",
+          "slot": "beauty-01",
+          "title": "일리윤 세라마이드 아토 집중크림 230ml",
+          "price": "13,300원",
+          "was": "22,900원",
+          "off": "41%",
+          "badge": "로켓배송",
+          "img": "assets/products/beauty-01.jpg",
+          "alt": "일리윤 세라마이드 아토 집중크림, 230ml, 1개",
+          "link": "https://link.coupang.com/a/jExESaTN7c",
+          "featured": true,
+          "flag": "이번 주 편집장 픽",
+          "reason": "난방 켜둔 방에서 얼굴이 당길 때 바르기 좋은 세라마이드 보습 크림이에요. 230ml 큰 용량이 41% 할인돼 13,300원이라 온 가족이 같이 쓰기 좋아요.",
+          "tags": [
+            "#건조 피부",
+            "#장벽 케어",
+            "#겨울 밤 루틴"
+          ]
+        },
+        {
+          "rank": "02",
+          "cat": "beauty",
+          "slot": "beauty-02",
+          "title": "메디힐 데일리 솔루션 마스크팩 3종 세트 (30매)",
+          "price": "21,370원",
+          "was": "45,000원",
+          "off": "52%",
+          "badge": "로켓배송",
+          "img": "assets/products/beauty-02.jpg",
+          "alt": "메디힐 데일리 솔루션 수분 진정 탄력 마스크팩 3종 세트, 30개입, 1개",
+          "link": "https://link.coupang.com/a/jExMg1vCcS",
+          "featured": false,
+          "flag": "",
+          "reason": "모임 전날이나 메이크업 전 급건조할 때 한 장 꺼내 쓰는 마스크팩이에요. 수분·진정·탄력 3종이 30매라 매일 쓰기 좋고, 평점 4.7에 후기도 5만 개 넘어요.",
+          "tags": [
+            "#수부지",
+            "#모임 전날",
+            "#홈케어"
+          ]
+        },
+        {
+          "rank": "03",
+          "cat": "beauty",
+          "slot": "beauty-03",
+          "title": "셀리맥스 어성초 BHA 지우개 필링 패드 60매",
+          "price": "9,000원",
+          "was": "17,000원",
+          "off": "47%",
+          "badge": "로켓배송",
+          "img": "assets/products/beauty-03.jpg",
+          "alt": "셀리맥스 어성초 BHA 지우개 필링 패드 125ml, 60매입, 1개",
+          "link": "https://link.coupang.com/a/jExNB1T7Aa",
+          "featured": false,
+          "flag": "",
+          "reason": "각질이 울퉁불퉁 올라올 때 저녁 루틴에 한 장씩 닦아내는 BHA 패드예요. 어성초가 들어가 자극이 덜한 편이라 민감한 피부도 첫 필링용으로 부담이 적어요.",
+          "tags": [
+            "#피부결",
+            "#어성초",
+            "#저녁 루틴"
+          ]
+        },
+        {
+          "rank": "04",
+          "cat": "beauty",
+          "slot": "beauty-04",
+          "title": "라네즈 립 슬리핑 마스크 EX 베리",
+          "price": "12,100원",
+          "was": "22,000원",
+          "off": "45%",
+          "badge": "로켓배송",
+          "img": "assets/products/beauty-04.jpg",
+          "alt": "라네즈 립 슬리핑 마스크 EX BERRY, 1개입, 1개",
+          "link": "https://link.coupang.com/a/jExOGfWpga",
+          "featured": false,
+          "flag": "",
+          "reason": "자기 전 입술에 두껍게 바르고 자는 라네즈 베리 향 립 마스크예요. 22,000원짜리가 45% 내려 12,100원이고, 향과 제형(단지형/튜브형)은 취향껏 골라 보세요.",
+          "tags": [
+            "#립 케어",
+            "#수면 팩",
+            "#겨울 필수"
+          ]
+        },
+        {
+          "rank": "05",
+          "cat": "beauty",
+          "slot": "beauty-05",
+          "title": "닥터브이에스 세라마이드 판테놀 바디로션 대용량 580ml",
+          "price": "14,000원",
+          "was": "34,000원",
+          "off": "58%",
+          "badge": "무료배송",
+          "img": "assets/products/beauty-05.jpg",
+          "alt": "닥터브이에스 세라마이드 판테놀 고보습 바디로션 대용량, 1개, 580ml",
+          "link": "https://link.coupang.com/a/jEJvDUP87o",
+          "featured": false,
+          "flag": "인스타그램 SET 2에서 소개",
+          "reason": "샤워 후 건조한 팔·종아리에 바르는 고보습 바디로션이에요. 세라마이드와 판테놀을 담은 580ml 대용량이라 온 가족이 겨울 내내 쓰기 좋고, 실리콘 프리 제형이에요.",
+          "tags": [
+            "#바디로션",
+            "#판테놀",
+            "#대용량"
+          ]
+        },
+        {
+          "rank": "06",
+          "cat": "home",
+          "slot": "home-01",
+          "title": "코멧 홈 호텔 수건 150g 30수 코마사 10개 (다크그레이)",
+          "price": "23,490원",
+          "was": "38,000원",
+          "off": "38%",
+          "badge": "로켓배송",
+          "img": "assets/products/home-01.jpg",
+          "alt": "코멧 홈 오코텍스 인증을 받은 호텔 수건 150g 30수 코마사, 다크그레이, 10개",
+          "link": "https://link.coupang.com/a/jExP8GMkpM",
+          "featured": false,
+          "flag": "",
+          "reason": "한 장 150g으로 도톰한 30수 코마사 수건 10장 세트예요. 오코텍스 인증이라 안심되고, 겨울엔 빨래가 늦게 마르니 10장을 돌려 쓰면 여유가 생겨요.",
+          "tags": [
+            "#호텔 수건",
+            "#코마사",
+            "#10장 세트"
+          ]
+        },
+        {
+          "rank": "07",
+          "cat": "home",
+          "slot": "home-02",
+          "title": "코멧 국내생산 BPA FREE 밀폐용기 10조 세트",
+          "price": "22,990원",
+          "was": "34,270원",
+          "off": "32%",
+          "badge": "로켓배송",
+          "img": "assets/products/home-02.jpg",
+          "alt": "코멧 국내생산 BPA FREE 밀폐용기 10조 세트, 1세트, 400ml 2개+600ml 4개+900ml 2개+1300ml 2개",
+          "link": "https://link.coupang.com/a/jExRpnQbzo",
+          "featured": false,
+          "flag": "",
+          "reason": "반찬이랑 밀프렙을 한 번에 정리하는 10조 세트예요. BPA FREE 국내생산이라 냄새가 배일 걱정이 덜하고, 400ml부터 1300ml까지 사이즈가 골고루라 좋아요.",
+          "tags": [
+            "#주방정리",
+            "#반찬통",
+            "#냉장고"
+          ]
+        },
+        {
+          "rank": "08",
+          "cat": "home",
+          "slot": "home-03",
+          "title": "헤리터 메르디안 주방매트 (데이라잇)",
+          "price": "57,200원",
+          "was": "",
+          "off": "",
+          "badge": "로켓배송",
+          "img": "assets/products/home-03.jpg",
+          "alt": "헤리터 메르디안 주방매트, 데이라잇, 1개",
+          "link": "https://link.coupang.com/a/jExUjAmWT6",
+          "featured": false,
+          "flag": "",
+          "reason": "싱크대 앞에 깔아 두는 주방매트예요. 쿠팡 랭킹 상위에 올라 있는 로켓배송 제품이고, 물기 흡수와 미끄럼 방지, 세탁 가능 여부는 상세에서 확인해 보세요.",
+          "tags": [
+            "#주방매트",
+            "#싱크대",
+            "#로켓배송"
+          ]
+        },
+        {
+          "rank": "09",
+          "cat": "home",
+          "slot": "home-04",
+          "title": "DASH 워터팝 물때 클리너 750ml x 2개",
+          "price": "14,500원",
+          "was": "28,400원",
+          "off": "48%",
+          "badge": "로켓배송",
+          "img": "assets/products/home-04.jpg",
+          "alt": "DASH 워터팝 물때 클리너, 750ml, 2개",
+          "link": "https://link.coupang.com/a/jExVBxXQNE",
+          "featured": false,
+          "flag": "",
+          "reason": "연말 대청소 때 욕실·싱크대 물때를 밀어내는 클리너예요. 750ml 두 통이라 화장실이랑 주방 같이 써도 넉넉해요. 고무장갑이 필요한지, 성분은 상세에서 확인해 보세요.",
+          "tags": [
+            "#연말 대청소",
+            "#욕실",
+            "#물때"
+          ]
+        },
+        {
+          "rank": "10",
+          "cat": "home",
+          "slot": "home-05",
+          "title": "프롬루시 2단 회전식 양념 선반 (투명 대형)",
+          "price": "15,900원",
+          "was": "42,000원",
+          "off": "62%",
+          "badge": "무료배송",
+          "img": "assets/products/home-05.jpg",
+          "alt": "프롬루시 양념통 화장품 정리 다용도 회전 트레이 2단 대형, 투명, 1개",
+          "link": "https://link.coupang.com/a/jEJqCjmjg4",
+          "featured": false,
+          "flag": "인스타그램 SET 1에서 소개",
+          "reason": "싱크대 구석이나 냉장고 옆 좁은 자리에서 돌려 꺼내 쓰는 2단 회전 트레이예요. 양념통은 물론 화장품·영양제까지 한 바퀴 돌려 찾기 좋고, 42,000원짜리가 62% 내려 15,900원이에요.",
+          "tags": [
+            "#주방수납",
+            "#회전트레이",
+            "#양념정리"
+          ]
+        },
+        {
+          "rank": "11",
+          "cat": "home",
+          "slot": "home-06",
+          "title": "리치덕 초강력 무타공 욕실 코너선반 2단 (실버)",
+          "price": "8,900원",
+          "was": "61,900원",
+          "off": "85%",
+          "badge": "무료배송",
+          "img": "assets/products/home-06.jpg",
+          "alt": "리치덕 안떨어지는 초강력 무타공 욕실코너선반 2단 녹방지, 1세트, 실버",
+          "link": "https://link.coupang.com/a/jEJrUeTsS4",
+          "featured": false,
+          "flag": "인스타그램 SET 1에서 소개",
+          "reason": "드릴 없이 붙여 쓰는 모서리형 욕실 선반이에요. 2단이라 샴푸·린스·바디워시를 층별로 올려 두기 좋고, 녹 방지 스테인리스라 물기 많은 욕실에 놓기 좋아요. 61,900원짜리가 85% 내려 8,900원이에요.",
+          "tags": [
+            "#욕실수납",
+            "#무타공",
+            "#코너선반"
+          ]
+        },
+        {
+          "rank": "12",
+          "cat": "home",
+          "slot": "home-07",
+          "title": "해피니즈 싱크대 스텐 배수구망 + 커버 세트",
+          "price": "13,900원",
+          "was": "",
+          "off": "",
+          "badge": "무료배송",
+          "img": "assets/products/home-07.jpg",
+          "alt": "해피니즈 싱크대 스텐 배수구망 + 커버 세트, 1개",
+          "link": "https://link.coupang.com/a/jEJs3LwD00",
+          "featured": false,
+          "flag": "인스타그램 SET 1에서 소개",
+          "reason": "싱크대 배수구에 끼워 음식물을 거르는 스테인리스 거름망과 커버 세트예요. 매일 물이 닿는 부품이라 스텐 소재가 좋고, 커버까지 세트라 한 번에 바꾸기 좋아요.",
+          "tags": [
+            "#싱크대",
+            "#배수구망",
+            "#주방용품"
+          ]
+        },
+        {
+          "rank": "13",
+          "cat": "home",
+          "slot": "home-08",
+          "title": "HOMEY NEST 주방 슬라이딩 바구니 선반 HN-C14 (화이트)",
+          "price": "25,900원",
+          "was": "37,900원",
+          "off": "31%",
+          "badge": "무료배송",
+          "img": "assets/products/home-08.jpg",
+          "alt": "HOMEY NEST 다용도 주방 슬라이딩 바구니 선반 HN-C14, 1개, 화이트",
+          "link": "https://link.coupang.com/a/jEJulIdWPQ",
+          "featured": false,
+          "flag": "인스타그램 SET 1에서 소개",
+          "reason": "커피머신·오븐·전자레인지를 올려 두고 아래 바구니를 슬라이딩으로 당겨 꺼내 쓰는 2단 선반이에요. 좁은 주방 조리대 공간을 위아래로 나눠 쓰기 좋고, 화이트 프레임에 원목 상판이라 홈카페 느낌도 나요.",
+          "tags": [
+            "#주방정리",
+            "#슬라이딩선반",
+            "#홈카페"
+          ]
+        },
+        {
+          "rank": "14",
+          "cat": "cafe",
+          "slot": "cafe-01",
+          "title": "테팔 디스플레이 디지털 전기포트 KO8528KR",
+          "price": "41,500원",
+          "was": "119,000원",
+          "off": "65%",
+          "badge": "로켓배송",
+          "img": "assets/products/cafe-01.jpg",
+          "alt": "테팔 디스플레이 디지털 전기포트, KO8528KR",
+          "link": "https://link.coupang.com/a/jExWI5iwiO",
+          "featured": false,
+          "flag": "",
+          "reason": "원하는 온도를 숫자로 맞출 수 있는 디스플레이 전기포트예요. 차와 커피에 맞는 온도를 고르기 좋고, 무선 분리형인지·자동 전원 차단은 상세에서 확인해 보세요.",
+          "tags": [
+            "#홈카페",
+            "#온도 조절",
+            "#전기포트"
+          ]
+        },
+        {
+          "rank": "15",
+          "cat": "cafe",
+          "slot": "cafe-02",
+          "title": "오아 듀얼미스트 미니 무선가습기 oa-hm048 (화이트)",
+          "price": "27,800원",
+          "was": "43,800원",
+          "off": "36%",
+          "badge": "로켓배송",
+          "img": "assets/products/cafe-02.jpg",
+          "alt": "오아 듀얼미스트 미니 휴대용 초음파 탁상용 무선가습기, oa-hm048, 화이트",
+          "link": "https://link.coupang.com/a/jExX0HlW68",
+          "featured": true,
+          "flag": "이번 주 편집장 픽",
+          "reason": "침대 옆에 두기 좋은 작은 무선 가습기예요. 충전식이라 코드 없이 쓸 수 있고 미스트가 두 줄기로 나와요. 밤에 얼마나 조용한지가 고르는 포인트예요.",
+          "tags": [
+            "#겨울 가습",
+            "#침실",
+            "#무선"
+          ]
+        },
+        {
+          "rank": "16",
+          "cat": "cafe",
+          "slot": "cafe-03",
+          "title": "인콕 실리콘 에어프라이어 용기 (크림베이지)",
+          "price": "14,250원",
+          "was": "",
+          "off": "",
+          "badge": "로켓배송",
+          "img": "assets/products/cafe-03.jpg",
+          "alt": "인콕 실리콘 에어프라이어 용기, 크림베이지, 1개",
+          "link": "https://link.coupang.com/a/jExZQcuxUa",
+          "featured": false,
+          "flag": "",
+          "reason": "에어프라이어 바스켓에 넣어 쓰는 실리콘 용기예요. 기름 튐은 줄고 설거지는 간단해요. 내열 온도와 쓰는 기기 바스켓에 맞는 크기인지 먼저 확인해 보세요.",
+          "tags": [
+            "#에어프라이어",
+            "#실리콘 용기",
+            "#세척 간편"
+          ]
+        },
+        {
+          "rank": "17",
+          "cat": "cafe",
+          "slot": "cafe-04",
+          "title": "코멧 자석 부착형 LED 무드등 3개 + 리모컨",
+          "price": "12,520원",
+          "was": "12,790원",
+          "off": "2%",
+          "badge": "로켓배송",
+          "img": "assets/products/cafe-04.jpg",
+          "alt": "코멧 자석 부착형 LED 무드등 3개 + 리모컨, 화이트",
+          "link": "https://link.coupang.com/a/jEx2bbXR9M",
+          "featured": false,
+          "flag": "",
+          "reason": "침대 옆이나 주방 벽에 자석으로 붙이는 LED 무드등이에요. 리모컨으로 밝기를 조절할 수 있고 3개라 집안 곳곳에 나눠 붙이기 좋아요.",
+          "tags": [
+            "#무드등",
+            "#자석 부착",
+            "#리모컨"
+          ]
+        },
+        {
+          "rank": "18",
+          "cat": "wellness",
+          "slot": "wellness-01",
+          "title": "락토핏 식물성 유산균 120g x 2개",
+          "price": "19,220원",
+          "was": "51,800원",
+          "off": "62%",
+          "badge": "로켓배송",
+          "img": "assets/products/wellness-01.jpg",
+          "alt": "락토핏 식물성, 120g, 2개",
+          "link": "https://link.coupang.com/a/jEx5e33fG0",
+          "featured": false,
+          "flag": "",
+          "reason": "매일 같은 시간 챙기는 장 건강 루틴으로 락토핏 식물성 유산균이에요. 한 통이 아니라 2개 구성이라 오래 먹고, 식물성이라 마음 편해요. 보장균수 표기 기준은 확인해 보세요.",
+          "tags": [
+            "#유산균",
+            "#장 건강",
+            "#식물성"
+          ]
+        },
+        {
+          "rank": "19",
+          "cat": "wellness",
+          "slot": "wellness-02",
+          "title": "닥터브라이언 써니업 비타민 D 100정 (파인애플맛)",
+          "price": "12,900원",
+          "was": "25,000원",
+          "off": "48%",
+          "badge": "로켓배송",
+          "img": "assets/products/wellness-02.jpg",
+          "alt": "닥터브라이언 써니업 비타민 D 파인애플맛, 100정, 1개",
+          "link": "https://link.coupang.com/a/jEx8afwCke",
+          "featured": false,
+          "flag": "",
+          "reason": "햇빛을 덜 보는 겨울에 챙기기 좋은 비타민 D예요. 파인애플맛이라 캡슐 삼키는 게 부담스러운 분도 챙기기 쉬워요. 1일 섭취량은 꼭 확인하고 드세요.",
+          "tags": [
+            "#비타민D",
+            "#겨울 영양",
+            "#파인애플맛"
+          ]
+        },
+        {
+          "rank": "20",
+          "cat": "wellness",
+          "slot": "wellness-03",
+          "title": "호바흐 마그네슘 글리시네이트 250mg 120정",
+          "price": "13,840원",
+          "was": "17,530원",
+          "off": "21%",
+          "badge": "쿠팡 글로벌",
+          "img": "assets/products/wellness-03.jpg",
+          "alt": "호바흐 마그네슘 글리시네이트 250mg 소프트젤, 1개, 120정",
+          "link": "https://link.coupang.com/a/jEyaRBoDlc",
+          "featured": false,
+          "flag": "",
+          "reason": "저녁 루틴에 함께 챙기는 마그네슘 글리시네이트예요. 산화마그네슘과 달리 흡수가 잘되는 형태로 알려져 있고, 120정이라 오래 먹어요. 쿠팡 글로벌 배송 상품이에요.",
+          "tags": [
+            "#마그네슘",
+            "#글리시네이트",
+            "#저녁 루틴"
+          ]
+        },
+        {
+          "rank": "21",
+          "cat": "wellness",
+          "slot": "wellness-04",
+          "title": "휴비딕 무선 수면 온열찜질 아이 마스크 HHE-1",
+          "price": "24,900원",
+          "was": "39,900원",
+          "off": "37%",
+          "badge": "로켓배송",
+          "img": "assets/products/wellness-04.jpg",
+          "alt": "휴비딕 무선 C타입 수면 온열찜질 아이 마스크, HHE-1, 그레이",
+          "link": "https://link.coupang.com/a/jEycxTQxwW",
+          "featured": false,
+          "flag": "",
+          "reason": "스마트폰을 오래 본 날 눈을 따뜻하게 데워 주는 온열 안대예요. 무선·C타입 충전이라 침대에서 편하게 쓰고, 온도 단계와 자동 꺼짐 시간은 상세에서 확인해 보세요.",
+          "tags": [
+            "#수면 루틴",
+            "#눈 피로",
+            "#온열"
+          ]
+        },
+        {
+          "rank": "22",
+          "cat": "gift",
+          "slot": "gift-01",
+          "title": "비욘드 핸드크림 30ml x 3종 기프트 세트",
+          "price": "13,700원",
+          "was": "16,500원",
+          "off": "16%",
+          "badge": "로켓배송",
+          "img": "assets/products/gift-01.jpg",
+          "alt": "비욘드 핸드크림 30ml x 3종 기프트 세트, 1개",
+          "link": "https://link.coupang.com/a/jEyeL2rsVE",
+          "featured": true,
+          "flag": "이번 주 편집장 픽",
+          "reason": "거래처나 선생님, 동료에게 무난한 연말 선물로 비욘드 핸드크림 3종 세트예요. 기프트 세트라 포장이 갖춰져 있고, 향이 무겁지 않아 호불호가 적어요.",
+          "tags": [
+            "#연말 선물",
+            "#핸드크림",
+            "#세트"
+          ]
+        },
+        {
+          "rank": "23",
+          "cat": "gift",
+          "slot": "gift-02",
+          "title": "개성상인 녹용 홍삼 스틱 + 쇼핑백 300ml",
+          "price": "15,900원",
+          "was": "24,900원",
+          "off": "36%",
+          "badge": "로켓배송",
+          "img": "assets/products/gift-02.jpg",
+          "alt": "개성상인 녹용 홍삼 스틱 + 쇼핑백, 300ml, 1세트",
+          "link": "https://link.coupang.com/a/jEyfZ6m7Xw",
+          "featured": false,
+          "flag": "",
+          "reason": "부모님이나 윗어른 설 선물로 챙기기 좋은 홍삼 스틱이에요. 쇼핑백까지 같이 와서 포장을 따로 안 해도 되고, 스틱이라 드시기 편해요. 홍삼 원물 함량 표기는 비교해 보세요.",
+          "tags": [
+            "#설 선물",
+            "#홍삼 스틱",
+            "#쇼핑백"
+          ]
+        },
+        {
+          "rank": "24",
+          "cat": "gift",
+          "slot": "gift-03",
+          "title": "쿤달 시그니처 퍼퓸 디퓨저 2p + 캔들 500g 선물세트",
+          "price": "26,870원",
+          "was": "31,620원",
+          "off": "15%",
+          "badge": "로켓배송",
+          "img": "assets/products/gift-03.jpg",
+          "alt": "쿤달 시그니처 퍼퓸 디퓨저 200ml x 2p + 캔들 500g 선물세트, 블랙체리, 베이비파우더",
+          "link": "https://link.coupang.com/a/jEyhT0KwEK",
+          "featured": false,
+          "flag": "",
+          "reason": "집들이나 연말 홈파티에 들고 가기 좋은 디퓨저 2개 + 캔들 500g 선물세트예요. 블랙체리·베이비파우더 계열로 향이 은은하고, 캔들까지 같이 들어가요.",
+          "tags": [
+            "#집들이",
+            "#디퓨저",
+            "#캔들 세트"
+          ]
+        },
+        {
+          "rank": "25",
+          "cat": "gift",
+          "slot": "gift-04",
+          "title": "아르디움 2027 먼슬리 13개월 플래너 (고양이의 하루)",
+          "price": "6,860원",
+          "was": "",
+          "off": "",
+          "badge": "로켓배송",
+          "img": "assets/products/gift-04.jpg",
+          "alt": "아르디움 2027 먼슬리 13개월 플래너, 고양이의 하루, 1개",
+          "link": "https://link.coupang.com/a/jEyj0I5IQ0",
+          "featured": false,
+          "flag": "",
+          "reason": "새해 계획을 종이에 직접 적고 싶은 분께 추천하는 2027 먼슬리 플래너예요. 한 달이 펼쳐지는 형식이라 월간 일정이 한눈에 들어오고, 13개월이라 내년 1년 내내 써요.",
+          "tags": [
+            "#새해 계획",
+            "#2027",
+            "#먼슬리"
+          ]
+        }
+      ]
+    }
+  ]
+}
+</script>
 
 <script>
 (function () {
@@ -741,20 +1450,147 @@
     });
   });
 
-  /* GA4 아웃바운드 클릭 측정: link.coupang.com 상품 링크 클릭 → coupang_click */
-  document.querySelectorAll('a[href*="link.coupang.com"]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      if (typeof window.gtag !== 'function') return;
-      var card = link.closest('.pick');
-      var titleEl = card ? card.querySelector('h3') : null;
-      var itemTitle = link.getAttribute('data-item-title') || (titleEl ? titleEl.textContent.trim() : link.textContent.trim());
-      window.gtag('event', 'coupang_click', {
-        item_title: itemTitle,
-        link_url: link.href,
-        coupang_slot: link.getAttribute('data-coupang-slot') || ''
-      });
+  /* GA4 아웃바운드 클릭 측정: link.coupang.com 상품 링크 클릭 → coupang_click
+     이번 주 카드(.pick-cta)와 과월호 아카이브(.arch-item)의 동적 링크 모두 이벤트 위임으로 추적 */
+  document.addEventListener('click', function (event) {
+    var link = event.target && event.target.closest ? event.target.closest('a[href*="link.coupang.com"]') : null;
+    if (!link || typeof window.gtag !== 'function') return;
+    var card = link.closest('.pick');
+    var titleEl = card ? card.querySelector('h3') : null;
+    var itemTitle = link.getAttribute('data-item-title') || (titleEl ? titleEl.textContent.trim() : link.textContent.trim());
+    window.gtag('event', 'coupang_click', {
+      item_title: itemTitle,
+      link_url: link.href,
+      coupang_slot: link.getAttribute('data-coupang-slot') || '',
+      placement: link.closest('.archive') ? 'archive' : 'picks'
     });
   });
+
+  /* 과월호 아카이브: #issueArchiveData(JSON) → 호수별 탭 + 카테고리 아코디언 카드 렌더 */
+  (function () {
+    var dataEl = document.getElementById('issueArchiveData');
+    var tabsEl = document.getElementById('archiveTabs');
+    var panelsEl = document.getElementById('archivePanels');
+    if (!dataEl || !tabsEl || !panelsEl) return;
+    var data;
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    var issues = (data && data.issues) || [];
+    if (!issues.length) return;
+
+    var CATS = [
+      { key: 'beauty', label: '뷰티', cls: 'cat-beauty' },
+      { key: 'home', label: '살림·주방', cls: 'cat-home' },
+      { key: 'cafe', label: '홈카페·가전', cls: 'cat-cafe' },
+      { key: 'wellness', label: '웰니스', cls: 'cat-wellness' },
+      { key: 'gift', label: '선물', cls: 'cat-gift' }
+    ];
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+      });
+    }
+
+    function priceHtml(it) {
+      var h = '<b>' + esc(it.price) + '</b>';
+      if (it.was) h += '<span class="was">' + esc(it.was) + '</span>';
+      if (it.off) h += '<span class="off">' + esc(it.off) + '</span>';
+      return h;
+    }
+
+    issues.forEach(function (issue, idx) {
+      var panelId = 'arch-panel-' + issue.id;
+      var tabId = 'arch-tab-' + issue.id;
+      var isCurrent = issue.id === data.current;
+      var counts = {};
+      (issue.items || []).forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
+      var stats = CATS.filter(function (c) { return counts[c.key]; }).map(function (c) {
+        return '<li>' + esc(c.label) + '<b>' + counts[c.key] + '</b></li>';
+      }).join('');
+
+      /* 호수 탭 */
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'arch-tab' + (idx === 0 ? ' is-active' : '');
+      btn.id = tabId;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-controls', panelId);
+      btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+      btn.innerHTML = '<span class="arch-tab-vol">' + esc(issue.vol) + '</span>' +
+        '<span class="arch-tab-meta">' + esc(issue.period) + ' · ' + (issue.items || []).length + '선' +
+        (isCurrent ? '<em>현재 호</em>' : '') + '</span>';
+      btn.addEventListener('click', function () { selectIssue(issue.id); });
+      tabsEl.appendChild(btn);
+
+      /* 호수 패널: 마스트헤드 + 카테고리별 아코디언 */
+      var groups = CATS.map(function (c) {
+        var catItems = (issue.items || []).filter(function (it) { return it.cat === c.key; });
+        if (!catItems.length) return '';
+        var rows = catItems.map(function (it) {
+          var flag = it.featured ? '편집장 픽' : (it.flag ? '인스타 소개' : '');
+          return '<a class="arch-item" href="' + esc(it.link) + '" target="_blank" rel="nofollow sponsored noopener" data-item-title="' + esc(it.title) + '" data-coupang-slot="' + esc(it.slot) + '" data-link-ready="1">' +
+            '<figure class="arch-thumb"><img src="' + esc(it.img) + '" alt="' + esc(it.alt || it.title) + '" width="560" height="560" loading="lazy" decoding="async"></figure>' +
+            '<span class="arch-body">' +
+              '<span class="arch-top"><span class="arch-rank">' + esc(it.rank) + '</span>' + (flag ? '<span class="arch-flag">' + esc(flag) + '</span>' : '') + '</span>' +
+              '<span class="arch-title">' + esc(it.title) + '</span>' +
+              '<span class="arch-price">' + priceHtml(it) + '</span>' +
+              '<span class="arch-cta">쿠팡에서 보기 <span aria-hidden="true">→</span></span>' +
+            '</span></a>';
+        }).join('');
+        return '<details class="arch-group" open>' +
+          '<summary><span class="cat ' + c.cls + '">' + esc(c.label) + '</span><span class="arch-group-name">' + esc(c.label) + ' ' + catItems.length + '선</span></summary>' +
+          '<div class="arch-grid">' + rows + '</div></details>';
+      }).join('');
+
+      var panel = document.createElement('article');
+      panel.className = 'arch-panel';
+      panel.id = panelId;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabId);
+      panel.hidden = idx !== 0;
+      panel.innerHTML =
+        '<header class="arch-masthead">' +
+          '<p class="arch-vol">' + esc(issue.vol) + (isCurrent ? '<span class="arch-now">이번 주 발행</span>' : '') + '</p>' +
+          '<div class="arch-meta">' +
+            '<p class="arch-period">' + esc(issue.period) + ' · ' + esc(issue.dateRange) + '</p>' +
+            '<h3 class="arch-theme">' + esc(issue.theme) + '</h3>' +
+            '<p class="arch-desc">' + esc(issue.description) + '</p>' +
+            '<ul class="arch-stats">' + stats + '</ul>' +
+          '</div>' +
+        '</header>' + groups;
+      panelsEl.appendChild(panel);
+    });
+
+    function selectIssue(id) {
+      issues.forEach(function (issue) {
+        var btn = document.getElementById('arch-tab-' + issue.id);
+        var panel = document.getElementById('arch-panel-' + issue.id);
+        var on = issue.id === id;
+        if (btn) {
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+          btn.tabIndex = on ? 0 : -1;
+        }
+        if (panel) panel.hidden = !on;
+      });
+    }
+
+    selectIssue(data.current && issues.some(function (i) { return i.id === data.current; }) ? data.current : issues[0].id);
+
+    tabsEl.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var order = issues.map(function (i) { return i.id; });
+      var active = tabsEl.querySelector('.arch-tab.is-active');
+      var pos = active ? order.indexOf(active.id.replace('arch-tab-', '')) : 0;
+      var next = (pos + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length;
+      selectIssue(order[next]);
+      var nb = document.getElementById('arch-tab-' + order[next]);
+      if (nb) nb.focus();
+    });
+
+    var cnt = document.getElementById('archiveCount');
+    if (cnt) cnt.textContent = issues.length + '호';
+  })();
 })();
 </script>
 </body>
