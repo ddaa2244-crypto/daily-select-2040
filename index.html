@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) · GA4 "오늘의 선택 2040 허브" (스트림 16595638499) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-792VWW020H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-792VWW020H');
+</script>
 <title>오늘의 선택 2040 | 20~40대 여성을 위한 살림·뷰티·홈카페·웰니스 큐레이션</title>
 <meta name="description" content="20~40대 여성을 위한 주간 생활 큐레이션. 겨울 보습·가습, 주방 살림, 홈카페 소형가전, 웰니스 루틴, 연말·설 선물까지 이유와 함께 골라 소개합니다.">
 <meta name="robots" content="index,follow">
@@ -730,6 +738,21 @@
       if (ready && href && href !== '#') return;
       event.preventDefault();
       showToast('쿠팡 최저가 링크를 준비하고 있어요. 곧 연결됩니다.');
+    });
+  });
+
+  /* GA4 아웃바운드 클릭 측정: link.coupang.com 상품 링크 클릭 → coupang_click */
+  document.querySelectorAll('a[href*="link.coupang.com"]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (typeof window.gtag !== 'function') return;
+      var card = link.closest('.pick');
+      var titleEl = card ? card.querySelector('h3') : null;
+      var itemTitle = link.getAttribute('data-item-title') || (titleEl ? titleEl.textContent.trim() : link.textContent.trim());
+      window.gtag('event', 'coupang_click', {
+        item_title: itemTitle,
+        link_url: link.href,
+        coupang_slot: link.getAttribute('data-coupang-slot') || ''
+      });
     });
   });
 })();
