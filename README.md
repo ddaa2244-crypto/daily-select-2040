@@ -8,12 +8,17 @@
 - **쿠팡 파트너스 단축 링크 20종 발급·연결 완료** (`AF1108222` · 채널 아이디(Sub ID) `dailyhub2040`)
   - 20개 카드 모두 `href="https://link.coupang.com/a/…"`, `data-link-ready="1"` (2026-12-21 12시경 쿠팡 기준 상품명·가격)
   - 발급 목록·검증: `../_build/links-20.json`, `../_build/verify-links.json` (20/20 302 → `lptag=AF1108222`, `subid=dailyhub2040`, `ctag=상품ID`)
+- **20개 카드 상품 사진 추가 완료** (2026-12-21)
+  - 쿠팡 파트너스 상품 검색 결과의 상품 썸네일(쿠팡 이미지 CDN)을 560×560 JPEG(q80)로 받아 `assets/products/{slot}.jpg` 20종으로 로컬 저장 — 외부 핫링크 없음
+  - 카드 구조: `.pick-top`(카테고리·번호) → `.pick-thumb`(1:1, 모바일 4:3, `object-fit:contain`) → 제목·가격·이유·태그·CTA
+  - 출처·상품ID 대조표: `../_build/product-images.json`, 다운로드 기록: `../_build/product-images-downloaded.json`, 다운로드 스크립트: `../_build/fetch_product_images.py`
 - 대가성 고지: 상단 고지 바 · 카드 20개 · 푸터에 동일 문구 유지
 
 ## 파일
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 랜딩페이지 본체 (전체 20픽 · 5카테고리 필터 · 시즌 캘린더 · 대가성 고지) |
+| `assets/products/*.jpg` | 카드 상품 사진 20종 (560×560, 슬롯별 `beauty-01`~`gift-04`) |
 | `og-cover.png` | 1200×630 OG/대표 이미지 |
 | `robots.txt` | 검색 로봇 허용 + 사이트맵 |
 | `sitemap.xml` | 단일 URL 사이트맵 (주간 갱신) |
@@ -51,3 +56,4 @@ gh api -X POST repos/ddaa2244-crypto/daily-select-2040/pages \
 - `../screenshots/verify-report.json` (39 checks ALL PASS)
 - `../screenshots/hub-desktop-1440-full.png`, `hub-mobile-390-full.png`, `hub-mobile-390-filter-beauty.png` 등
 - 검증 스크립트: `../_build/verify_hub.py` (Chromium은 `LD_LIBRARY_PATH=/workspace/.tmp/libs/usr/lib/x86_64-linux-gnu` 필요)
+- 상품 사진 반영 후 라이브 검증: `../screenshots/verify-report-hub-live-2040-photos.json`, `hub-live-2040-with-photos-mobile.png`, `hub-live-2040-with-photos-desktop.png` (검증 스크립트 `../_build/verify_hub_photos.py`)

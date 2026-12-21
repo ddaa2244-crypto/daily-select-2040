@@ -171,6 +171,11 @@
   }
   .pick:hover{transform:translateY(-3px); box-shadow:0 20px 38px -26px rgba(60,40,25,.4); border-color:var(--line-2)}
   .pick.is-featured{background:linear-gradient(180deg, var(--card-2) 0%, var(--card) 42%); border-color:#dcc9b6}
+  .pick-thumb{
+    margin:0 0 14px; aspect-ratio:1 / 1; border-radius:12px; overflow:hidden;
+    background:#fff; border:1px solid var(--line);
+  }
+  .pick-thumb img{display:block; width:100%; height:100%; object-fit:contain; padding:8px}
   .pick-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px}
   .cat{
     display:inline-flex; align-items:center; min-height:24px; padding:3px 10px; border-radius:999px;
@@ -276,6 +281,7 @@
     .filters{gap:6px}
     .filter{min-height:44px; padding:0 13px; font-size:13px}
     .pick{padding:18px 17px 16px}
+    .pick-thumb{aspect-ratio:4 / 3; margin-bottom:12px}
     .calendar,.how{padding-top:38px}
     .season-list{grid-template-columns:1fr}
     .footer-inner{flex-direction:column; gap:14px}
@@ -293,6 +299,7 @@
   - 각 카드 <a class="pick-cta" href="https://link.coupang.com/a/XXXX" ... data-link-ready="1">
   - 상품명·가격은 2026-12-21 12시경 쿠팡 기준. 가격·할인은 바뀔 수 있음.
   - 주간 갱신 시 발급 링크·상품명·가격·한 줄 코멘트를 함께 교체할 것.
+  - 상품 사진: 쿠팡 파트너스 상품 검색 썸네일(쿠팡 이미지 CDN)을 560x560 JPEG로 저장한 로컬 파일 assets/products/{slot}.jpg (외부 핫링크 아님). 주간 갱신 시 사진도 함께 교체할 것.
 -->
 
 <div class="notice-bar" role="note">
@@ -365,6 +372,7 @@
         <!-- 뷰티 -->
         <article class="pick is-featured" data-cat="beauty">
           <div class="pick-top"><span class="cat cat-beauty">뷰티</span><span class="rank">01</span></div>
+          <figure class="pick-thumb"><img src="assets/products/beauty-01.jpg" alt="일리윤 세라마이드 아토 집중크림, 230ml, 1개" width="560" height="560" decoding="async"></figure>
           <p class="pick-flag">이번 주 편집장 픽</p>
           <h3>일리윤 세라마이드 아토 집중크림 230ml</h3>
           <p class="pick-price"><span class="price-now">13,300원</span><span class="price-was">22,900원</span><span class="price-off">41%</span><span class="price-badge">로켓배송</span></p>
@@ -376,6 +384,7 @@
 
         <article class="pick" data-cat="beauty">
           <div class="pick-top"><span class="cat cat-beauty">뷰티</span><span class="rank">02</span></div>
+          <figure class="pick-thumb"><img src="assets/products/beauty-02.jpg" alt="메디힐 데일리 솔루션 수분 진정 탄력 마스크팩 3종 세트, 30개입, 1개" width="560" height="560" decoding="async"></figure>
           <h3>메디힐 데일리 솔루션 마스크팩 3종 세트 (30매)</h3>
           <p class="pick-price"><span class="price-now">21,370원</span><span class="price-was">45,000원</span><span class="price-off">52%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">모임 전날이나 메이크업 전 급건조할 때 한 장 꺼내 쓰는 마스크팩이에요. 수분·진정·탄력 3종이 30매라 매일 쓰기 좋고, 평점 4.7에 후기도 5만 개 넘어요.</p>
@@ -386,6 +395,7 @@
 
         <article class="pick" data-cat="beauty">
           <div class="pick-top"><span class="cat cat-beauty">뷰티</span><span class="rank">03</span></div>
+          <figure class="pick-thumb"><img src="assets/products/beauty-03.jpg" alt="셀리맥스 어성초 BHA 지우개 필링 패드 125ml, 60매입, 1개" width="560" height="560" decoding="async"></figure>
           <h3>셀리맥스 어성초 BHA 지우개 필링 패드 60매</h3>
           <p class="pick-price"><span class="price-now">9,000원</span><span class="price-was">17,000원</span><span class="price-off">47%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">각질이 울퉁불퉁 올라올 때 저녁 루틴에 한 장씩 닦아내는 BHA 패드예요. 어성초가 들어가 자극이 덜한 편이라 민감한 피부도 첫 필링용으로 부담이 적어요.</p>
@@ -396,6 +406,7 @@
 
         <article class="pick" data-cat="beauty">
           <div class="pick-top"><span class="cat cat-beauty">뷰티</span><span class="rank">04</span></div>
+          <figure class="pick-thumb"><img src="assets/products/beauty-04.jpg" alt="라네즈 립 슬리핑 마스크 EX BERRY, 1개입, 1개" width="560" height="560" decoding="async"></figure>
           <h3>라네즈 립 슬리핑 마스크 EX 베리</h3>
           <p class="pick-price"><span class="price-now">12,100원</span><span class="price-was">22,000원</span><span class="price-off">45%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">자기 전 입술에 두껍게 바르고 자는 라네즈 베리 향 립 마스크예요. 22,000원짜리가 45% 내려 12,100원이고, 향과 제형(단지형/튜브형)은 취향껏 골라 보세요.</p>
@@ -407,6 +418,7 @@
         <!-- 살림·주방 -->
         <article class="pick" data-cat="home">
           <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">05</span></div>
+          <figure class="pick-thumb"><img src="assets/products/home-01.jpg" alt="코멧 홈 오코텍스 인증을 받은 호텔 수건 150g 30수 코마사, 다크그레이, 10개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>코멧 홈 호텔 수건 150g 30수 코마사 10개 (다크그레이)</h3>
           <p class="pick-price"><span class="price-now">23,490원</span><span class="price-was">38,000원</span><span class="price-off">38%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">한 장 150g으로 도톰한 30수 코마사 수건 10장 세트예요. 오코텍스 인증이라 안심되고, 겨울엔 빨래가 늦게 마르니 10장을 돌려 쓰면 여유가 생겨요.</p>
@@ -417,6 +429,7 @@
 
         <article class="pick" data-cat="home">
           <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">06</span></div>
+          <figure class="pick-thumb"><img src="assets/products/home-02.jpg" alt="코멧 국내생산 BPA FREE 밀폐용기 10조 세트, 1세트, 400ml 2개+600ml 4개+900ml 2개+1300ml 2개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>코멧 국내생산 BPA FREE 밀폐용기 10조 세트</h3>
           <p class="pick-price"><span class="price-now">22,990원</span><span class="price-was">34,270원</span><span class="price-off">32%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">반찬이랑 밀프렙을 한 번에 정리하는 10조 세트예요. BPA FREE 국내생산이라 냄새가 배일 걱정이 덜하고, 400ml부터 1300ml까지 사이즈가 골고루라 좋아요.</p>
@@ -427,6 +440,7 @@
 
         <article class="pick" data-cat="home">
           <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">07</span></div>
+          <figure class="pick-thumb"><img src="assets/products/home-03.jpg" alt="헤리터 메르디안 주방매트, 데이라잇, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>헤리터 메르디안 주방매트 (데이라잇)</h3>
           <p class="pick-price"><span class="price-now">57,200원</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">싱크대 앞에 깔아 두는 주방매트예요. 쿠팡 랭킹 상위에 올라 있는 로켓배송 제품이고, 물기 흡수와 미끄럼 방지, 세탁 가능 여부는 상세에서 확인해 보세요.</p>
@@ -437,6 +451,7 @@
 
         <article class="pick" data-cat="home">
           <div class="pick-top"><span class="cat cat-home">살림·주방</span><span class="rank">08</span></div>
+          <figure class="pick-thumb"><img src="assets/products/home-04.jpg" alt="DASH 워터팝 물때 클리너, 750ml, 2개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>DASH 워터팝 물때 클리너 750ml x 2개</h3>
           <p class="pick-price"><span class="price-now">14,500원</span><span class="price-was">28,400원</span><span class="price-off">48%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">연말 대청소 때 욕실·싱크대 물때를 밀어내는 클리너예요. 750ml 두 통이라 화장실이랑 주방 같이 써도 넉넉해요. 고무장갑이 필요한지, 성분은 상세에서 확인해 보세요.</p>
@@ -448,6 +463,7 @@
         <!-- 홈카페·가전 -->
         <article class="pick" data-cat="cafe">
           <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">09</span></div>
+          <figure class="pick-thumb"><img src="assets/products/cafe-01.jpg" alt="테팔 디스플레이 디지털 전기포트, KO8528KR" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>테팔 디스플레이 디지털 전기포트 KO8528KR</h3>
           <p class="pick-price"><span class="price-now">41,500원</span><span class="price-was">119,000원</span><span class="price-off">65%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">원하는 온도를 숫자로 맞출 수 있는 디스플레이 전기포트예요. 차와 커피에 맞는 온도를 고르기 좋고, 무선 분리형인지·자동 전원 차단은 상세에서 확인해 보세요.</p>
@@ -458,6 +474,7 @@
 
         <article class="pick is-featured" data-cat="cafe">
           <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">10</span></div>
+          <figure class="pick-thumb"><img src="assets/products/cafe-02.jpg" alt="오아 듀얼미스트 미니 휴대용 초음파 탁상용 무선가습기, oa-hm048, 화이트" width="560" height="560" loading="lazy" decoding="async"></figure>
           <p class="pick-flag">이번 주 편집장 픽</p>
           <h3>오아 듀얼미스트 미니 무선가습기 oa-hm048 (화이트)</h3>
           <p class="pick-price"><span class="price-now">27,800원</span><span class="price-was">43,800원</span><span class="price-off">36%</span><span class="price-badge">로켓배송</span></p>
@@ -469,6 +486,7 @@
 
         <article class="pick" data-cat="cafe">
           <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">11</span></div>
+          <figure class="pick-thumb"><img src="assets/products/cafe-03.jpg" alt="인콕 실리콘 에어프라이어 용기, 크림베이지, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>인콕 실리콘 에어프라이어 용기 (크림베이지)</h3>
           <p class="pick-price"><span class="price-now">14,250원</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">에어프라이어 바스켓에 넣어 쓰는 실리콘 용기예요. 기름 튐은 줄고 설거지는 간단해요. 내열 온도와 쓰는 기기 바스켓에 맞는 크기인지 먼저 확인해 보세요.</p>
@@ -479,6 +497,7 @@
 
         <article class="pick" data-cat="cafe">
           <div class="pick-top"><span class="cat cat-cafe">홈카페·가전</span><span class="rank">12</span></div>
+          <figure class="pick-thumb"><img src="assets/products/cafe-04.jpg" alt="코멧 자석 부착형 LED 무드등 3개 + 리모컨, 화이트" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>코멧 자석 부착형 LED 무드등 3개 + 리모컨</h3>
           <p class="pick-price"><span class="price-now">12,520원</span><span class="price-was">12,790원</span><span class="price-off">2%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">침대 옆이나 주방 벽에 자석으로 붙이는 LED 무드등이에요. 리모컨으로 밝기를 조절할 수 있고 3개라 집안 곳곳에 나눠 붙이기 좋아요.</p>
@@ -490,6 +509,7 @@
         <!-- 웰니스 -->
         <article class="pick" data-cat="wellness">
           <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">13</span></div>
+          <figure class="pick-thumb"><img src="assets/products/wellness-01.jpg" alt="락토핏 식물성, 120g, 2개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>락토핏 식물성 유산균 120g x 2개</h3>
           <p class="pick-price"><span class="price-now">19,220원</span><span class="price-was">51,800원</span><span class="price-off">62%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">매일 같은 시간 챙기는 장 건강 루틴으로 락토핏 식물성 유산균이에요. 한 통이 아니라 2개 구성이라 오래 먹고, 식물성이라 마음 편해요. 보장균수 표기 기준은 확인해 보세요.</p>
@@ -500,6 +520,7 @@
 
         <article class="pick" data-cat="wellness">
           <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">14</span></div>
+          <figure class="pick-thumb"><img src="assets/products/wellness-02.jpg" alt="닥터브라이언 써니업 비타민 D 파인애플맛, 100정, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>닥터브라이언 써니업 비타민 D 100정 (파인애플맛)</h3>
           <p class="pick-price"><span class="price-now">12,900원</span><span class="price-was">25,000원</span><span class="price-off">48%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">햇빛을 덜 보는 겨울에 챙기기 좋은 비타민 D예요. 파인애플맛이라 캡슐 삼키는 게 부담스러운 분도 챙기기 쉬워요. 1일 섭취량은 꼭 확인하고 드세요.</p>
@@ -510,6 +531,7 @@
 
         <article class="pick" data-cat="wellness">
           <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">15</span></div>
+          <figure class="pick-thumb"><img src="assets/products/wellness-03.jpg" alt="호바흐 마그네슘 글리시네이트 250mg 소프트젤, 1개, 120정" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>호바흐 마그네슘 글리시네이트 250mg 120정</h3>
           <p class="pick-price"><span class="price-now">13,840원</span><span class="price-was">17,530원</span><span class="price-off">21%</span><span class="price-badge">쿠팡 글로벌</span></p>
           <p class="reason">저녁 루틴에 함께 챙기는 마그네슘 글리시네이트예요. 산화마그네슘과 달리 흡수가 잘되는 형태로 알려져 있고, 120정이라 오래 먹어요. 쿠팡 글로벌 배송 상품이에요.</p>
@@ -520,6 +542,7 @@
 
         <article class="pick" data-cat="wellness">
           <div class="pick-top"><span class="cat cat-wellness">웰니스</span><span class="rank">16</span></div>
+          <figure class="pick-thumb"><img src="assets/products/wellness-04.jpg" alt="휴비딕 무선 C타입 수면 온열찜질 아이 마스크, HHE-1, 그레이" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>휴비딕 무선 수면 온열찜질 아이 마스크 HHE-1</h3>
           <p class="pick-price"><span class="price-now">24,900원</span><span class="price-was">39,900원</span><span class="price-off">37%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">스마트폰을 오래 본 날 눈을 따뜻하게 데워 주는 온열 안대예요. 무선·C타입 충전이라 침대에서 편하게 쓰고, 온도 단계와 자동 꺼짐 시간은 상세에서 확인해 보세요.</p>
@@ -531,6 +554,7 @@
         <!-- 선물 -->
         <article class="pick is-featured" data-cat="gift">
           <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">17</span></div>
+          <figure class="pick-thumb"><img src="assets/products/gift-01.jpg" alt="비욘드 핸드크림 30ml x 3종 기프트 세트, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <p class="pick-flag">이번 주 편집장 픽</p>
           <h3>비욘드 핸드크림 30ml x 3종 기프트 세트</h3>
           <p class="pick-price"><span class="price-now">13,700원</span><span class="price-was">16,500원</span><span class="price-off">16%</span><span class="price-badge">로켓배송</span></p>
@@ -542,6 +566,7 @@
 
         <article class="pick" data-cat="gift">
           <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">18</span></div>
+          <figure class="pick-thumb"><img src="assets/products/gift-02.jpg" alt="개성상인 녹용 홍삼 스틱 + 쇼핑백, 300ml, 1세트" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>개성상인 녹용 홍삼 스틱 + 쇼핑백 300ml</h3>
           <p class="pick-price"><span class="price-now">15,900원</span><span class="price-was">24,900원</span><span class="price-off">36%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">부모님이나 윗어른 설 선물로 챙기기 좋은 홍삼 스틱이에요. 쇼핑백까지 같이 와서 포장을 따로 안 해도 되고, 스틱이라 드시기 편해요. 홍삼 원물 함량 표기는 비교해 보세요.</p>
@@ -552,6 +577,7 @@
 
         <article class="pick" data-cat="gift">
           <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">19</span></div>
+          <figure class="pick-thumb"><img src="assets/products/gift-03.jpg" alt="쿤달 시그니처 퍼퓸 디퓨저 200ml x 2p + 캔들 500g 선물세트, 블랙체리, 베이비파우더" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>쿤달 시그니처 퍼퓸 디퓨저 2p + 캔들 500g 선물세트</h3>
           <p class="pick-price"><span class="price-now">26,870원</span><span class="price-was">31,620원</span><span class="price-off">15%</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">집들이나 연말 홈파티에 들고 가기 좋은 디퓨저 2개 + 캔들 500g 선물세트예요. 블랙체리·베이비파우더 계열로 향이 은은하고, 캔들까지 같이 들어가요.</p>
@@ -562,6 +588,7 @@
 
         <article class="pick" data-cat="gift">
           <div class="pick-top"><span class="cat cat-gift">선물</span><span class="rank">20</span></div>
+          <figure class="pick-thumb"><img src="assets/products/gift-04.jpg" alt="아르디움 2027 먼슬리 13개월 플래너, 고양이의 하루, 1개" width="560" height="560" loading="lazy" decoding="async"></figure>
           <h3>아르디움 2027 먼슬리 13개월 플래너 (고양이의 하루)</h3>
           <p class="pick-price"><span class="price-now">6,860원</span><span class="price-badge">로켓배송</span></p>
           <p class="reason">새해 계획을 종이에 직접 적고 싶은 분께 추천하는 2027 먼슬리 플래너예요. 한 달이 펼쳐지는 형식이라 월간 일정이 한눈에 들어오고, 13개월이라 내년 1년 내내 써요.</p>
