@@ -3,10 +3,12 @@
 2040 여성(20~40대)을 위한 한국어 주간 생활 큐레이션 랜딩페이지입니다.
 기존 `blue-ocean-tools` 저장소·도메인·디자인·추적과 **완전히 분리**된 신규 GitHub Pages 사이트입니다.
 
-## 현재 상태 (2026-12-20)
-- 로컬 완성 + Playwright 검증 39개 항목 ALL PASS
-- **GitHub Pages 라이브 완료**: https://ddaa2244-crypto.github.io/daily-select-2040/ (HTTP 200, `main` / root)
-- 쿠팡 파트너스 링크는 `AF1108222` 슬롯 20개로 **자리만** 잡아 둠 (`data-coupang-slot="beauty-01" … "gift-04"`)
+## 현재 상태 (2026-12-21)
+- **GitHub Pages 라이브**: https://ddaa2244-crypto.github.io/daily-select-2040/ (HTTP 200, `main` / root)
+- **쿠팡 파트너스 단축 링크 20종 발급·연결 완료** (`AF1108222` · 채널 아이디(Sub ID) `dailyhub2040`)
+  - 20개 카드 모두 `href="https://link.coupang.com/a/…"`, `data-link-ready="1"` (2026-12-21 12시경 쿠팡 기준 상품명·가격)
+  - 발급 목록·검증: `../_build/links-20.json`, `../_build/verify-links.json` (20/20 302 → `lptag=AF1108222`, `subid=dailyhub2040`, `ctag=상품ID`)
+- 대가성 고지: 상단 고지 바 · 카드 20개 · 푸터에 동일 문구 유지
 
 ## 파일
 | 파일 | 설명 |
@@ -36,11 +38,8 @@ gh api -X POST repos/ddaa2244-crypto/daily-select-2040/pages \
 공개 직후 `curl -I https://ddaa2244-crypto.github.io/daily-select-2040/`로 200 확인.
 
 ## 쿠팡 파트너스 링크 교체 방법
-`index.html` 상단 주석 참고. 각 카드의 `<a class="pick-cta" …>` 에서
-1. `href` 에 쿠팡 파트너스에서 발급한 단축 링크(`https://link.coupang.com/a/XXXX`) 입력
-2. `data-link-ready="1"` 로 변경
-
-지금은 `href="#"`, `data-link-ready="0"` 이라 클릭하면 "링크를 준비하고 있어요" 토스트만 뜹니다.
+`index.html` 상단 주석 참고. 각 카드의 `<a class="pick-cta" …>` 에서 `href` 와 `data-link-ready="1"`, `<h3>`·`.pick-price`·`.reason` 을 함께 교체합니다.
+쿠팡 파트너스 `상품 링크` → 상품 검색 → `링크 생성` → 채널 아이디 `dailyhub2040` 선택 → 단축 URL 복사.
 
 ## 주간 갱신 규칙
 - 매주 월요일 오전: 부하1이 `picks` 20개(5카테고리 × 4) 초안 → 비씨야가 스펙·표현·대가성 고지·링크 검수 → `index.html` 카드 교체 → 푸시.
