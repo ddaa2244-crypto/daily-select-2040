@@ -9,10 +9,11 @@
   - 신규 5선: 닥터브이에스 판테놀 바디로션(`beauty-05`) · 프롬루시 2단 회전식 양념 선반(`home-05`) · 리치덕 무타공 욕실 코너선반(`home-06`) · 해피니즈 싱크대 스테인리스 배수구망 세트(`home-07`) · HOMEY NEST 주방 슬라이딩 바구니 선반(`home-08`)
   - 링크·가격 출처: `../insta-carousel-reorg-2sets/03-links/link-mapping.json` (5개 모두 `link.coupang.com` 단축 링크, 302 → `lptag=AF1108222` · `subid=dailyhub2040` 확인)
   - 신규 카드 사진: `assets/products/{beauty-05,home-05..08}.jpg` (쿠팡 상품 페이지 `og:image` 640×640을 560×560 JPEG로 저장, `../_build/product-images-new5.json`)
-- **매거진 과월호 아카이브 (`#archive`)**
-  - 섹션 하단 `과월호 아카이브` — 호수별 탭(`.arch-tab`) + 호수 패널(`.arch-panel`) + 카테고리별 아코디언(`details.arch-group`) 안에 전체 아이템 카드(`a.arch-item`) 렌더
-  - 데이터 소스: `index.html`의 `<script type="application/json" id="issueArchiveData">` (JSON, `current: "vol-01"` · `issues: [VOL. 01 items 25]`). 새 호 발행 시 이 배열에 이전 호를 옮기고 새 호를 추가한 뒤 `current`만 바꾸면 탭·패널·링크가 자동 렌더됨
-  - 편집 사본: `../_build/hub-issues.json` · 생성/갱신 스크립트: `../_build/update_hub_archive.py` (rank 재번호·JSON 재추출·섹션/렌더러 재주입, 여러 번 돌려도 안전)
+- **매거진 과월호 아카이브 (`#archive`)** — 2026-12-21 연/월별 접힘 개편
+  - 구조: **연도 탭**(`.arch-year-tab`, `2026` → 추후 `2027` 자동 추가) → **월 아코디언**(`details.arch-month`, `2026년 12월 · 1개 호수 (25선)`) → **호수 아코디언**(`details.arch-issue`, `VOL. 01 · 2026.12 넷째 주 (25선)`) → **카테고리 아코디언**(`details.arch-group`, `뷰티 5선` · `살림·주방 8선` 등) → 전체 아이템 카드(`a.arch-item`)
+  - **모든 아코디언은 페이지 첫 로드 시 기본 접힘**(`open` 속성 없음) — 1년치(52주)가 쌓여도 초기 스크롤 높이는 연도 탭 + 월 줄 수만큼만 유지되고, 사용자가 월 → 호수 → 카테고리 순으로 눌러 펼침
+  - 데이터 소스: `index.html`의 `<script type="application/json" id="issueArchiveData">` (JSON, `current: "vol-01"` · `issues: [VOL. 01 items 25]`). 각 호수 객체에는 `year`(예: `2026`), `month`(예: `12`) 필드가 있고, 렌더러는 `year`로 연도 탭/패널을, `month`로 월 아코디언을 자동 묶음(월 내림차순·호수는 `published` 내림차순). 새 호 발행 시 이 배열에 이전 호를 옮기고 새 호를 추가한 뒤 `year`·`month`·`current`만 정확히 적으면 연도·월 그룹이 자동 생성됨
+  - 편집 사본: `../_build/hub-issues.json` · 생성/갱신 스크립트: `../_build/update_hub_archive.py` (rank 재번호·JSON 재추출·아카이브 CSS/섹션/렌더러 재주입, 여러 번 돌려도 안전)
   - 아카이브 카드도 전부 `link.coupang.com` 링크이며 `coupang_click` 이벤트(위임 추적, `placement: "archive"`)가 붙음
 - **쿠팡 파트너스 단축 링크 25종 발급·연결 완료** (`AF1108222` · 채널 아이디(Sub ID) `dailyhub2040`)
   - 25개 카드 모두 `href="https://link.coupang.com/a/…"`, `data-link-ready="1"` (2026-12-21 쿠팡 기준 상품명·가격)
@@ -27,7 +28,7 @@
 ## 파일
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 랜딩페이지 본체 (VOL. 01 25선 · 5카테고리 필터 · 과월호 아카이브 · 시즌 캘린더 · 대가성 고지) |
+| `index.html` | 랜딩페이지 본체 (VOL. 01 25선 · 5카테고리 필터 · 연/월별 접힘 과월호 아카이브 · 시즌 캘린더 · 대가성 고지) |
 | `assets/products/*.jpg` | 카드 상품 사진 25종 (560×560, 슬롯별 `beauty-01`~`gift-04` + `beauty-05`, `home-05~08`) |
 | `og-cover.png` | 1200×630 OG/대표 이미지 |
 | `robots.txt` | 검색 로봇 허용 + 사이트맵 |
@@ -58,7 +59,7 @@ gh api -X POST repos/ddaa2244-crypto/daily-select-2040/pages \
 
 ## 주간 갱신 규칙
 - 매주 월요일 오전: 부하1이 `picks` 25개 초안 → 비씨야가 스펙·표현·대가성 고지·링크 검수 → `index.html` 카드 교체 → 푸시.
-- 새 호로 넘어갈 때: (1) 지난 호의 picks 25선을 `#issueArchiveData`의 `issues` 배열에 `vol-02` 등으로 추가하고 `current`를 새 호 id로 바꾼다 (또는 `../_build/update_hub_archive.py`로 현재 카드에서 JSON을 다시 뽗는다) → (2) `#pickGrid`를 새 25선으로 교체 → (3) 새 상품 사진을 `assets/products/`에 추가 → (4) `../_build/verify_hub_archive.py` 실행 후 푸시.
+- 새 호로 넘어갈 때: (1) 지난 호의 picks 25선을 `#issueArchiveData`의 `issues` 배열에 `vol-02` 등으로 추가하고(각 호에 `year`·`month` 필수) `current`를 새 호 id로 바꾼다 (또는 `../_build/update_hub_archive.py`로 현재 카드에서 JSON을 다시 뽑는다) → (2) `#pickGrid`를 새 25선으로 교체 → (3) 새 상품 사진을 `assets/products/`에 추가 → (4) `../_build/verify_hub_archive.py` 실행 후 푸시. 새 연도(`2027` 등)가 처음 들어오면 연도 탭이, 새 월이 들어오면 월 아코디언이 자동 추가되고 모두 기본 접힘으로 렌더됩니다.
 - 카드마다 아래 문장이 **그대로** 들어가야 합니다:
   `이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.`
 - 상단 고지 바(`.notice-bar`)와 푸터(`.footer-legal`)에도 같은 문장이 있습니다.
@@ -68,5 +69,5 @@ gh api -X POST repos/ddaa2244-crypto/daily-select-2040/pages \
 - `../screenshots/hub-desktop-1440-full.png`, `hub-mobile-390-full.png`, `hub-mobile-390-filter-beauty.png` 등
 - 검증 스크립트: `../_build/verify_hub.py` (Chromium은 `LD_LIBRARY_PATH=/workspace/.tmp/libs/usr/lib/x86_64-linux-gnu` 필요)
 - 상품 사진 반영 후 라이브 검증: `../screenshots/verify-report-hub-live-2040-photos.json`, `hub-live-2040-with-photos-mobile.png`, `hub-live-2040-with-photos-desktop.png` (검증 스크립트 `../_build/verify_hub_photos.py`)
-- 25선 + 과월호 아카이브 검증(데스크톱 1280 · 모바일 390): `../screenshots/verify-hub-archive-local.json` · `verify-hub-archive-live.json` (스크립트 `../_build/verify_hub_archive.py`) — 카드 25·아카이브 25·아코디언 토글·필터·`coupang_click` 이벤트 장착 검증
-- 스크린샷: `../screenshots/2026-12-21-hub-archive-{local|live}-{desktop|mobile}-{top,new5,archive-head,archive-panel}.png`
+- 25선 + 과월호 아카이브(연/월별 접힘 개편) 검증(데스크톱 1280 · 모바일 390): `../screenshots/verify-hub-archive-reorg-local.json` · `verify-hub-archive-reorg-live.json` (스크립트 `../_build/verify_hub_archive.py`) — 카드 25·아카이브 25·연도 탭·월/호수/카테고리 아코디언 기본 접힘과 단계별 펼침·필터·`coupang_click` 이벤트· 다년/다월 합성 데이터(2026.11 + 2027.01) 자동 그룹 검증
+- 스크린샷: `../screenshots/2026-12-21-hub-archive-reorg-{local|live}-{desktop|mobile}-archive-{collapsed,month-open,issue-open,expanded-top,expanded-full}.png` · `-top.png`

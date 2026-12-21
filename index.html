@@ -265,47 +265,60 @@
   }
   .toast.is-on{opacity:1; visibility:visible; transform:translate(-50%, 0)}
 
-  /* 과월호 아카이브 */
+  /* 과월호 아카이브: 시작 */
+  /* 연도 탭 → 월 → 호수 → 카테고리 아코디언. details에는 open 속성을 두지 않는다(기본 접힘). */
   .archive{padding:8px 0 64px}
   .archive .section-head{margin-bottom:22px}
-  .archive-tabs{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; margin:0 -2px 16px; scrollbar-width:thin}
-  .arch-tab{
-    display:inline-flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:52px; padding:9px 16px;
+  .archive-year-tabs{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; margin:0 -2px 14px; scrollbar-width:thin}
+  .arch-year-tab{
+    display:inline-flex; align-items:center; gap:8px; min-height:52px; padding:8px 18px;
     border:1px solid var(--line-2); border-radius:14px; background:rgba(255,253,248,.55); cursor:pointer;
-    text-align:left; white-space:nowrap;
+    font-family:var(--serif); font-size:18px; font-weight:600; letter-spacing:.02em; line-height:1.25; white-space:nowrap;
     transition:background-color .15s ease, border-color .15s ease, color .15s ease;
   }
-  .arch-tab:hover{background:var(--card); border-color:var(--ink-2)}
-  .arch-tab.is-active{background:var(--ink); border-color:var(--ink); color:var(--paper)}
-  .arch-tab-vol{font-family:var(--serif); font-size:16px; font-weight:600; letter-spacing:.02em; line-height:1.25}
-  .arch-tab-meta{font-size:11.5px; color:var(--ink-3); font-weight:500; letter-spacing:0}
-  .arch-tab.is-active .arch-tab-meta{color:#d9c9b9}
-  .arch-tab-meta em{font-style:normal; font-size:10.5px; font-weight:700; padding:1px 6px; margin-left:4px; border-radius:999px; background:var(--wine); color:#fff8ef}
-  .arch-panel{
-    background:var(--card); border:1px solid var(--line); border-radius:calc(var(--radius) + 4px);
-    padding:26px 26px 24px; box-shadow:0 22px 44px -38px rgba(60,40,25,.4);
+  .arch-year-tab:hover{background:var(--card); border-color:var(--ink-2)}
+  .arch-year-tab.is-active{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+  .arch-year-meta{font-family:var(--sans); font-size:11.5px; font-weight:500; color:var(--ink-3); letter-spacing:0}
+  .arch-year-tab.is-active .arch-year-meta{color:#d9c9b9}
+  .arch-year-panel{display:grid; gap:10px}
+  .arch-month{
+    border:1px solid var(--line); border-radius:16px; background:var(--card);
+    box-shadow:0 16px 34px -30px rgba(60,40,25,.4);
   }
+  .arch-month > summary,.arch-issue > summary{
+    display:flex; align-items:center; gap:8px; min-height:58px; padding:12px 18px; cursor:pointer;
+    list-style:none; font-weight:700; color:var(--ink);
+  }
+  .arch-month > summary::-webkit-details-marker,.arch-issue > summary::-webkit-details-marker{display:none}
+  .arch-month > summary::after,.arch-issue > summary::after{
+    content:"+"; margin-left:auto; padding-left:8px; font-family:var(--serif); font-size:22px; font-weight:500; color:var(--wine); line-height:1;
+  }
+  .arch-month[open] > summary::after,.arch-issue[open] > summary::after{content:"–"}
+  .arch-month > summary:hover .arch-month-name,.arch-issue > summary:hover .arch-issue-vol{color:var(--wine-deep)}
+  .arch-month-name{font-family:var(--serif); font-size:19px; font-weight:600; letter-spacing:-.01em; white-space:nowrap}
+  .arch-sum-meta{font-size:12.5px; font-weight:600; color:var(--ink-3); letter-spacing:0}
+  .arch-month-body{display:grid; gap:8px; padding:0 12px 12px}
+  .arch-issue{border:1px solid var(--line); border-radius:14px; background:var(--paper)}
+  .arch-issue > summary{min-height:54px; padding:10px 14px}
+  .arch-issue-vol{font-family:var(--serif); font-size:17px; font-weight:600; color:var(--wine); letter-spacing:.02em; white-space:nowrap}
+  .arch-issue-meta{font-size:13px; font-weight:600; color:var(--ink-2); letter-spacing:0; min-width:0; line-height:1.35}
+  .arch-badge{display:inline-block; flex:none; padding:2px 8px; border-radius:999px; background:var(--wine); color:#fff8ef; font-size:10.5px; font-weight:700; letter-spacing:0; white-space:nowrap}
+  .arch-issue-body{padding:0 12px 8px}
   .arch-masthead{
-    display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px 28px; align-items:end;
-    padding-bottom:20px; margin-bottom:8px; border-bottom:3px double var(--line-2);
+    display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 22px; align-items:end;
+    padding:6px 6px 16px; margin-bottom:4px; border-bottom:3px double var(--line-2);
   }
-  .arch-vol{
-    margin:0; font-family:var(--serif); font-size:clamp(34px, 5vw, 54px); font-weight:600;
-    line-height:1; letter-spacing:-.02em; color:var(--wine); white-space:nowrap;
-  }
-  .arch-now{
-    display:inline-block; vertical-align:middle; margin-left:8px; padding:3px 9px; border-radius:999px;
-    background:var(--wine-tint); color:var(--wine-deep); font-family:var(--sans); font-size:11px; font-weight:700; letter-spacing:0;
-  }
+  .arch-vol{margin:0; font-family:var(--serif); font-size:clamp(26px, 3.2vw, 38px); font-weight:600; line-height:1; letter-spacing:-.02em; color:var(--wine); white-space:nowrap}
   .arch-period{margin:0 0 6px; font-size:12.5px; font-weight:600; color:var(--ink-3); letter-spacing:.02em}
-  .arch-theme{margin:0 0 8px; font-family:var(--serif); font-size:clamp(19px, 2vw, 24px); font-weight:600; line-height:1.4; letter-spacing:-.02em}
+  .arch-theme{margin:0 0 8px; font-family:var(--serif); font-size:clamp(18px, 1.8vw, 22px); font-weight:600; line-height:1.4; letter-spacing:-.02em}
   .arch-desc{margin:0 0 12px; font-size:13.5px; line-height:1.7; color:var(--ink-2); max-width:760px}
   .arch-stats{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:0; padding:0}
   .arch-stats li{padding:3px 10px; border-radius:999px; background:var(--paper-2); font-size:11.5px; font-weight:600; color:var(--ink-2)}
   .arch-stats b{color:var(--wine); font-weight:800; margin-left:2px}
   .arch-group{border-top:1px solid var(--line)}
+  .arch-issue-body > .arch-group:first-of-type{border-top:0}
   .arch-group summary{
-    display:flex; align-items:center; gap:10px; min-height:52px; padding:8px 2px; cursor:pointer;
+    display:flex; align-items:center; gap:10px; min-height:52px; padding:8px 6px; cursor:pointer;
     list-style:none; font-size:14.5px; font-weight:700; color:var(--ink);
   }
   .arch-group summary::-webkit-details-marker{display:none}
@@ -317,7 +330,7 @@
   .arch-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:10px; padding:2px 0 16px}
   .arch-item{
     display:flex; gap:12px; align-items:stretch; min-width:0; padding:12px;
-    border:1px solid var(--line); border-radius:14px; background:var(--paper); text-decoration:none;
+    border:1px solid var(--line); border-radius:14px; background:var(--card); text-decoration:none;
     transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
   }
   .arch-item:hover{border-color:var(--line-2); background:#fff; transform:translateY(-2px); box-shadow:0 14px 24px -20px rgba(60,40,25,.45)}
@@ -340,6 +353,21 @@
   .arch-cta span{display:inline-block; transition:transform .15s ease}
   .arch-item:hover .arch-cta span{transform:translateX(3px)}
   .archive-noscript{margin:8px 0 0; font-size:13.5px; color:var(--ink-3)}
+  @media (max-width:720px){
+    .archive{padding:6px 0 46px}
+    .arch-year-tab{min-height:48px; padding:6px 14px; font-size:16px}
+    .arch-month > summary,.arch-issue > summary{padding:11px 14px; min-height:54px}
+    .arch-month-name{font-size:17px}
+    .arch-issue-meta{font-size:12px}
+    .arch-month-body{padding:0 8px 10px}
+    .arch-issue-body{padding:0 8px 6px}
+    .arch-masthead{grid-template-columns:1fr; gap:8px; align-items:start; padding:8px 4px 14px}
+    .arch-vol{font-size:30px}
+    .arch-group summary{padding:8px 4px}
+    .arch-item{padding:10px; gap:10px}
+    .arch-thumb{flex-basis:68px; width:68px; height:68px}
+  }
+  /* 과월호 아카이브: 끝 */
 
   .pick.enter{animation:enter .26s ease both}
   @keyframes enter{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
@@ -371,12 +399,6 @@
     .season-list{grid-template-columns:1fr}
     .footer-inner{flex-direction:column; gap:14px}
     .footer-legal{flex-direction:column; gap:6px}
-    .archive{padding:6px 0 46px}
-    .arch-panel{padding:20px 16px 18px; border-radius:var(--radius)}
-    .arch-masthead{grid-template-columns:1fr; gap:12px; align-items:start; padding-bottom:16px; margin-bottom:4px}
-    .arch-vol{font-size:38px}
-    .arch-item{padding:10px; gap:10px}
-    .arch-thumb{flex-basis:68px; width:68px; height:68px}
   }
 </style>
 </head>
@@ -393,8 +415,9 @@
   - 주간 갱신 시 발급 링크·상품명·가격·한 줄 코멘트를 함께 교체할 것.
   - 상품 사진: 쿠팡 파트너스 상품 검색 썸네일(쿠팡 이미지 CDN)을 560x560 JPEG로 저장한 로컬 파일 assets/products/{slot}.jpg (외부 핫링크 아님). 주간 갱신 시 사진도 함께 교체할 것.
   - 과월호 아카이브: 아래 <script id="issueArchiveData" type="application/json"> 의 issues 배열이 데이터 소스다.
-    새 호 발행 시 (1) 이번 주 picks 카드를 지난 호 items로 옮겨 적고 (2) 새 호를 issues에 추가하고 current를 바꾸고 (3) 위 picks 그리드를 새 호로 교체한다.
-    아카이브 탭·카드·링크는 모두 이 JSON에서 렌더된다 (link.coupang.com 링크 → coupang_click 자동 추적).
+    구조는 연도 탭 → 월 아코디언 → 호수 아코디언 → 카테고리 아코디언이며, 모든 아코디언은 기본 접힘(open 속성 없음)이다. 1년치가 쌓여도 초기 높이는 최소로 유지된다.
+    각 호수 객체에는 year(2026) · month(12) 필드가 있고, 새 호 발행 시 (1) 이번 주 picks 카드를 지난 호 items로 옮겨 적고 (2) 새 호를 issues에 추가하고 current를 바꾸고 (3) 위 picks 그리드를 새 호로 교체한다.
+    아카이브 연도 탭·월·호수·카드·링크는 모두 이 JSON에서 렌더된다 (link.coupang.com 링크 → coupang_click 자동 추적).
 -->
 
 <div class="notice-bar" role="note">
@@ -814,15 +837,15 @@
     </div>
   </section>
 
-  <!-- 매거진 과월호 아카이브: #issueArchiveData(JSON) → 호수별 탭 + 카테고리 아코디언 카드 -->
+  <!-- 매거진 과월호 아카이브: #issueArchiveData(JSON) → 연도 탭 + 월/호수/카테고리 아코디언(모두 기본 접힘) -->
   <section class="archive" id="archive" aria-labelledby="archiveTitle">
     <div class="wrap">
       <div class="section-head">
         <h2 id="archiveTitle">과월호 아카이브 <span class="count" id="archiveCount">1호</span></h2>
-        <p>지난 호 다시보기 · 호수를 누르면 그 주의 큐레이션이 펼쳐집니다. 매주 월요일 새 호가 쌓여요.</p>
+        <p>지난 호 다시보기 · 연도 탭 아래에서 월 → 호수 → 카테고리를 눌러 펼쳐 봐요. 1년치가 쌓여도 기본은 접힘 상태예요.</p>
       </div>
-      <div class="archive-tabs" id="archiveTabs" role="tablist" aria-label="과월호 선택"></div>
-      <div class="archive-panels" id="archivePanels"></div>
+      <div class="archive-year-tabs" id="archiveYearTabs" role="tablist" aria-label="아카이브 연도 선택"></div>
+      <div class="archive-year-panels" id="archiveYearPanels"></div>
       <noscript><p class="archive-noscript">과월호 아카이브는 자바스크립트를 켜면 보여요. 이번 주 25선은 위 ‘이번 주의 선택’에서 모두 볼 수 있어요.</p></noscript>
     </div>
   </section>
@@ -852,7 +875,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- 과월호 아카이브 데이터 · 새 호 발행 시 issues 배열에 이전 호를 옮겨 적고 새 호를 추가한 뒤 current를 바꿉니다 -->
+<!-- 과월호 아카이브 데이터 · 새 호 발행 시 issues 배열에 이전 호를 옮겨 적고 새 호를 추가한 뒤 current를 바꿉니다. 각 호에는 year·month 필드를 둡니다. -->
 <script type="application/json" id="issueArchiveData">
 {
   "updated": "2026-12-21",
@@ -861,6 +884,8 @@
     {
       "id": "vol-01",
       "vol": "VOL. 01",
+      "year": 2026,
+      "month": 12,
       "period": "2026.12 넷째 주",
       "dateRange": "2026.12.21 ~ 12.27",
       "published": "2026-12-21",
@@ -1466,11 +1491,12 @@
     });
   });
 
-  /* 과월호 아카이브: #issueArchiveData(JSON) → 호수별 탭 + 카테고리 아코디언 카드 렌더 */
+  /* 과월호 아카이브: #issueArchiveData(JSON) → 연도 탭 → 월 아코디언 → 호수 아코디언 → 카테고리 아코디언
+     모든 details는 open 속성 없이 생성한다(기본 접힘). 1년치가 쌓여도 초기 높이는 연도 탭 + 월 줄 수뿐. */
   (function () {
     var dataEl = document.getElementById('issueArchiveData');
-    var tabsEl = document.getElementById('archiveTabs');
-    var panelsEl = document.getElementById('archivePanels');
+    var tabsEl = document.getElementById('archiveYearTabs');
+    var panelsEl = document.getElementById('archiveYearPanels');
     if (!dataEl || !tabsEl || !panelsEl) return;
     var data;
     try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
@@ -1498,9 +1524,49 @@
       return h;
     }
 
-    issues.forEach(function (issue, idx) {
-      var panelId = 'arch-panel-' + issue.id;
-      var tabId = 'arch-tab-' + issue.id;
+    function issueYear(it) {
+      var y = Number(it.year);
+      if (y) return y;
+      var m = /^(\d{4})/.exec(String(it.published || ''));
+      return m ? Number(m[1]) : new Date().getFullYear();
+    }
+    function issueMonth(it) {
+      var mo = Number(it.month);
+      if (mo) return mo;
+      var m = /^\d{4}-(\d{1,2})/.exec(String(it.published || ''));
+      return m ? Number(m[1]) : 1;
+    }
+
+    /* 연도 내림차순 → 월 내림차순 → 발행일 내림차순 */
+    var byYear = {};
+    var years = [];
+    issues.slice().sort(function (a, b) {
+      return String(b.published || '').localeCompare(String(a.published || ''));
+    }).forEach(function (it) {
+      var y = issueYear(it);
+      if (!byYear[y]) {
+        byYear[y] = { year: y, months: {}, monthList: [], issueCount: 0, itemCount: 0 };
+        years.push(y);
+      }
+      var yr = byYear[y];
+      var mo = issueMonth(it);
+      if (!yr.months[mo]) { yr.months[mo] = { month: mo, issues: [] }; yr.monthList.push(mo); }
+      yr.months[mo].issues.push(it);
+      yr.issueCount += 1;
+      yr.itemCount += (it.items || []).length;
+    });
+    years.sort(function (a, b) { return b - a; });
+    years.forEach(function (y) {
+      byYear[y].monthList.sort(function (a, b) { return b - a; });
+    });
+
+    var activeYear = years[0];
+    issues.forEach(function (it) {
+      if (it.id === data.current) activeYear = issueYear(it);
+    });
+    if (years.indexOf(activeYear) < 0) activeYear = years[0];
+
+    function buildIssue(issue) {
       var isCurrent = issue.id === data.current;
       var counts = {};
       (issue.items || []).forEach(function (it) { counts[it.cat] = (counts[it.cat] || 0) + 1; });
@@ -1508,21 +1574,7 @@
         return '<li>' + esc(c.label) + '<b>' + counts[c.key] + '</b></li>';
       }).join('');
 
-      /* 호수 탭 */
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'arch-tab' + (idx === 0 ? ' is-active' : '');
-      btn.id = tabId;
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-controls', panelId);
-      btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
-      btn.innerHTML = '<span class="arch-tab-vol">' + esc(issue.vol) + '</span>' +
-        '<span class="arch-tab-meta">' + esc(issue.period) + ' · ' + (issue.items || []).length + '선' +
-        (isCurrent ? '<em>현재 호</em>' : '') + '</span>';
-      btn.addEventListener('click', function () { selectIssue(issue.id); });
-      tabsEl.appendChild(btn);
-
-      /* 호수 패널: 마스트헤드 + 카테고리별 아코디언 */
+      /* 카테고리 아코디언: open 속성 없음 = 기본 접힘 */
       var groups = CATS.map(function (c) {
         var catItems = (issue.items || []).filter(function (it) { return it.cat === c.key; });
         if (!catItems.length) return '';
@@ -1537,35 +1589,95 @@
               '<span class="arch-cta">쿠팡에서 보기 <span aria-hidden="true">→</span></span>' +
             '</span></a>';
         }).join('');
-        return '<details class="arch-group" open>' +
-          '<summary><span class="cat ' + c.cls + '">' + esc(c.label) + '</span><span class="arch-group-name">' + esc(c.label) + ' ' + catItems.length + '선</span></summary>' +
+        return '<details class="arch-group" data-cat="' + c.key + '">' +
+          '<summary><span class="cat ' + c.cls + '">' + esc(c.label) + '</span><span class="arch-group-name">' + catItems.length + '선</span></summary>' +
           '<div class="arch-grid">' + rows + '</div></details>';
       }).join('');
 
-      var panel = document.createElement('article');
-      panel.className = 'arch-panel';
+      /* 호수 아코디언: open 속성 없음 = 기본 접힘 */
+      var issueDetails = document.createElement('details');
+      issueDetails.className = 'arch-issue';
+      issueDetails.id = 'arch-issue-' + issue.id;
+      issueDetails.setAttribute('data-issue', issue.id);
+      issueDetails.innerHTML =
+        '<summary>' +
+          '<span class="arch-issue-vol">' + esc(issue.vol) + '</span>' +
+          '<span class="arch-issue-meta">· ' + esc(issue.period) + ' (' + (issue.items || []).length + '선)</span>' +
+          (isCurrent ? '<span class="arch-badge">현재 호</span>' : '') +
+        '</summary>' +
+        '<div class="arch-issue-body">' +
+          '<header class="arch-masthead">' +
+            '<p class="arch-vol">' + esc(issue.vol) + '</p>' +
+            '<div class="arch-meta">' +
+              '<p class="arch-period">' + esc(issue.period) + ' · ' + esc(issue.dateRange) + '</p>' +
+              '<h4 class="arch-theme">' + esc(issue.theme) + '</h4>' +
+              '<p class="arch-desc">' + esc(issue.description) + '</p>' +
+              '<ul class="arch-stats">' + stats + '</ul>' +
+            '</div>' +
+          '</header>' + groups +
+        '</div>';
+      return issueDetails;
+    }
+
+    years.forEach(function (y) {
+      var yr = byYear[y];
+      var tabId = 'arch-year-tab-' + y;
+      var panelId = 'arch-year-panel-' + y;
+
+      /* 연도 탭 */
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'arch-year-tab' + (y === activeYear ? ' is-active' : '');
+      btn.id = tabId;
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-controls', panelId);
+      btn.setAttribute('aria-selected', y === activeYear ? 'true' : 'false');
+      btn.tabIndex = y === activeYear ? 0 : -1;
+      btn.setAttribute('data-year', String(y));
+      btn.innerHTML = '<span class="arch-year-num">' + esc(y) + '</span>' +
+        '<span class="arch-year-meta">' + yr.issueCount + '호 · ' + yr.itemCount + '선</span>';
+      btn.addEventListener('click', function () { selectYear(y); });
+      tabsEl.appendChild(btn);
+
+      /* 연도 패널: 월 아코디언 목록 */
+      var panel = document.createElement('div');
+      panel.className = 'arch-year-panel';
       panel.id = panelId;
       panel.setAttribute('role', 'tabpanel');
       panel.setAttribute('aria-labelledby', tabId);
-      panel.hidden = idx !== 0;
-      panel.innerHTML =
-        '<header class="arch-masthead">' +
-          '<p class="arch-vol">' + esc(issue.vol) + (isCurrent ? '<span class="arch-now">이번 주 발행</span>' : '') + '</p>' +
-          '<div class="arch-meta">' +
-            '<p class="arch-period">' + esc(issue.period) + ' · ' + esc(issue.dateRange) + '</p>' +
-            '<h3 class="arch-theme">' + esc(issue.theme) + '</h3>' +
-            '<p class="arch-desc">' + esc(issue.description) + '</p>' +
-            '<ul class="arch-stats">' + stats + '</ul>' +
-          '</div>' +
-        '</header>' + groups;
+      panel.setAttribute('data-year', String(y));
+      panel.hidden = y !== activeYear;
+
+      yr.monthList.forEach(function (mo) {
+        var mrec = yr.months[mo];
+        var monthItemCount = mrec.issues.reduce(function (n, it) { return n + (it.items || []).length; }, 0);
+
+        /* 월 아코디언: open 속성 없음 = 기본 접힘 */
+        var monthDetails = document.createElement('details');
+        monthDetails.className = 'arch-month';
+        monthDetails.setAttribute('data-year', String(y));
+        monthDetails.setAttribute('data-month', (mo < 10 ? '0' : '') + mo);
+
+        var summary = document.createElement('summary');
+        summary.innerHTML = '<span class="arch-month-name">' + y + '년 ' + mo + '월</span>' +
+          '<span class="arch-sum-meta">· ' + mrec.issues.length + '개 호수 (' + monthItemCount + '선)</span>';
+        monthDetails.appendChild(summary);
+
+        var body = document.createElement('div');
+        body.className = 'arch-month-body';
+        mrec.issues.forEach(function (issue) { body.appendChild(buildIssue(issue)); });
+        monthDetails.appendChild(body);
+        panel.appendChild(monthDetails);
+      });
+
       panelsEl.appendChild(panel);
     });
 
-    function selectIssue(id) {
-      issues.forEach(function (issue) {
-        var btn = document.getElementById('arch-tab-' + issue.id);
-        var panel = document.getElementById('arch-panel-' + issue.id);
-        var on = issue.id === id;
+    function selectYear(y) {
+      years.forEach(function (yy) {
+        var btn = document.getElementById('arch-year-tab-' + yy);
+        var panel = document.getElementById('arch-year-panel-' + yy);
+        var on = yy === y;
         if (btn) {
           btn.classList.toggle('is-active', on);
           btn.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -1575,16 +1687,16 @@
       });
     }
 
-    selectIssue(data.current && issues.some(function (i) { return i.id === data.current; }) ? data.current : issues[0].id);
+    selectYear(activeYear);
 
     tabsEl.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var order = issues.map(function (i) { return i.id; });
-      var active = tabsEl.querySelector('.arch-tab.is-active');
-      var pos = active ? order.indexOf(active.id.replace('arch-tab-', '')) : 0;
-      var next = (pos + (e.key === 'ArrowRight' ? 1 : -1) + order.length) % order.length;
-      selectIssue(order[next]);
-      var nb = document.getElementById('arch-tab-' + order[next]);
+      var active = tabsEl.querySelector('.arch-year-tab.is-active');
+      var pos = active ? years.indexOf(Number(active.getAttribute('data-year'))) : 0;
+      if (pos < 0) pos = 0;
+      var next = (pos + (e.key === 'ArrowRight' ? 1 : -1) + years.length) % years.length;
+      selectYear(years[next]);
+      var nb = document.getElementById('arch-year-tab-' + years[next]);
       if (nb) nb.focus();
     });
 
