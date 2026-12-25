@@ -3,6 +3,18 @@
 2040 여성(20~40대)을 위한 한국어 주간 생활 큐레이션 랜딩페이지입니다.
 기존 `blue-ocean-tools` 저장소·도메인·디자인·추적과 **완전히 분리**된 신규 GitHub Pages 사이트입니다.
 
+## 2026-12-25 추가 — 블로그 연재 07~22호 64선 (`#series`)
+- 네이버 블로그 `dailyselect2040` 연재 **07~22호 16호 · 64개 상품**을 허브 우회 랜딩 슬롯으로 추가(정적 HTML).
+- 앵커: 호수 `#ep07`~`#ep22` (`details.ser-issue`) · 상품 카드 `#ep07-1`~`#ep22-4` (`article.ser-card`) — 딥링크로 열면 해당 호가 자동 펼침·스크롤.
+- 구성: 검색 입력(`#serSearch`, 상품명·역할·스펙·이런 분께·아쉬운 점) · 필터 7종(전체 64 / 고가 특집 12 / 1~5만 원대 52 / 가전·주방 16 / 살림·인테리어 20 / 스마트·디지털 8 / 케어·웰니스 20) · 호수 바로가기 칩 16개 · 전체 펼치기(`#serToggleAll`).
+- 모든 호는 기본 접힘(open 속성 없음). 검색어·필터가 있을 때만 맞는 호를 자동 펼침.
+- **링크 상태**: 64개 상품의 쿠팡 파트너스 링크는 아직 발급 전 → 각 카드에 `링크 업데이트 예정` 배지(`.ser-pending`) + `<button class="ser-cta is-pending" data-link-ready="0">쿠팡 링크 업데이트 예정</button>`(클릭 시 토스트, 외부 이동 0). 일반 쿠팡 링크로 대체하지 않음.
+- 상품 사진: `assets/series/epNN-K.jpg` 64장(납품 ZIP `02_사진` 실사를 560×560 JPEG로 contain 정규화, `object-fit:contain`, 비율 깨짐 0).
+- 데이터·빌드: `work/daily-select-2040-build/series-07-22.json` ← `build_data.py`(ZIP 해제본 `work/ds2040-07-22-extract/` 파싱) → `build_section.py`(섹션 HTML) → `patch_hub.py`(index.html 주입, 멱등) · `build_llms.py`(llms.txt) · `verify_hub.py`(Playwright 46항목).
+- 납품 HTML 링크 대조: ZIP 3종의 `01_본문.html` 허브 링크 80/80이 루트(`…/daily-select-2040/`)만 사용(앵커 0) → 불일치 없음. 추후 앵커 링크(`…/#ep07`)로 바꿔도 그대로 동작.
+- `llms.txt` 신설(GEO), `sitemap.xml` lastmod 2026-12-25.
+- 검증 기록: `work/daily-select-2040-build/screenshots/verify-local.json` · `verify-live.json`(46/46 PASS) · `live-1280.png` · `live-390.png`.
+
 ## 현재 상태 (2026-12-21)
 - **GitHub Pages 라이브**: https://ddaa2244-crypto.github.io/daily-select-2040/ (HTTP 200, `main` / root)
 - **VOL. 01 · 2026.12 넷째 주 — 25선** (기존 20선 + 인스타그램 캐러셀 SET 1·2에서 소개한 신규 5선)
@@ -28,8 +40,10 @@
 ## 파일
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 랜딩페이지 본체 (VOL. 01 25선 · 5카테고리 필터 · 연/월별 접힘 과월호 아카이브 · 시즌 캘린더 · 대가성 고지) |
+| `index.html` | 랜딩페이지 본체 (VOL. 01 25선 · 5카테고리 필터 · **블로그 연재 07~22호 64선 `#series`** · 연/월별 접힘 과월호 아카이브 · 시즌 캘린더 · 대가성 고지) |
 | `assets/products/*.jpg` | 카드 상품 사진 25종 (560×560, 슬롯별 `beauty-01`~`gift-04` + `beauty-05`, `home-05~08`) |
+| `assets/series/epNN-K.jpg` | 블로그 연재 07~22호 상품 사진 64종 (560×560 JPEG, 슬롯 `ep07-1`~`ep22-4`) |
+| `llms.txt` | AI 검색·GEO용 사이트 요약 (페이지 구성·연재 07~22호 64선 목록·링크 상태·고지) |
 | `og-cover.png` | 1200×630 OG/대표 이미지 |
 | `robots.txt` | 검색 로봇 허용 + 사이트맵 |
 | `sitemap.xml` | 단일 URL 사이트맵 (주간 갱신) |
@@ -56,6 +70,7 @@ gh api -X POST repos/ddaa2244-crypto/daily-select-2040/pages \
 ## 쿠팡 파트너스 링크 교체 방법
 `index.html` 상단 주석 참고. 각 카드의 `<a class="pick-cta" …>` 에서 `href` 와 `data-link-ready="1"`, `<h3>`·`.pick-price`·`.reason` 을 함께 교체합니다.
 쿠팡 파트너스 `상품 링크` → 상품 검색 → `링크 생성` → 채널 아이디 `dailyhub2040` 선택 → 단축 URL 복사.
+- **연재 07~22호 카드 링크 발급 시**: `article.ser-card`(id `epNN-K`) 안의 `<button class="ser-cta is-pending" data-link-ready="0" …>쿠팡 링크 업데이트 예정</button>` 을 `<a class="ser-cta is-ready" href="https://link.coupang.com/a/…" target="_blank" rel="nofollow sponsored noopener" data-link-ready="1" data-coupang-slot="epNN-K" data-item-title="상품명">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>` 로 바꾸고, 같은 카드의 `<span class="ser-pending">링크 업데이트 예정</span>` 배지를 지웁니다. (GA4 `coupang_click` 이벤트는 위임 추적으로 자동 수집, `placement: "series"`)
 
 ## 주간 갱신 규칙
 - 매주 월요일 오전: 부하1이 `picks` 25개 초안 → 비씨야가 스펙·표현·대가성 고지·링크 검수 → `index.html` 카드 교체 → 푸시.
@@ -71,3 +86,4 @@ gh api -X POST repos/ddaa2244-crypto/daily-select-2040/pages \
 - 상품 사진 반영 후 라이브 검증: `../screenshots/verify-report-hub-live-2040-photos.json`, `hub-live-2040-with-photos-mobile.png`, `hub-live-2040-with-photos-desktop.png` (검증 스크립트 `../_build/verify_hub_photos.py`)
 - 25선 + 과월호 아카이브(연/월별 접힘 개편) 검증(데스크톱 1280 · 모바일 390): `../screenshots/verify-hub-archive-reorg-local.json` · `verify-hub-archive-reorg-live.json` (스크립트 `../_build/verify_hub_archive.py`) — 카드 25·아카이브 25·연도 탭·월/호수/카테고리 아코디언 기본 접힘과 단계별 펼침·필터·`coupang_click` 이벤트· 다년/다월 합성 데이터(2026.11 + 2027.01) 자동 그룹 검증
 - 스크린샷: `../screenshots/2026-12-21-hub-archive-reorg-{local|live}-{desktop|mobile}-archive-{collapsed,month-open,issue-open,expanded-top,expanded-full}.png` · `-top.png`
+- 블로그 연재 07~22호 64선 검증(2026-12-25): `work/daily-select-2040-build/screenshots/verify-local.json` · `verify-live.json` (46/46 PASS) — 앵커 16/16 호수·64/64 카드, 콘솔 에러 0, 390/1280 가로 넘침 0(접힘·펼침·검색), 필터·검색·해시 딥링크·토스트·이미지 64장 200 확인. 스크린샷: `live-1280.png` · `live-390.png` · `live-1280-ep07.png` · `live-390-ep07.png`
