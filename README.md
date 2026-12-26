@@ -15,6 +15,15 @@
 - `llms.txt` 신설(GEO), `sitemap.xml` lastmod 2026-12-25.
 - 검증 기록: `work/daily-select-2040-build/screenshots/verify-local.json` · `verify-live.json`(46/46 PASS) · `live-1280.png` · `live-390.png`.
 
+## 2026-12-26 추가 — Tier-1 에디토리얼 3단계 선택 가이드 (`#series-guide`)
+- 연재 07~22호(16호 · 64선) 섹션 맨 위(`#series` section-head 아래, `ser-tools` 위)에 3단계 선택 가이드를 신설 — 이전에는 `daily-select-2040` 에 의사결정 트리 컴포넌트가 없었고, 01→02→03 구조를 새로 넣었습니다.
+- 구조: **01 공간·상황**(주방 / 옷·세탁 / 침실·몸 / 현관·거실 / 머리·발 / 외출·스마트) → **02 고민**(선택한 공간의 호수 2~3개, 예: 주방 → 음식물처리기 EP.07 · 식기세척기 EP.18 · 프라이팬 EP.20) → **03 기준**(그 호의 4종 역할·가격) → 추천 요약 라인(제품명·가격·역할·이런 분께·아쉬운 점) + `EP.07 · 02번 카드로 이동`(`#ep07-2`) · `이 호 전체 보기`(`#ep07`) 점프. 02만 고르면 후보 호수 요약이 먼저 표시됩니다.
+- 스타일: 허브 팔레트 그대로 — `--card`/`--line` 헤어라인 · Hahmlet 세리프 제목·번호(`01/02/03`) · 와인 `--wine` 1px 보더 선택 버튼(활성 시 `--wine-tint`) · 라운드 999px 필 · 과한 그림자·원색 배지·화살표 도해 없음.
+- 접근성/점진적 향상: 선택 버튼 `aria-pressed`, 결과 `aria-live="polite"`, JS 없으면 인터랙티브 단계(`#sgLive`)는 숨고 `<details open id="seriesGuideAll">` '16호 64선 전체 목록 펼쳐 보기'(6개 공간 그룹 · 호수 16 · 상품 64 = 링크 80)만 펼쳐져 전체를 볼 수 있습니다.
+- 점프 동작: 접힌 `<details class="ser-issue">` 를 펼치고 해당 카드로 스크롤, 검색·필터가 켜져 있으면 '전체'로 초기화 후 이동. 기존 검색/필터/딥링크(`#ep07`, `#ep07-1`) 동작은 그대로입니다.
+- 소스: `work/daily-select-2040-build/apply_series_guide.py` (series-07-22.json → series.css/series-section.html/series.js → `patch_hub.py` 멱등 재주입). 데이터: `<script type="application/json" id="seriesGuideData">`.
+- 검증: `work/decision-tree-redesign-2026-12-26/qa_ds_local.json` (PC 1280·모바일 390 가로 넘침 0, 콘솔 에러 0, 보존: 쿠팡 링크 27 href(주간 25 + 주석 2)·JSON `link` 25·`<img>` 90·GA4·JSON-LD·앵커 `#ep07~#ep22`·카드 `#ep07-1~#ep22-4` 64개 전부 유지).
+
 ## 현재 상태 (2026-12-21)
 - **GitHub Pages 라이브**: https://ddaa2244-crypto.github.io/daily-select-2040/ (HTTP 200, `main` / root)
 - **VOL. 01 · 2026.12 넷째 주 — 25선** (기존 20선 + 인스타그램 캐러셀 SET 1·2에서 소개한 신규 5선)

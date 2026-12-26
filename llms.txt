@@ -13,7 +13,7 @@
 ## 페이지 구성 (같은 페이지의 앵커)
 
 - [이번 주의 선택 25선](https://ddaa2244-crypto.github.io/daily-select-2040/#picks) — 카테고리 필터(뷰티 · 살림·주방 · 홈카페·가전 · 웰니스 · 선물), 쿠팡 파트너스 링크 연결됨
-- [블로그 연재 07~22호 64선](https://ddaa2244-crypto.github.io/daily-select-2040/#series) — 호수별 아코디언(EP.07~EP.22) · 상품명·스펙 검색 · 유형(고가 특집 / 1~5만 원대)·주제(가전·주방 / 살림·인테리어 / 스마트·디지털 / 케어·웰니스) 필터
+- [블로그 연재 07~22호 64선](https://ddaa2244-crypto.github.io/daily-select-2040/#series) — 호수별 아코디언(EP.07~EP.22) · 상품명·스펙 검색 · 유형(고가 특집 / 1~5만 원대)·주제(가전·주방 / 살림·인테리어 / 스마트·디지털 / 케어·웰니스) 필터 · [3단계 선택 가이드(#series-guide)](https://ddaa2244-crypto.github.io/daily-select-2040/#series-guide): 01 공간·상황 → 02 고민(호수) → 03 기준(제품) → 추천 요약 + `#epNN-K` 카드 점프 (JS 없으면 16호 64선 전체 목록)
 - [과월호 아카이브](https://ddaa2244-crypto.github.io/daily-select-2040/#archive) — 연도·월·호수·카테고리별 지난 호 다시보기
 - [시즌 캘린더](https://ddaa2244-crypto.github.io/daily-select-2040/#calendar) · [고르는 기준](https://ddaa2244-crypto.github.io/daily-select-2040/#how)
 

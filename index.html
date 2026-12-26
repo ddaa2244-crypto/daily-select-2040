@@ -486,6 +486,68 @@
     .ser-thumb{aspect-ratio:4 / 3}
     .ser-toggle{margin-left:0}
   }
+  /* SERIES-GUIDE CSS:START */
+  /* ===== 선택 가이드: Tier-1 에디토리얼 3단계(01 → 02 → 03) · JS 없으면 전체 목록만 열림 ===== */
+  .dg{margin:0 0 20px;padding:26px 26px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 18px 40px -28px rgba(60,40,25,.35)}
+  .dg-head{margin:0}
+  .dg-eyebrow{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--wine)}
+  .dg-head h3{margin:0;font-family:var(--serif);font-size:clamp(21px,2.2vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.36;color:var(--ink)}
+  .dg-sub{margin:8px 0 0;font-size:13.5px;line-height:1.65;color:var(--ink-3)}
+  .dg-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 14px;margin-top:16px;padding:16px 0 14px;border-top:1px solid var(--line)}
+  .dg-step:first-child{margin-top:20px}
+  .dg-no{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink-3);letter-spacing:.02em;line-height:1.5;font-variant-numeric:tabular-nums}
+  .dg-step.is-done .dg-no{color:var(--wine)}
+  .dg-step.is-current .dg-no{color:var(--wine-deep)}
+  .dg-step.is-locked .dg-q h4{color:var(--ink-3)}
+  .dg-q h4{margin:0 0 10px;font-size:15.5px;font-weight:700;letter-spacing:-.015em;line-height:1.4;color:var(--ink-2)}
+  .dg-step.is-current .dg-q h4{color:var(--ink)}
+  .dg-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .dg-opt{display:inline-flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:40px;padding:8px 15px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font:inherit;font-size:13.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:var(--ink-2);text-align:left;cursor:pointer;transition:border-color .14s ease,color .14s ease,background-color .14s ease}
+  .dg-opt small{font-size:11.5px;font-weight:500;color:var(--ink-3);letter-spacing:0}
+  .dg-opt:hover{border-color:var(--wine);color:var(--wine-deep)}
+  .dg-opt[aria-pressed="true"]{border-color:var(--wine);background:var(--wine-tint);color:var(--wine-deep)}
+  .dg-opt[aria-pressed="true"] small{color:var(--wine-deep);opacity:.85}
+  .dg-lock{margin:0;font-size:13px;line-height:1.6;color:var(--ink-3)}
+  .dg-result{margin-top:16px;padding:18px 0 0;border-top:1px solid var(--line)}
+  .dg-hint{margin:0;font-size:13.5px;font-weight:500;line-height:1.65;color:var(--ink-3)}
+  .dg-rec-label{margin:0 0 6px;font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--wine)}
+  .dg-rec-name,.dg-issue-name{margin:0 0 4px;font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:-.02em;line-height:1.36;color:var(--ink)}
+  .dg-rec-meta,.dg-issue-meta{margin:0 0 10px;font-size:13px;font-weight:600;line-height:1.55;color:var(--ink-3)}
+  .dg-rec-meta b{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .dg-rec-role{color:var(--wine-deep)}
+  .dg-rec-why,.dg-rec-warn,.dg-issue-desc{margin:0 0 6px;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+  .dg-rec-why span,.dg-rec-warn span{display:inline-block;margin-right:6px;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--ink-3)}
+  .dg-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .dg-jump{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+  .dg-jump:hover{background:var(--ink);color:var(--paper)}
+  .dg-jump-ghost{border-color:var(--line-2);color:var(--ink-2)}
+  .dg-jump-ghost:hover{background:var(--card);border-color:var(--wine);color:var(--wine-deep)}
+  .dg-all{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .dg-all > summary{font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer;list-style:none}
+  .dg-all > summary::-webkit-details-marker{display:none}
+  .dg-all > summary::after{content:"+";margin-left:8px;font-family:var(--serif);font-weight:600;color:var(--wine)}
+  .dg-all[open] > summary::after{content:"–"}
+  .dg-all > summary:hover{color:var(--wine-deep)}
+  .dg-all-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 26px;margin-top:14px}
+  .dg-all-group h4{margin:0 0 2px;font-family:var(--serif);font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--wine-deep)}
+  .dg-all-group h4 span{margin-left:6px;font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--ink-3);letter-spacing:0}
+  .dg-all-group ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  .dg-all-group li{font-size:12.5px;line-height:1.6;color:var(--ink-2);padding-top:5px;border-top:1px solid var(--line)}
+  .dg-all-group li > a{font-weight:700;color:var(--ink);text-decoration:none}
+  .dg-all-group li > a b{font-family:var(--serif);font-weight:600;color:var(--wine);margin-right:4px}
+  .dg-all-group li > a:hover{color:var(--wine-deep);text-decoration:underline;text-underline-offset:3px}
+  .dg-all-group li .dg-all-items{display:block;color:var(--ink-3)}
+  .dg-all-group li .dg-all-items a{color:var(--ink-2);text-decoration:none}
+  .dg-all-group li .dg-all-items a:hover{color:var(--wine-deep);text-decoration:underline;text-underline-offset:3px}
+  @media (max-width:720px){
+    .dg{padding:18px 15px 16px}
+    .dg-step{grid-template-columns:30px minmax(0,1fr);gap:2px 10px}
+    .dg-no{font-size:15px}
+    .dg-opt{padding:9px 13px}
+    .dg-rec-name,.dg-issue-name{font-size:19px}
+    .dg-all-grid{grid-template-columns:1fr;gap:12px}
+  }
+  /* SERIES-GUIDE CSS:END */
   /* 블로그 연재 07~22호: 끝 */
 
   /* 반응형 */
@@ -903,6 +965,85 @@
       <h2 id="seriesTitle">블로그 연재 07~22호 <span class="count" id="seriesCount">16호 · 64선</span></h2>
       <p>네이버 블로그 ‘오늘의 선택 2040’ 연재 07~22호에서 다룬 64개 상품을 호수별로 모았습니다. 글에서 보신 제품은 호수 번호나 검색으로 바로 찾아보세요. 가격은 각 글의 기준일(2026년 12월 24~25일) 스냅샷입니다.</p>
     </div>
+    <!-- SERIES-GUIDE:START · Tier-1 에디토리얼 3단계 선택 가이드(01 공간 → 02 고민 → 03 제품). JS가 없으면 아래 '16호 64선 전체 목록'만 펼쳐진다. -->
+    <section class="dg" id="series-guide" aria-labelledby="seriesGuideTitle">
+      <header class="dg-head">
+        <p class="dg-eyebrow">DECISION GUIDE · 3단계 선택</p>
+        <h3 id="seriesGuideTitle">16호 64선, 내 상황으로 고르기</h3>
+        <p class="dg-sub">01 공간 → 02 고민 → 03 제품 순서로 누르면 맞는 카드를 바로 짚어 드려요. 고른 제품 카드로 이동합니다.</p>
+      </header>
+
+      <div class="dg-live" id="sgLive" hidden>
+        <div class="dg-step is-current" data-sg-step="1">
+          <span class="dg-no" aria-hidden="true">01</span>
+          <div class="dg-q">
+            <h4 id="sgQ1">어느 공간·상황이 먼저인가요?</h4>
+            <div class="dg-opts" role="group" aria-labelledby="sgQ1">
+                <button class="dg-opt" type="button" data-sg-q="1" data-sg-val="kitchen" aria-pressed="false">주방<small>음식물처리기 · 식기세척기 · 프라이팬</small></button>
+                <button class="dg-opt" type="button" data-sg-q="1" data-sg-val="laundry" aria-pressed="false">옷·세탁<small>의류관리기 · 겨울 빨래</small></button>
+                <button class="dg-opt" type="button" data-sg-q="1" data-sg-val="body" aria-pressed="false">침실·몸<small>숙면 · 목어깨 · 체중계</small></button>
+                <button class="dg-opt" type="button" data-sg-q="1" data-sg-val="home" aria-pressed="false">현관·거실<small>신발정리 · 거실 러그 · 공구</small></button>
+                <button class="dg-opt" type="button" data-sg-q="1" data-sg-val="groom" aria-pressed="false">머리·발<small>고데기 · 발각질 케어</small></button>
+                <button class="dg-opt" type="button" data-sg-q="1" data-sg-val="out" aria-pressed="false">외출·스마트<small>겨울 캠핑 · 스마트홈 · 보조배터리</small></button>
+            </div>
+          </div>
+        </div>
+        <div class="dg-step is-locked" data-sg-step="2">
+          <span class="dg-no" aria-hidden="true">02</span>
+          <div class="dg-q">
+            <h4 id="sgQ2">무엇이 고민인가요?</h4>
+            <p class="dg-lock" id="sgLock2">01에서 공간을 먼저 고르세요.</p>
+            <div class="dg-opts" role="group" aria-labelledby="sgQ2" id="sgOpts2" hidden></div>
+          </div>
+        </div>
+        <div class="dg-step is-locked" data-sg-step="3">
+          <span class="dg-no" aria-hidden="true">03</span>
+          <div class="dg-q">
+            <h4 id="sgQ3">이 호의 4종 중 어떤 기준이 가장 중요한가요?</h4>
+            <p class="dg-lock" id="sgLock3">02에서 고민을 먼저 고르세요.</p>
+            <div class="dg-opts" role="group" aria-labelledby="sgQ3" id="sgOpts3" hidden></div>
+          </div>
+        </div>
+
+        <div class="dg-result" id="sgResult" aria-live="polite">
+          <p class="dg-hint" id="sgHint">01에서 공간·상황을 고르면 여기에 추천이 나옵니다.</p>
+          <div class="dg-issue" id="sgIssue" hidden>
+            <p class="dg-rec-label">후보 호수</p>
+            <h4 class="dg-issue-name" id="sgIssueName"></h4>
+            <p class="dg-issue-meta" id="sgIssueMeta"></p>
+            <p class="dg-issue-desc" id="sgIssueDesc"></p>
+            <p class="dg-actions"><a class="dg-jump dg-jump-ghost" id="sgIssueOpen" href="#ep07">이 호 펼쳐 보기 <span aria-hidden="true">→</span></a></p>
+          </div>
+          <div class="dg-rec" id="sgRec" hidden>
+            <p class="dg-rec-label">추천</p>
+            <h4 class="dg-rec-name" id="sgName"></h4>
+            <p class="dg-rec-meta" id="sgMeta"></p>
+            <p class="dg-rec-why" id="sgWhy"></p>
+            <p class="dg-rec-warn" id="sgWarn"></p>
+            <p class="dg-actions">
+              <a class="dg-jump" id="sgJump" href="#ep07-1">제품 카드로 이동 <span aria-hidden="true">→</span></a>
+              <a class="dg-jump dg-jump-ghost" id="sgIssueJump" href="#ep07">이 호 전체 보기</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <details class="dg-all" id="seriesGuideAll" open>
+        <summary>16호 64선 전체 목록 펼쳐 보기</summary>
+        <div class="dg-all-grid">
+<div class="dg-all-group"><h4>주방<span>음식물처리기 · 식기세척기 · 프라이팬</span></h4><ul><li><a href="#ep07"><b>EP.07</b> 음식물처리기 4종</a><span class="dg-all-items"><a href="#ep07-1">미닉스 더 플렌더 MAX MNFD-200G</a> · <a href="#ep07-2">쿠쿠 에코웨일 큐브 CFD-FNL201DCGW</a> · <a href="#ep07-3">린클 프라임S RC-Prime S320</a> · <a href="#ep07-4">스마트카라 블레이드X 그라나이트 SC-D0404-A</a></span></li><li><a href="#ep18"><b>EP.18</b> 식기세척기 4종</a><span class="dg-all-items"><a href="#ep18-1">삼성 비스포크 AI 12인용 빌트인 DW80F71Y1UEWS</a> · <a href="#ep18-2">LG 디오스 오브제컬렉션 12인용 빌트인 DUE4BGL1E</a> · <a href="#ep18-3">쿠쿠 스팀 살균 14인용 빌트인 CDW-BS1410BWE</a> · <a href="#ep18-4">밀레 G 7130 C SCU CLST 오토도스</a></span></li><li><a href="#ep20"><b>EP.20</b> 프라이팬 4종</a><span class="dg-all-items"><a href="#ep20-1">키친아트 뉴 티타늄 코팅 프라이팬 28cm</a> · <a href="#ep20-2">해피콜 체인지 다이아몬드 IH 프라이팬 28cm</a> · <a href="#ep20-3">네오플램 드셰프 IH 프라이팬 28cm</a> · <a href="#ep20-4">테팔 인덕션 티타늄 1X 트렌디쿡 28cm</a></span></li></ul></div>
+<div class="dg-all-group"><h4>옷·세탁<span>의류관리기 · 겨울 빨래</span></h4><ul><li><a href="#ep13"><b>EP.13</b> 의류관리기 4종</a><span class="dg-all-items"><a href="#ep13-1">LG 스타일러 오브제컬렉션 3벌 SC3GVE</a> · <a href="#ep13-2">삼성 비스포크 에어드레서 DF18CB8600ER</a> · <a href="#ep13-3">LG 스타일러 AI 오브제컬렉션 5벌 SC5GMR52CS</a> · <a href="#ep13-4">삼성 비스포크 AI 에어드레서 DF80H24R1D</a></span></li><li><a href="#ep12"><b>EP.12</b> 겨울 빨래 4종</a><span class="dg-all-items"><a href="#ep12-1">필립스 보풀제거기 GC-026 블루</a> · <a href="#ep12-2">코멧 홈 메쉬 사각 세탁망 50×60cm 4개</a> · <a href="#ep12-3">코멧 홈 접이식 대형 빨래건조대 그레이</a> · <a href="#ep12-4">두리펀 엘린 특대형 빨래건조대 6단</a></span></li></ul></div>
+<div class="dg-all-group"><h4>침실·몸<span>숙면 · 목어깨 · 체중계</span></h4><ul><li><a href="#ep11"><b>EP.11</b> 숙면·침실 4종</a><span class="dg-all-items"><a href="#ep11-1">예그리나 푹잠 경추베개 4060</a> · <a href="#ep11-2">슬립핏 4D 고급 암막 수면안대</a> · <a href="#ep11-3">Macks 오리지널 귀마개 50쌍</a> · <a href="#ep11-4">말랑하니 뒤집으면 꺼지는 국민 수유등</a></span></li><li><a href="#ep14"><b>EP.14</b> 목어깨 안마기 4종</a><span class="dg-all-items"><a href="#ep14-1">릴렉스파 3D텐션 목어깨 마사지기 J230</a> · <a href="#ep14-2">제스파 해피메이트 온열 목어깨 마사지기 ZP954SK</a> · <a href="#ep14-3">오아 바디케어 무선 안마기 쿠션형 OMS-031BE</a> · <a href="#ep14-4">웰시 목 베개 마사지기 WT-C7001</a></span></li><li><a href="#ep22"><b>EP.22</b> 체중계 4종</a><span class="dg-all-items"><a href="#ep22-1">카스 디지털 체중계 HE-70</a> · <a href="#ep22-2">오므론 디지털 체중계 HN-289</a> · <a href="#ep22-3">샤오미 인바디 체중계 S400</a> · <a href="#ep22-4">카스 스마트 체성분 체중계 BFA-S15</a></span></li></ul></div>
+<div class="dg-all-group"><h4>현관·거실<span>신발정리 · 거실 러그 · 공구</span></h4><ul><li><a href="#ep09"><b>EP.09</b> 현관 신발정리 4종</a><span class="dg-all-items"><a href="#ep09-1">스토피아 간편조립 신발정리대 6단 12족</a> · <a href="#ep09-2">리빙해피 룸트 신발정리대 슬림 10단</a> · <a href="#ep09-3">하스몰 조립식 현관 신발장 60cm 5단</a> · <a href="#ep09-4">오라플 현관문 모던 우산꽂이 10구</a></span></li><li><a href="#ep17"><b>EP.17</b> 거실 러그 4종</a><span class="dg-all-items"><a href="#ep17-1">인룸 소프트 헤링본 러그 그레이</a> · <a href="#ep17-2">가온길카페트 워셔블 컬러팝 아치 러그 그레이</a> · <a href="#ep17-3">모두의러그 데일리 극세사 단모 거실 러그 그레이</a> · <a href="#ep17-4">하루꿈 포근한 장모 러그</a></span></li><li><a href="#ep19"><b>EP.19</b> 공구 4종</a><span class="dg-all-items"><a href="#ep19-1">탐사 무선 전동 드라이버 세트 3.7V</a> · <a href="#ep19-2">히오키 비접촉 검전기 3480-40</a> · <a href="#ep19-3">종원 디지털 각도기 수평계</a> · <a href="#ep19-4">탐사 고급 오토락 자동 줄자 5m</a></span></li></ul></div>
+<div class="dg-all-group"><h4>머리·발<span>고데기 · 발각질 케어</span></h4><ul><li><a href="#ep16"><b>EP.16</b> 고데기 4종</a><span class="dg-all-items"><a href="#ep16-1">유닉스 세라믹 판고데기 UCI-A2521N</a> · <a href="#ep16-2">비달사순 아이핑크 38mm VSCD121PIK</a> · <a href="#ep16-3">로페 오리지널 볼륨 고데기 LI-0007</a> · <a href="#ep16-4">CKI 휴대용 미니 고데기 CKI-0700</a></span></li><li><a href="#ep15"><b>EP.15</b> 발각질 케어 4종</a><span class="dg-all-items"><a href="#ep15-1">티타니아 샌드 풋파일</a> · <a href="#ep15-2">아크로 FG01 전동 발각질 제거기</a> · <a href="#ep15-3">바렌 양면 스텐 프로 발각질 제거기</a> · <a href="#ep15-4">웰빙헬스팜 고운발 명품 풋크림</a></span></li></ul></div>
+<div class="dg-all-group"><h4>외출·스마트<span>겨울 캠핑 · 스마트홈 · 보조배터리</span></h4><ul><li><a href="#ep08"><b>EP.08</b> 겨울 캠핑 입문 4종</a><span class="dg-all-items"><a href="#ep08-1">코멧 편안한 아웃도어 와이드 캠핑 의자 2개+가방 2개</a> · <a href="#ep08-2">코멧 머미형 사계절용 침낭 220×80cm 1950g</a> · <a href="#ep08-3">노마드캠핑 THE BLACK 슬림 좌식 테이블</a> · <a href="#ep08-4">나스카피 에그 LED 차박 캠핑랜턴 그린</a></span></li><li><a href="#ep10"><b>EP.10</b> 스마트홈 입문 4종</a><span class="dg-all-items"><a href="#ep10-1">타포 스마트 에너지 모니터링 플러그 16A (P110M)</a> · <a href="#ep10-2">헤이홈 원격제어 스마트 플러그 Pro (GKW-PG192)</a> · <a href="#ep10-3">타포 멀티 컬러 전구 8.7W L530E</a> · <a href="#ep10-4">헤이홈 스마트 무드등 (GKW-MD082)</a></span></li><li><a href="#ep21"><b>EP.21</b> 보조배터리 4종</a><span class="dg-all-items"><a href="#ep21-1">팬톤 PGB-20 10000mAh</a> · <a href="#ep21-2">모루이 MT-45 20000mAh</a> · <a href="#ep21-3">샤오미 PB2030MI 20000mAh</a> · <a href="#ep21-4">삼성 EB-P4520 20000mAh</a></span></li></ul></div>
+        </div>
+      </details>
+    </section>
+    <script type="application/json" id="seriesGuideData">{"groups": [{"id": "kitchen", "label": "주방", "hint": "음식물처리기 · 식기세척기 · 프라이팬", "question": "주방에서 무엇이 고민인가요?", "eps": ["07", "18", "20"]}, {"id": "laundry", "label": "옷·세탁", "hint": "의류관리기 · 겨울 빨래", "question": "옷과 세탁, 어느 쪽이 먼저인가요?", "eps": ["13", "12"]}, {"id": "body", "label": "침실·몸", "hint": "숙면 · 목어깨 · 체중계", "question": "침실과 몸, 어느 쪽이 먼저인가요?", "eps": ["11", "14", "22"]}, {"id": "home", "label": "현관·거실", "hint": "신발정리 · 거실 러그 · 공구", "question": "현관과 거실, 어느 쪽이 먼저인가요?", "eps": ["09", "17", "19"]}, {"id": "groom", "label": "머리·발", "hint": "고데기 · 발각질 케어", "question": "머리와 발, 어느 쪽이 먼저인가요?", "eps": ["16", "15"]}, {"id": "out", "label": "외출·스마트", "hint": "겨울 캠핑 · 스마트홈 · 보조배터리", "question": "외출과 스마트, 어느 쪽이 먼저인가요?", "eps": ["08", "10", "21"]}], "issues": {"07": {"anchor": "ep07", "no": "07", "short": "음식물처리기", "kindLabel": "고가 특집", "themeLabel": "가전·주방", "range": "328,900원~667,700원", "theme": "음식물처리기 4종, 본체 값보다 필터와 방식이 먼저다", "items": [{"anchor": "ep07-1", "rank": "01", "name": "미닉스 더 플렌더 MAX MNFD-200G", "role": "3L·900W 건조분쇄, 소음 18dB", "price": "416,000원", "forWhom": "2~4인 가구, 한 번에 1.5kg 안팎을 모아서 저녁에 한 번 돌리려는 집.", "cons": "1점 후기 약 6% · 900W · 필터 24,300원꼴 3~4개월 · 9.3kg"}, {"anchor": "ep07-2", "rank": "02", "name": "쿠쿠 에코웨일 큐브 CFD-FNL201DCGW", "role": "2L 건조분쇄, 32만 원대 입문", "price": "328,900원", "forWhom": "1~3인 가구, 가장 낮은 가격과 낮은 소음 표기로 시작하려는 집.", "cons": "2L · 리뷰 356건 · 필터 3~4개월 · 눌어붙음 후기"}, {"anchor": "ep07-3", "rank": "03", "name": "린클 프라임S RC-Prime S320", "role": "24시간 미생물 분해", "price": "658,000원", "forWhom": "음식물을 모아 두는 일이 싫고, 비우는 횟수를 줄이고 싶은 1~3인 가구.", "cons": "658,000원 · 24시간 가동 · 투입 금지 재료 · 흙 비우기 · 9.1kg"}, {"anchor": "ep07-4", "rank": "04", "name": "스마트카라 블레이드X 그라나이트 SC-D0404-A", "role": "5L 대용량·강력 모드", "price": "667,700원", "forWhom": "4인 이상 가구, 한 번에 3L 가까이 넣고 강력 모드로 뼈까지 처리하려는 집.", "cons": "667,700원 · 18.5kg·깊이 500mm · 소음 38dB · IoT 계정 번거로움"}]}, "08": {"anchor": "ep08", "no": "08", "short": "겨울 캠핑 입문", "kindLabel": "1~5만 원대", "themeLabel": "살림·인테리어", "range": "22,800원~29,900원", "theme": "겨울 캠핑 입문, 의자·침낭·테이블·랜턴 네 개로 시작한다", "items": [{"anchor": "ep08-1", "rank": "01", "name": "코멧 편안한 아웃도어 와이드 캠핑 의자 2개+가방 2개", "role": "앉을 자리 · 의자 2개 세트", "price": "27,990원", "forWhom": "차로 옮기는 오토캠핑, 피크닉·공원 나들이 의자가 필요한 분.", "cons": "접은 길이 1m · 개당 2.4kg · 하중 100kg 표기"}, {"anchor": "ep08-2", "rank": "02", "name": "코멧 머미형 사계절용 침낭 220×80cm 1950g", "role": "잘 곳 · 이불 겸용 침낭", "price": "25,540원", "forWhom": "전기 사이트에서 가족 수대로 침낭을 맞추고 이불로도 쓰려는 분.", "cons": "온도 등급 미표기 · 압축가방 정리 요령 · 차캠핑용 부피"}, {"anchor": "ep08-3", "rank": "03", "name": "노마드캠핑 THE BLACK 슬림 좌식 테이블", "role": "좌식 테이블 · 1.4kg 접이식", "price": "22,800원", "forWhom": "텐트 안이나 돗자리에서 커피·간식을 올릴 작고 가벼운 테이블이 필요한 분.", "cons": "낮은 좌식 높이 · 작은 상판 · 바람에 날림 주의"}, {"anchor": "ep08-4", "rank": "04", "name": "나스카피 에그 LED 차박 캠핑랜턴 그린", "role": "보조 조명 · 350루멘", "price": "29,900원", "forWhom": "텐트 안 분위기 조명과 테이블 조명을 하나로 쓰려는 분.", "cons": "350루멘 · 배터리 용량·방수 등급 미표기 · 충전식"}]}, "09": {"anchor": "ep09", "no": "09", "short": "현관 신발정리", "kindLabel": "1~5만 원대", "themeLabel": "살림·인테리어", "range": "12,120원~15,790원", "theme": "좁은 현관, 신발장 세 가지와 우산꽂이 하나로 정리한다", "items": [{"anchor": "ep09-1", "rank": "01", "name": "스토피아 간편조립 신발정리대 6단 12족", "role": "낮은 신발정리대 6단 12족", "price": "12,120원", "forWhom": "원룸·자취방, 현관 틈새에 낮은 신발정리대를 하나 두려는 분.", "cons": "조립 시 힘 필요 · 마감 거침 · 흔들림 · 260mm 이상 앞코 나옴"}, {"anchor": "ep09-2", "rank": "02", "name": "리빙해피 룸트 신발정리대 슬림 10단", "role": "좁은 폭 26.5cm · 10단", "price": "15,790원", "forWhom": "현관 폭이 좁고 세로로 최대한 많이 수납하려는 분.", "cons": "170cm 높이 · 부츠 눕혀 보관 · 270mm 이상 튀어나옴 · 잔기스"}, {"anchor": "ep09-3", "rank": "03", "name": "하스몰 조립식 현관 신발장 60cm 5단", "role": "문 닫힌 선반형 신발장 60cm", "price": "14,900원", "forWhom": "현관 안쪽에 폭 60cm 자리를 비울 수 있고 문 닫힌 선반형 신발장이 필요한 분.", "cons": "5단이라 부츠 수납 어려움 · 플라스틱 조립식 · 옵션은 5·7단뿐"}, {"anchor": "ep09-4", "rank": "04", "name": "오라플 현관문 모던 우산꽂이 10구", "role": "젖은 우산 자리 · 10구", "price": "12,900원", "forWhom": "젖은 우산을 현관문 뒤 좁은 자리에 세워 두려는 분.", "cons": "리뷰 수·물받이 구조 미확인 · 10구에 장우산은 빡빡함 · 문 간섭 확인"}]}, "10": {"anchor": "ep10", "no": "10", "short": "스마트홈 입문", "kindLabel": "1~5만 원대", "themeLabel": "스마트·디지털", "range": "11,400원~37,230원", "theme": "스마트홈 입문, 플러그 둘·전구 하나·무드등 하나로 시작한다", "items": [{"anchor": "ep10-1", "rank": "01", "name": "타포 스마트 에너지 모니터링 플러그 16A (P110M)", "role": "16A·MAX 3680W 전력 모니터링", "price": "15,400원", "forWhom": "어떤 가전이 전기를 많이 먹는지 찾고, 허브 없이 스마트홈 첫 기기를 시작하려는 분.", "cons": "본체 커서 옆 콘센트 가림 · 2.4GHz 전용 · Wi-Fi 끊김 시 제어 불가"}, {"anchor": "ep10-2", "rank": "02", "name": "헤이홈 원격제어 스마트 플러그 Pro (GKW-PG192)", "role": "16A·권장 2,800W · 한국어 앱", "price": "18,920원", "forWhom": "헤이홈 앱을 이미 쓰거나, 국내 앱과 고객센터·16A 정격을 우선하는 분.", "cons": "매터 아님 · 리뷰 284건 · 21,900원이면 타포보다 비쌈 · 2.4GHz"}, {"anchor": "ep10-3", "rank": "03", "name": "타포 멀티 컬러 전구 8.7W L530E", "role": "E26 · 1,600만 색 스마트 전구", "price": "11,400원", "forWhom": "기존 스탠드·등기구를 바꾸지 않고 조명 분위기를 바꾸려는 분.", "cons": "60W급 밝기 · 컬러 모드 밝기 감소 · 첫 Wi-Fi 연결 번거로움"}, {"anchor": "ep10-4", "rank": "04", "name": "헤이홈 스마트 무드등 (GKW-MD082)", "role": "헤이홈 앱 연동 무드등", "price": "37,230원", "forWhom": "헤이홈 앱으로 플러그와 무드등을 한 번에 묶어 쓰려는 분, 침실 조명을 스마트하게 바꾸려는 분.", "cons": "37,230원 · 2.4GHz Wi-Fi 의존 · 밝기·색상 수치 미표기"}]}, "11": {"anchor": "ep11", "no": "11", "short": "숙면·침실", "kindLabel": "1~5만 원대", "themeLabel": "케어·웰니스", "range": "5,900원~22,800원", "theme": "잘 안 오는 밤, 베개·안대·귀마개·수면등 네 개로 침실을 바꾼다", "items": [{"anchor": "ep11-1", "rank": "01", "name": "예그리나 푹잠 경추베개 4060", "role": "40×60cm 경추베개 · 높이 조절", "price": "22,800원", "forWhom": "목이 뻐근하거나 옆으로 자는 시간이 길어 자세를 고정하고 싶은 분.", "cons": "높이 선택 불가 · 솜 빼기 번거로움 · 50×70 커버 호환 안 됨"}, {"anchor": "ep11-2", "rank": "02", "name": "슬립핏 4D 고급 암막 수면안대", "role": "4D 입체형 암막 수면안대", "price": "5,900원", "forWhom": "아침 햇빛이나 침실 불빛 때문에 일찍 깨는 분.", "cons": "리뷰 수 미확인 · 코 부분 빛 샘 가능 · 밴드 압박"}, {"anchor": "ep11-3", "rank": "03", "name": "Macks 오리지널 귀마개 50쌍", "role": "NRR 33 폼 귀마개 · 50쌍", "price": "18,600원", "forWhom": "층간소음·코골이·거리 소리 때문에 잠이 깨는 분.", "cons": "옆으로 자면 빠짐 · 1~2회 재사용 · 알람 소리 감소"}, {"anchor": "ep11-4", "rank": "04", "name": "말랑하니 뒤집으면 꺼지는 국민 수유등", "role": "뒤집으면 켜지는 수면등 · 타이머", "price": "18,900원", "forWhom": "밤에 일어나거나 아이를 돌보며 은은한 불빛이 필요한 분, 침대 옆 수면등을 찾는 분.", "cons": "2단계 밝기뿐 · 타이머 스티커 잘 떨어짐 · 잔량 표시 없음"}]}, "12": {"anchor": "ep12", "no": "12", "short": "겨울 빨래", "kindLabel": "1~5만 원대", "themeLabel": "살림·인테리어", "range": "4,830원~27,560원", "theme": "겨울 빨래, 보풀·세탁망·건조대 두 개로 버틴다", "items": [{"anchor": "ep12-1", "rank": "01", "name": "필립스 보풀제거기 GC-026 블루", "role": "AA 건전지 · 8,800rpm 보풀제거기", "price": "12,510원", "forWhom": "얇은 니트의 작은 보풀을 가끔 정리하고, 쓰지 않을 때 배터리 충전을 기다리기 싫은 분.", "cons": "힘 약함(후기 17/40) · 세기 조절 없음 · 건전지 교체 · 넓은 면은 나눠 밀기"}, {"anchor": "ep12-2", "rank": "02", "name": "코멧 홈 메쉬 사각 세탁망 50×60cm 4개", "role": "지퍼형 세탁망 50×60cm · 4개", "price": "4,830원", "forWhom": "니트·란제리·수영복을 세탁기에 돌리며 보호하고 싶은 분.", "cons": "50×60 대형 4개뿐 · 지퍼 밴드 안으로 넣어야 함 · 라벨 확인 필수"}, {"anchor": "ep12-3", "rank": "03", "name": "코멧 홈 접이식 대형 빨래건조대 그레이", "role": "2단 접이식 건조대 · 124cm", "price": "14,380원", "forWhom": "원룸·1~2인 가구, 이불 한 장과 수건을 2만 원 안쪽으로 말리려는 분.", "cons": "견고함 보통 39% · 펼친 가로 1.24m · 날카로운 마감 · 하단 고정 약함"}, {"anchor": "ep12-4", "rank": "04", "name": "두리펀 엘린 특대형 빨래건조대 6단", "role": "특대형 6단 건조대 · 바퀴 6개", "price": "27,560원", "forWhom": "3~4인 가족, 이불·수건 빨래가 많고 세로 공간을 쓰고 싶은 분.", "cons": "조립 필요 · 연마제 제거 필수 · 바퀴 바닥 기스 · 겨울이불은 위험"}]}, "13": {"anchor": "ep13", "no": "13", "short": "의류관리기", "kindLabel": "고가 특집", "themeLabel": "가전·주방", "range": "920,130원~1,750,000원", "theme": "의류관리기 4종, 용량 표기보다 먼저 재야 할 세 가지", "items": [{"anchor": "ep13-1", "rank": "01", "name": "LG 스타일러 오브제컬렉션 3벌 SC3GVE", "role": "3벌 슬림 바디 · 29분 코스", "price": "1,190,000원", "forWhom": "폭 44.5cm 자리에 넣고 셔츠·니트 위주로 짧은 29분 코스를 자주 돌리는 분.", "cons": "바지관리기·자동환기 없음, 두꺼운 코트는 1~2벌, 흔들 때 진동"}, {"anchor": "ep13-2", "rank": "02", "name": "삼성 비스포크 에어드레서 DF18CB8600ER", "role": "3~5벌 · 듀얼제트스팀", "price": "920,130원", "forWhom": "90만 원대 예산, 폭 44.5cm 자리, 조용한 바람식 털기를 원하는 분.", "cons": "바지관리기 없음, 2023년 모델, 하의 1벌만, 2026년 신기능 없음"}, {"anchor": "ep13-3", "rank": "03", "name": "LG 스타일러 AI 오브제컬렉션 5벌 SC5GMR52CS", "role": "5벌+바지 1벌 · 바지관리기", "price": "1,750,000원", "forWhom": "정장 바지 칼주름까지 기계로 세우고 5벌 이상을 자주 돌리는 분.", "cons": "폭 60cm·문 열림 119cm, 빌트인 스티머 없음, AI건조 시간 편차 지적"}, {"anchor": "ep13-4", "rank": "04", "name": "삼성 비스포크 AI 에어드레서 DF80H24R1D", "role": "5~9벌 · AI건조", "price": "1,690,660원", "forWhom": "4인 가족 외투와 침구를 한 번에 돌리고 폭 60cm 자리와 조용한 바람식을 원하는 분.", "cons": "90kg·폭 59.5cm, 두꺼운 외투는 2~3벌, 문 닫힘 지적 후 개선"}]}, "14": {"anchor": "ep14", "no": "14", "short": "목어깨 안마기", "kindLabel": "1~5만 원대", "themeLabel": "케어·웰니스", "range": "38,930원~47,150원", "theme": "겨울 목어깨 안마기, 목에 거느냐 기대느냐가 먼저다", "items": [{"anchor": "ep14-1", "rank": "01", "name": "릴렉스파 3D텐션 목어깨 마사지기 J230", "role": "걸이형 · 3단계 온열", "price": "38,930원", "forWhom": "목과 승모근만 풀면 되고 3만 원대로 처음 목어깨 안마기를 사는 분.", "cons": "약 1.3kg, 온열 온도 미표기, 5V 2A 어댑터 별매"}, {"anchor": "ep14-2", "rank": "02", "name": "제스파 해피메이트 온열 목어깨 마사지기 ZP954SK", "role": "걸이형 · 방향 전환 온열", "price": "42,600원", "forWhom": "리뷰가 쌓인 어깨 걸침형 온열 안마기를 4만 원대로 찾는 분.", "cons": "팔로 당겨야 함, 마른 체형에 딱딱, 온열 온도 미표기"}, {"anchor": "ep14-3", "rank": "03", "name": "오아 바디케어 무선 안마기 쿠션형 OMS-031BE", "role": "쿠션형 · 목·허리·종아리", "price": "44,800원", "forWhom": "사무실 의자에 두고 점심시간 15분씩, 목·허리·종아리를 한 대로 쓰려는 분.", "cons": "강도·온열 단계 표기 없음, 1.2kg, 체중 실어 누르면 안 됨"}, {"anchor": "ep14-4", "rank": "04", "name": "웰시 목 베개 마사지기 WT-C7001", "role": "베개형 · 누워서 승모근", "price": "47,150원", "forWhom": "저녁마다 침대에 누워 10~15분 승모근을 누르고 싶은 분.", "cons": "1.5kg, 베개형이라 눕는 자리 필요, 리모컨 분실 주의"}]}, "15": {"anchor": "ep15", "no": "15", "short": "발각질 케어", "kindLabel": "1~5만 원대", "themeLabel": "케어·웰니스", "range": "4,500원~18,810원", "theme": "발뒤꿈치 각질, 깎는 도구와 바르는 크림을 같이 본다", "items": [{"anchor": "ep15-1", "rank": "01", "name": "티타니아 샌드 풋파일", "role": "수동 양면 풋파일", "price": "4,500원", "forWhom": "얇게 일어나는 각질을 매주 1~2회 가볍게 정리하는 분.", "cons": "두꺼운 굳은살엔 힘 듦, 각질 끼어 자주 세척, 마른 상태 세게 밀면 상처"}, {"anchor": "ep15-2", "rank": "02", "name": "아크로 FG01 전동 발각질 제거기", "role": "전동 발각질 제거기 · 롤러 3종", "price": "18,810원", "forWhom": "두꺼운 굳은살을 매주 같은 자리에서 손힘 덜 들여 정리하는 분.", "cons": "가루 흡입 없음, 본체 틈에 가루, 소음"}, {"anchor": "ep15-3", "rank": "03", "name": "바렌 양면 스텐 프로 발각질 제거기", "role": "304 스테인리스 양면 풋파일", "price": "17,900원", "forWhom": "위생적으로 씻어 쓰는 스테인리스 풋파일을 찾는 분.", "cons": "손힘 필요, 가루 날림, 두꺼운 굳은살은 여러 번"}, {"anchor": "ep15-4", "rank": "04", "name": "웰빙헬스팜 고운발 명품 풋크림", "role": "우레아·글리세린 풋크림 110g×2", "price": "7,620원", "forWhom": "매일 밤 발뒤꿈치에 바르고 양말을 신어 마무리하는 분.", "cons": "단지형, 끈적임, 멘톨·향료"}]}, "16": {"anchor": "ep16", "no": "16", "short": "고데기", "kindLabel": "1~5만 원대", "themeLabel": "케어·웰니스", "range": "14,900원~49,400원", "theme": "겨울 머리 정리, 판·봉·볼륨·미니 네 역할로 나눈다", "items": [{"anchor": "ep16-1", "rank": "01", "name": "유닉스 세라믹 판고데기 UCI-A2521N", "role": "판고데기 · 120~200도 5단계", "price": "24,900원", "forWhom": "첫 고데기, 앞머리와 끝 C컬을 저렴하게 시작하는 분.", "cons": "자동 꺼짐 표기 없음, 열이 약하다는 후기, 220V 전용"}, {"anchor": "ep16-2", "rank": "02", "name": "비달사순 아이핑크 38mm VSCD121PIK", "role": "봉고데기 · 38mm · 25단계", "price": "36,900원", "forWhom": "어깨 아래 긴 머리에 굵은 웨이브를 매일 직접 만드는 분.", "cons": "단발엔 컬 덜 걸림, 코팅 벗겨짐 후기, 무게 미표기"}, {"anchor": "ep16-3", "rank": "03", "name": "로페 오리지널 볼륨 고데기 LI-0007", "role": "뿌리 볼륨 전용", "price": "49,400원", "forWhom": "정수리가 납작하고 뿌리 볼륨을 매일 살리는 분.", "cons": "보조용, 강한 열 후기, 380g"}, {"anchor": "ep16-4", "rank": "04", "name": "CKI 휴대용 미니 고데기 CKI-0700", "role": "휴대용 미니 판고데기 · 180g", "price": "14,900원", "forWhom": "회사와 여행에서 앞머리와 잔머리만 5분 안에 고치는 분.", "cons": "열판 좁음, 스위치 위치 불편, 보조용"}]}, "17": {"anchor": "ep17", "no": "17", "short": "거실 러그", "kindLabel": "1~5만 원대", "themeLabel": "살림·인테리어", "range": "14,383원~39,030원", "theme": "겨울 거실 러그, 단모와 장모가 갈리고 관리가 갈린다", "items": [{"anchor": "ep17-1", "rank": "01", "name": "인룸 소프트 헤링본 러그 그레이", "role": "100×150cm 단모 헤링본", "price": "14,383원", "forWhom": "원룸이나 침대 옆에 100×150cm 단모를 저렴하게 까는 분.", "cons": "100×150cm라 넓은 거실엔 작음, 모서리 고정 필요"}, {"anchor": "ep17-2", "rank": "02", "name": "가온길카페트 워셔블 컬러팝 아치 러그 그레이", "role": "150×200cm 워셔블 아치", "price": "28,038원", "forWhom": "소파 앞 150×200cm를 세탁기로 자주 빨아 쓰려는 분.", "cons": "세탁 후 밀착 약화 후기, 접힌 자국 3일, 얇은 두께"}, {"anchor": "ep17-3", "rank": "03", "name": "모두의러그 데일리 극세사 단모 거실 러그 그레이", "role": "170×230cm 고밀도 단모", "price": "39,030원", "forWhom": "거실 소파 앞 170×230cm를 따뜻한 단모로 채우는 분.", "cons": "170×230cm 부피, 세탁 후 변형 걱정, 두께는 보통"}, {"anchor": "ep17-4", "rank": "04", "name": "하루꿈 포근한 장모 러그", "role": "대형 장모 · 미끄럼방지 표기", "price": "18,900원", "forWhom": "침대 옆에 폭신한 장모를 2만 원 안쪽에 깔고 싶은 분.", "cons": "장모라 먼지·머리카락 끼임, 치수 옵션 확인 필요"}]}, "18": {"anchor": "ep18", "no": "18", "short": "식기세척기", "kindLabel": "고가 특집", "themeLabel": "가전·주방", "range": "656,570원~2,590,000원", "theme": "식기세척기 4종, 본체 값보다 먼저 설치 자리를 재라", "items": [{"anchor": "ep18-1", "rank": "01", "name": "삼성 비스포크 AI 12인용 빌트인 DW80F71Y1UEWS", "role": "12인용 빌트인 · AI 세척", "price": "934,600원", "forWhom": "3~4인 가구 빌트인을 90만 원대로 들이면서 AI 세척과 앱 제어를 같이 쓰고 싶은 분.", "cons": "열풍 건조 없음·연수장치 없음·2단 선반·제조국 태국"}, {"anchor": "ep18-2", "rank": "02", "name": "LG 디오스 오브제컬렉션 12인용 빌트인 DUE4BGL1E", "role": "12인용 빌트인 · 100℃ 트루스팀", "price": "950,000원", "forWhom": "유리잔 물얼룩을 줄이고 싶고 빌트인 자리(폭·높이 600·815mm)가 이미 있는 분.", "cons": "열풍 건조 없음·3단 선반 없음·걸레받이 150mm 전용"}, {"anchor": "ep18-3", "rank": "03", "name": "쿠쿠 스팀 살균 14인용 빌트인 CDW-BS1410BWE", "role": "14인용 · 120℃ 스팀·열풍 건조", "price": "656,570원", "forWhom": "4인 이상 식구나 냄비·프라이팬까지 한 번에 넣고 싶고 예산은 70만 원 안쪽인 분.", "cons": "물 사용량 16.3L로 4종 중 가장 많음·UV 살균 미지원·앱 제어 없음"}, {"anchor": "ep18-4", "rank": "04", "name": "밀레 G 7130 C SCU CLST 오토도스", "role": "세미 빌트인 · 33dB 오토도스", "price": "2,590,000원", "forWhom": "밤에 돌려도 조용해야 하고 세제 자동 투입과 수입 프리미엄을 원하는 분.", "cons": "2등급·전용 PowerDisk 세제·259만 원 값·A/S 거점이 국산보다 좁음"}]}, "19": {"anchor": "ep19", "no": "19", "short": "공구", "kindLabel": "1~5만 원대", "themeLabel": "살림·인테리어", "range": "3,140원~29,900원", "theme": "셀프 인테리어 공구, 체결·안전·수평·실측 네 개면 시작된다", "items": [{"anchor": "ep19-1", "rank": "01", "name": "탐사 무선 전동 드라이버 세트 3.7V", "role": "3.7V · 비트 47개 세트", "price": "27,060원", "forWhom": "가구 조립과 피스 조임을 손과 드라이버 대신 맡기고 싶은 입문자.", "cons": "최대 토크 5Nm로 벽 타공 불가·3.7V 저전압·배터리 일체형"}, {"anchor": "ep19-2", "rank": "02", "name": "히오키 비접촉 검전기 3480-40", "role": "AC 40~600V · 25g 펜슬형", "price": "29,900원", "forWhom": "등기구·콘센트·분전함 주변에서 차단기가 확실히 내려졌는지 확인하고 싶은 분.", "cons": "접지선·차폐선·직류 감지 불가·조명 LED 없음·차단기 차단은 별도"}, {"anchor": "ep19-3", "rank": "03", "name": "종원 디지털 각도기 수평계", "role": "각도·수평을 숫자로", "price": "16,030원", "forWhom": "액자·선반·가구 다리를 숫자 각도로 맞추고 싶은 분.", "cons": "레이저 선 없음·긴 벽 전체 수평 맞추기엔 부족"}, {"anchor": "ep19-4", "rank": "04", "name": "탐사 고급 오토락 자동 줄자 5m", "role": "5m · 19mm 폭 · 자동 잠금", "price": "3,140원", "forWhom": "액자·선반 높이를 재서 바로 표시하고 싶은 분.", "cons": "19mm 좁은 줄폭·3m 이상 뽑으면 휘어짐"}]}, "20": {"anchor": "ep20", "no": "20", "short": "프라이팬", "kindLabel": "1~5만 원대", "themeLabel": "가전·주방", "range": "12,800원~42,900원", "theme": "프라이팬 28cm 4종, 코팅 이름보다 열원부터 확인하라", "items": [{"anchor": "ep20-1", "rank": "01", "name": "키친아트 뉴 티타늄 코팅 프라이팬 28cm", "role": "가스레인지 전용 · 불소수지 코팅", "price": "12,800원", "forWhom": "가스레인지에서 1만 원대 첫 팬을 가볍게 들이고 싶은 분.", "cons": "인덕션 불가·무게 표기 없음·불소수지 코팅"}, {"anchor": "ep20-2", "rank": "02", "name": "해피콜 체인지 다이아몬드 IH 프라이팬 28cm", "role": "IH 호환 · 680g", "price": "15,900원", "forWhom": "인덕션에서 1만 원대로 가볍고 손에 덜 부담되는 팬을 찾는 분.", "cons": "식기세척기·오븐 불가·중국 OEM·평가 편차"}, {"anchor": "ep20-3", "rank": "03", "name": "네오플램 드셰프 IH 프라이팬 28cm", "role": "세라믹 코팅 · 국산 IH", "price": "22,990원", "forWhom": "세라믹 코팅과 국산 IH 팬을 2만 원대로 찾는 분.", "cons": "리뷰 36건으로 적음·유리뚜껑 별도·무게 미표기"}, {"anchor": "ep20-4", "rank": "04", "name": "테팔 인덕션 티타늄 1X 트렌디쿡 28cm", "role": "스테인리스 3중바닥 · IH", "price": "42,900원", "forWhom": "스테인리스 몸체에 코팅팬, 3중바닥 구조를 4만 원대로 사고 싶은 분.", "cons": "무코팅 스텐팬 아님·가격 변동 큼(29,900~42,900원)·무게 미확인"}]}, "21": {"anchor": "ep21", "no": "21", "short": "보조배터리", "kindLabel": "1~5만 원대", "themeLabel": "스마트·디지털", "range": "18,900원~41,310원", "theme": "보조배터리 4종, mAh보다 Wh와 무게를 먼저 본다", "items": [{"anchor": "ep21-1", "rank": "01", "name": "팬톤 PGB-20 10000mAh", "role": "38.5Wh · 22.5W · 내장 케이블 3개", "price": "18,900원", "forWhom": "가방에 케이블을 따로 챙기기 싫고 가벼운 보조배터리를 찾는 분.", "cons": "내장선은 18W·8핀 12W로 느림·4대 동시 출력 미공개·10000mAh"}, {"anchor": "ep21-2", "rank": "02", "name": "모루이 MT-45 20000mAh", "role": "74Wh · 총 45W · 415g", "price": "24,800원", "forWhom": "20000mAh를 가장 낮은 1,000mAh당 가격으로 들이고 싶은 분.", "cons": "약 415g·45W는 총출력·가격 변동 큼(16,200~29,300원)"}, {"anchor": "ep21-3", "rank": "03", "name": "샤오미 PB2030MI 20000mAh", "role": "74Wh · 33W · 케이블 일체형", "price": "34,800원", "forWhom": "케이블 일체형 20000mAh를 33W로 쓰고 싶은 분.", "cons": "정격 용량 12,000mAh·잔량 LED 점 표시·350g"}, {"anchor": "ep21-4", "rank": "04", "name": "삼성 EB-P4520 20000mAh", "role": "74Wh · 45W · C포트 3개", "price": "41,310원", "forWhom": "갤럭시 초고속 충전과 C포트 3개를 함께 쓰고 싶은 분.", "cons": "402g으로 가장 무거움·동시 충전 시 출력 분배·입력 25W로 완충이 느림"}]}, "22": {"anchor": "ep22", "no": "22", "short": "체중계", "kindLabel": "1~5만 원대", "themeLabel": "케어·웰니스", "range": "15,710원~34,900원", "theme": "체중계 4종, 숫자 하나면 될 때와 앱으로 추이를 볼 때가 다르다", "items": [{"anchor": "ep22-1", "rank": "01", "name": "카스 디지털 체중계 HE-70", "role": "체중만 · 최대 180kg", "price": "15,710원", "forWhom": "앱 없이 몸무게 숫자만 빠르게 확인하고 싶은 분.", "cons": "체중만·앱 기록 없음·오차·내구성 걱정 후기 일부·색상별 가격 차이"}, {"anchor": "ep22-2", "rank": "02", "name": "오므론 디지털 체중계 HN-289", "role": "체중만 · 0.1kg · 6mm 강화유리", "price": "27,070원", "forWhom": "브랜드 체중계로 숫자만 정확히 확인하고 싶은 분.", "cons": "백라이트 없음·체중만·앱 연동 없음·최대 150kg"}, {"anchor": "ep22-3", "rank": "03", "name": "샤오미 인바디 체중계 S400", "role": "체성분 25지표 · 블루투스", "price": "29,600원", "forWhom": "체성분 지표를 앱에 쌓아 변화 추이를 보고 싶은 분.", "cons": "건전지 미포함(AAA 3개 별도)·앱 연결 번거로움 후기·손잡이 없는 발판형"}, {"anchor": "ep22-4", "rank": "04", "name": "카스 스마트 체성분 체중계 BFA-S15", "role": "체성분 8항목 · 블루투스", "price": "34,900원", "forWhom": "국내 브랜드 체성분계를 후기가 많은 제품으로 고르고 싶은 분.", "cons": "전원·크기 고시 미표기·체성분 정확도 아쉬움 후기 일부·판매처별 가격 차이"}]}}}</script>
+    <!-- SERIES-GUIDE:END -->
+
+
     <div class="ser-tools">
       <div class="ser-search">
         <svg class="ser-search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
@@ -3316,6 +3457,219 @@
     toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-on'); }, 2600);
   });
 })();
+
+/* SERIES-GUIDE JS:START */
+/* 블로그 연재 07~22호: Tier-1 에디토리얼 3단계 선택 가이드(01 공간 → 02 고민 → 03 제품) */
+(function () {
+  var root = document.getElementById('series-guide');
+  if (!root) return;
+  var live = document.getElementById('sgLive');
+  var allBox = document.getElementById('seriesGuideAll');
+  var dataEl = document.getElementById('seriesGuideData');
+  if (!live || !dataEl) return;
+  var data;
+  try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+
+  var steps = Array.prototype.slice.call(live.querySelectorAll('.dg-step'));
+  var opts1 = Array.prototype.slice.call(live.querySelectorAll('.dg-opt[data-sg-q="1"]'));
+  var opts2 = document.getElementById('sgOpts2');
+  var opts3 = document.getElementById('sgOpts3');
+  var lock2 = document.getElementById('sgLock2');
+  var lock3 = document.getElementById('sgLock3');
+  var q2 = document.getElementById('sgQ2');
+  var hint = document.getElementById('sgHint');
+  var issueBox = document.getElementById('sgIssue');
+  var recBox = document.getElementById('sgRec');
+  var issueName = document.getElementById('sgIssueName');
+  var issueMeta = document.getElementById('sgIssueMeta');
+  var issueDesc = document.getElementById('sgIssueDesc');
+  var issueOpen = document.getElementById('sgIssueOpen');
+  var sgName = document.getElementById('sgName');
+  var sgMeta = document.getElementById('sgMeta');
+  var sgWhy = document.getElementById('sgWhy');
+  var sgWarn = document.getElementById('sgWarn');
+  var sgJump = document.getElementById('sgJump');
+  var sgIssueJump = document.getElementById('sgIssueJump');
+  var state = { g: null, ep: null, item: null };
+  var DEFAULT_Q2 = '무엇이 고민인가요?';
+
+  function groupById(id) {
+    for (var i = 0; i < data.groups.length; i++) { if (data.groups[i].id === id) return data.groups[i]; }
+    return null;
+  }
+  function issueOf(ep) { return data.issues[ep] || null; }
+  function makeOpt(q, val, label, small) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dg-opt';
+    b.setAttribute('data-sg-q', q);
+    b.setAttribute('data-sg-val', val);
+    b.setAttribute('aria-pressed', 'false');
+    b.appendChild(document.createTextNode(label));
+    if (small) { var s = document.createElement('small'); s.textContent = small; b.appendChild(s); }
+    return b;
+  }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
+
+  function fillStep2() {
+    clear(opts2);
+    var g = groupById(state.g);
+    if (!g) {
+      opts2.hidden = true;
+      lock2.hidden = false;
+      q2.textContent = DEFAULT_Q2;
+      return;
+    }
+    q2.textContent = g.question;
+    g.eps.forEach(function (ep) {
+      var iss = issueOf(ep);
+      if (!iss) return;
+      opts2.appendChild(makeOpt('2', ep, iss.short, iss.kindLabel + ' · ' + iss.range));
+    });
+    opts2.hidden = false;
+    lock2.hidden = true;
+  }
+  function fillStep3() {
+    clear(opts3);
+    var iss = issueOf(state.ep);
+    if (!iss) {
+      opts3.hidden = true;
+      lock3.hidden = false;
+      return;
+    }
+    iss.items.forEach(function (it) {
+      opts3.appendChild(makeOpt('3', it.anchor, it.role, it.price));
+    });
+    opts3.hidden = false;
+    lock3.hidden = true;
+  }
+  function syncPressed() {
+    opts1.forEach(function (b) { b.setAttribute('aria-pressed', state.g === b.getAttribute('data-sg-val') ? 'true' : 'false'); });
+    Array.prototype.slice.call(opts2.querySelectorAll('.dg-opt')).forEach(function (b) {
+      b.setAttribute('aria-pressed', state.ep === b.getAttribute('data-sg-val') ? 'true' : 'false');
+    });
+    Array.prototype.slice.call(opts3.querySelectorAll('.dg-opt')).forEach(function (b) {
+      b.setAttribute('aria-pressed', state.item === b.getAttribute('data-sg-val') ? 'true' : 'false');
+    });
+  }
+  function syncSteps() {
+    var cur = !state.g ? '1' : (!state.ep ? '2' : (!state.item ? '3' : null));
+    steps.forEach(function (s) {
+      var n = s.getAttribute('data-sg-step');
+      var done = (n === '1' && !!state.g) || (n === '2' && !!state.ep) || (n === '3' && !!state.item);
+      var locked = (n === '2' && !state.g) || (n === '3' && !state.ep);
+      s.classList.toggle('is-done', done);
+      s.classList.toggle('is-locked', locked);
+      s.classList.toggle('is-current', n === cur);
+    });
+  }
+  function renderResult() {
+    var iss = issueOf(state.ep);
+    var item = null;
+    if (iss && state.item) {
+      for (var i = 0; i < iss.items.length; i++) { if (iss.items[i].anchor === state.item) { item = iss.items[i]; break; } }
+    }
+    if (item) {
+      hint.hidden = true;
+      issueBox.hidden = true;
+      recBox.hidden = false;
+      sgName.textContent = item.name;
+      sgMeta.innerHTML = '<b>' + item.price + '</b> · <span class="dg-rec-role">' + item.role + '</span> · EP.' + iss.no + ' ' + iss.short + ' · 기준일 ' + '2026.12.24~25 확인 스냅샷';
+      sgWhy.innerHTML = '<span>이런 분께</span> ' + item.forWhom;
+      sgWarn.innerHTML = '<span>아쉬운 점</span> ' + item.cons;
+      sgJump.setAttribute('href', '#' + item.anchor);
+      sgJump.innerHTML = 'EP.' + iss.no + ' · ' + item.rank + '번 카드로 이동 <span aria-hidden="true">→</span>';
+      sgIssueJump.setAttribute('href', '#' + iss.anchor);
+      return;
+    }
+    if (iss) {
+      hint.hidden = true;
+      recBox.hidden = true;
+      issueBox.hidden = false;
+      issueName.textContent = 'EP.' + iss.no + ' · ' + iss.short + ' 4종';
+      issueMeta.textContent = iss.kindLabel + ' · ' + iss.themeLabel + ' · ' + iss.range;
+      issueDesc.textContent = iss.theme;
+      issueOpen.setAttribute('href', '#' + iss.anchor);
+      issueOpen.innerHTML = 'EP.' + iss.no + ' 호 펼쳐 보기 <span aria-hidden="true">→</span>';
+      return;
+    }
+    issueBox.hidden = true;
+    recBox.hidden = true;
+    hint.hidden = false;
+    hint.textContent = '01에서 공간·상황을 고르면 여기에 추천이 나옵니다.';
+  }
+  function render() {
+    syncPressed();
+    syncSteps();
+    renderResult();
+  }
+
+  // 01 (공간) 선택
+  opts1.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.getAttribute('data-sg-val');
+      state.g = (state.g === v) ? null : v;
+      state.ep = null;
+      state.item = null;
+      fillStep2();
+      fillStep3();
+      render();
+    });
+  });
+  // 02 (고민·호수) 선택 — 위임
+  opts2.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.dg-opt') : null;
+    if (!btn) return;
+    var v = btn.getAttribute('data-sg-val');
+    state.ep = (state.ep === v) ? null : v;
+    state.item = null;
+    fillStep3();
+    render();
+  });
+  // 03 (제품) 선택 — 위임
+  opts3.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.dg-opt') : null;
+    if (!btn) return;
+    var v = btn.getAttribute('data-sg-val');
+    state.item = (state.item === v) ? null : v;
+    render();
+  });
+
+  // 추천 카드 점프: 접힌 호수를 펼치고 해당 카드로 스크롤
+  var seriesRoot = document.getElementById('series');
+  function jumpTo(anchor) {
+    var target = anchor ? document.getElementById(anchor) : null;
+    if (!target) return false;
+    var issue = target.closest ? target.closest('.ser-issue') : null;
+    if (issue && issue.hidden && seriesRoot) {
+      var allBtn = seriesRoot.querySelector('.ser-filter[data-ser-filter="all"]');
+      if (allBtn) allBtn.click();
+      var inp = document.getElementById('serSearch');
+      if (inp && inp.value) { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+    }
+    if (issue) issue.open = true;
+    try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (err) { target.scrollIntoView(); }
+    if (window.history && history.replaceState) history.replaceState(null, '', '#' + anchor);
+    else location.hash = anchor;
+    return true;
+  }
+  live.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a.dg-jump') : null;
+    if (!a) return;
+    var anchor = String(a.getAttribute('href') || '').replace(/^#/, '');
+    if (!anchor) return;
+    if (jumpTo(anchor)) e.preventDefault();
+  });
+
+  // JS 작동 시: 인터랙티브 단계 표시, 전체 목록은 접기
+  if (allBox) allBox.open = false;
+  fillStep2();
+  fillStep3();
+  live.hidden = false;
+  render();
+})();
+/* SERIES-GUIDE JS:END */
 </script>
 <!-- SERIES-JS:END -->
 </body>
