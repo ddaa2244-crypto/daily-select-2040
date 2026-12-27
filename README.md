@@ -29,6 +29,14 @@
 - 패치·검증: `work/daily-select-2040-recent-2026-12-27/patch.py` · `verify_recent.py`(57/57 PASS, 1280·390 가로 넘침 0, 콘솔·페이지 에러 0) · `coupang-link-check.json`(실링크 41/41 `HTTP 302` + `lptag=AF1108222` + `subid=dailyhub2040`).
 - **2026-12-27 후속(티스토리 /1·/2 쿠팡 10종 링크 반영)**: `#ts01-1~5`·`#ts02-1~5`의 `rc-pending`을 발급된 `<a class="rc-cta is-ready" … data-coupang-slot="tsNN-K">`로 교체(26선 쿠팡 링크 26/26), 통합 검색 결과 390px 잘림 CSS 보정(`.qs-hit-list > li{min-width:0}` · 모바일 `.qs-hit-name` 2줄 줄바꿈 · `grid-template-columns:minmax(0,1fr)`), 한 줄 이유(`rc-role`)·근거 박스(`rc-fact`) 가독성 상향. 검증 기록: `work/coupang-ts01-02-2026-12-27/`(`links.json` · `verify.json` 10/10 · 스크린샷).
 
+### 2026-12-27 밤 추가 — 최신 영상·글 `GM41` (`#gm41`)
+- `#recent-channels` 안 `#gm40` 뒤에 **`#gm41` 겨울 빨래 캡슐형 세탁세제 8종** 블록 추가(rc-block `data-rc="gm41"` · 커버 `assets/recent/gm41.webp` 480×600). 카드 앵커 `#gm41-1`~`#gm41-4`, data-qs-tag `GM41` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **7편 · 30선**, 통합 검색 **119선**).
+  - 01 캡슐형 세탁세제 리큐 진한겔 실내건조 미니파워 레몬시트러스향 캡슐세제 25개입(9,600원·1개입당 384원) → `https://link.coupang.com/a/jNiF0aUnim`
+  - 02 니트 세탁망 벨던 보풀방지 메쉬 니트 스웨터 세탁망 화이트(9,600원) → `https://link.coupang.com/a/jNiHwa0JNI`
+  - 03 건조기 시트 스너글 건조기용 드라이시트 허거블코튼 본품(14,850원) → `https://link.coupang.com/a/jNiI8A5Vf2`
+  - 04 세탁조 클리너 프로쉬 세탁조 클리너(7,390원) → `https://link.coupang.com/a/jNiK2VswPA`
+- 시험 출처: 한국소비자원 「비교공감 제2026-13호」 캡슐형 세탁세제 8종(2026-08-19) · 기준일 2026.12.26 · 패치: `work/2040-gm41-upload/hub_patch_gm41.py`.
+
 ## 2026-12-26 추가 — Tier-1 에디토리얼 3단계 선택 가이드 (`#series-guide`)
 - 연재 07~22호(16호 · 64선) 섹션 맨 위(`#series` section-head 아래, `ser-tools` 위)에 3단계 선택 가이드를 신설 — 이전에는 `daily-select-2040` 에 의사결정 트리 컴포넌트가 없었고, 01→02→03 구조를 새로 넣었습니다.
 - 구조: **01 공간·상황**(주방 / 옷·세탁 / 침실·몸 / 현관·거실 / 머리·발 / 외출·스마트) → **02 고민**(선택한 공간의 호수 2~3개, 예: 주방 → 음식물처리기 EP.07 · 식기세척기 EP.18 · 프라이팬 EP.20) → **03 기준**(그 호의 4종 역할·가격) → 추천 요약 라인(제품명·가격·역할·이런 분께·아쉬운 점) + `EP.07 · 02번 카드로 이동`(`#ep07-2`) · `이 호 전체 보기`(`#ep07`) 점프. 02만 고르면 후보 호수 요약이 먼저 표시됩니다.
