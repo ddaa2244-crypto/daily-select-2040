@@ -22,11 +22,12 @@
   - `#gm39` 카페 차음료 12종 — 대표 4종 + 유튜브 `ZtJmUy8iW9o` · 인스타 `DhaPVP4TZtd` · 틱톡 `7723576874915368198` · 스레드 `DhaRuIoE0Xm`
   - `#gm40` 어린이 홍삼 10종 — 대표 4종 + 유튜브 `VP8rg4w6WLw` · 인스타 `Dhb5t7vzjkh` · 틱톡 `7723813834288336129` · 스레드 `Dhb65V0kzo3`
   - `#lf03` 롱폼 3호 가습기 13종 비교 — 유형별 대표 4종 쿠팡 링크 + 유튜브 롱폼 `https://youtu.be/Eqdi1Q92uQY`
-  - `#ts01` 티스토리 `/1` 겨울 두피 홈클리닉 5종 · `#ts02` 티스토리 `/2` 생활 소모품 5종 — 가격·기준 정직 표기, 단품 쿠팡 링크는 발급 전이라 임의 생성 없이 **‘쿠팡 링크 발급 대기’ + ‘티스토리 원문 보기’**(`https://dailyselect2040.tistory.com/1` · `/2`)
+  - `#ts01` 티스토리 `/1` 겨울 두피 홈클리닉 5종 · `#ts02` 티스토리 `/2` 생활 소모품 5종 — 2026.12.27 쿠팡 파트너스 단품 링크 10종 발급·검증 후 **‘쿠팡 최저가 확인’ + ‘티스토리 원문 보기’**(`https://dailyselect2040.tistory.com/1` · `/2`). ts01-5 피젠트는 19,900원(12.27 확인)으로 정정, ts02-4 프릴은 실제 판매 단위 1L×2개로 제목 보정, ts02-5 바세린은 연결 판매글 기준 9,500원·리뷰 271로 정정
 - 카드 앵커: `#gm38-1`~`#gm40-4` · `#lf03-1`~`#lf03-4` · `#ts01-1`~`#ts01-5` · `#ts02-1`~`#ts02-5`. 이번 주 25선 카드에도 `id="pick-<slot>"`(예: `#pick-beauty-01`) 부여 → 통합 검색 결과에서 점프.
 - CSS·커버: `assets/recent/{gm38,gm39,gm40,lf03,ts01,ts02}.webp` (실제 4:5 / 16:9 / 1200×630 커버를 480~640px WebP로 경량화).
 - 보존: `#picks` 25선 · `#series` 64카드 · `#archive` · GA4(`coupang_click` placement에 `recent` 추가) · 대가성 고지 `AF1108222` · `#av1223` · SEO/GEO 메타·JSON-LD 그대로. `llms.txt`에 최신 영상·글 26선·통합 검색 추가, `sitemap.xml` lastmod 2026-12-27.
 - 패치·검증: `work/daily-select-2040-recent-2026-12-27/patch.py` · `verify_recent.py`(57/57 PASS, 1280·390 가로 넘침 0, 콘솔·페이지 에러 0) · `coupang-link-check.json`(실링크 41/41 `HTTP 302` + `lptag=AF1108222` + `subid=dailyhub2040`).
+- **2026-12-27 후속(티스토리 /1·/2 쿠팡 10종 링크 반영)**: `#ts01-1~5`·`#ts02-1~5`의 `rc-pending`을 발급된 `<a class="rc-cta is-ready" … data-coupang-slot="tsNN-K">`로 교체(26선 쿠팡 링크 26/26), 통합 검색 결과 390px 잘림 CSS 보정(`.qs-hit-list > li{min-width:0}` · 모바일 `.qs-hit-name` 2줄 줄바꿈 · `grid-template-columns:minmax(0,1fr)`), 한 줄 이유(`rc-role`)·근거 박스(`rc-fact`) 가독성 상향. 검증 기록: `work/coupang-ts01-02-2026-12-27/`(`links.json` · `verify.json` 10/10 · 스크린샷).
 
 ## 2026-12-26 추가 — Tier-1 에디토리얼 3단계 선택 가이드 (`#series-guide`)
 - 연재 07~22호(16호 · 64선) 섹션 맨 위(`#series` section-head 아래, `ser-tools` 위)에 3단계 선택 가이드를 신설 — 이전에는 `daily-select-2040` 에 의사결정 트리 컴포넌트가 없었고, 01→02→03 구조를 새로 넣었습니다.

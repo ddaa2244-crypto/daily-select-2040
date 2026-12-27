@@ -576,10 +576,11 @@
   .qs-results-head b{color:var(--wine); font-weight:800}
   .qs-results-head span{font-weight:500; color:var(--ink-3)}
   .qs-hit-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:6px; max-height:288px; overflow:auto}
-  .qs-hit{display:flex; align-items:center; gap:8px; width:100%; min-height:40px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); text-decoration:none; font-size:12.5px; line-height:1.4}
+  .qs-hit-list > li{min-width:0}
+  .qs-hit{display:flex; align-items:center; gap:8px; width:100%; max-width:100%; min-width:0; min-height:40px; padding:6px 10px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--ink); text-decoration:none; font-size:12.5px; line-height:1.4}
   .qs-hit:hover,.qs-hit:focus-visible{border-color:var(--wine); color:var(--wine-deep)}
   .qs-hit-tag{flex:none; padding:1px 7px; border-radius:999px; background:var(--wine-tint); color:var(--wine-deep); font-size:10.5px; font-weight:700; white-space:nowrap}
-  .qs-hit-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600}
+  .qs-hit-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; overflow-wrap:anywhere; font-weight:600}
   .qs-hit-meta{flex:none; font-size:11px; font-weight:600; color:var(--ink-3); white-space:nowrap}
   .qs-noresult{margin:0; font-size:13px; line-height:1.6; color:var(--ink-2)}
   /* QUICK-SEARCH CSS:END */
@@ -616,10 +617,15 @@
   .rc-slot{flex:1; min-width:0; font-size:11.5px; font-weight:700; color:var(--wine-deep); letter-spacing:-.01em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .rc-card .ser-rank{font-size:16px}
   .rc-name{margin:0 0 4px; font-size:15px; font-weight:700; line-height:1.42; letter-spacing:-.02em; color:var(--ink)}
-  .rc-role{margin:0 0 8px; font-size:12px; font-weight:700; color:var(--wine-deep); line-height:1.45}
+  .rc-role{margin:0 0 8px; font-size:12.5px; font-weight:700; color:var(--wine-deep); line-height:1.5}
+  @media (min-width:721px){
+    /* 데스크톱 카드 그리드: 제목·한 줄 이유를 2줄 기준으로 맞춰 가격·버튼 높이를 나란히 정렬 */
+    .rc-card .rc-name{min-height:2.84em}
+    .rc-card .rc-role{min-height:3em}
+  }
   .rc-price{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px; margin:0 0 8px; font-size:11.5px; color:var(--ink-3); line-height:1.4}
   .rc-price .price-now{font-size:16.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em}
-  .rc-fact{margin:0 0 12px; padding:9px 11px; border-radius:10px; background:var(--paper); font-size:12px; line-height:1.6; color:var(--ink-2); flex:1}
+  .rc-fact{margin:0 0 12px; padding:9px 11px; border-radius:10px; background:var(--paper); font-size:12.5px; line-height:1.65; color:var(--ink-2); flex:1}
   .rc-actions{display:grid; gap:6px; margin-top:auto}
   .rc-cta{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:42px; padding:0 12px; border-radius:12px; font-size:12.5px; font-weight:700; letter-spacing:-.01em; text-decoration:none; transition:background-color .15s ease, color .15s ease, border-color .15s ease}
   .rc-cta.is-ready{border:1px solid var(--ink); background:transparent; color:var(--ink)}
@@ -627,7 +633,7 @@
   .rc-cta.is-read{border:1px solid var(--wine); background:var(--wine-tint); color:var(--wine-deep)}
   .rc-cta.is-read:hover{background:var(--wine); color:#fff8ef}
   .rc-pending{display:flex; align-items:center; justify-content:center; min-height:34px; padding:4px 10px; border:1px dashed #d6bf9a; border-radius:12px; background:linear-gradient(180deg,#fffaf1,#fff4e3); font-size:11.5px; font-weight:700; color:#8a6534; text-align:center}
-  .rc-note{margin:12px 0 0; font-size:11.5px; line-height:1.65; color:var(--ink-3)}
+  .rc-note{margin:12px 0 0; font-size:12px; line-height:1.65; color:var(--ink-3)}
   .rc-flash{animation:rcflash 1.7s ease both}
   @keyframes rcflash{0%,22%{background:var(--wine-tint)}100%{background:transparent}}
   @media (max-width:720px){
@@ -636,7 +642,11 @@
     .qs-input{min-height:50px; padding:0 78px 0 42px; font-size:15px}
     .qs-input::placeholder{font-size:12px}
     .qs-results{padding:10px 10px 8px}
-    .qs-hit-list{grid-template-columns:1fr; max-height:240px}
+    .qs-hit-list{grid-template-columns:minmax(0,1fr); max-height:300px}
+    .qs-hit{align-items:flex-start; padding:8px 10px; gap:7px}
+    .qs-hit-tag{margin-top:1px}
+    .qs-hit-name{white-space:normal; overflow:visible; text-overflow:clip; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-height:1.45}
+    .qs-hit-meta{flex:none; margin-left:auto; padding-top:1px}
     .recent{padding:34px 0 8px}
     .rc-block{padding:16px 13px 14px}
     .rc-head{grid-template-columns:1fr; gap:12px}
@@ -2488,7 +2498,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2 id="recentTitle">최신 영상·글 <span class="count">6편 · 26선</span></h2>
-        <p>유튜브 쇼츠·롱폼, 티스토리에서 방금 다룬 상품을 영상·글 순서 그대로 모았어요. 가격은 각 영상·글의 기준일 스냅샷이고, 링크가 없는 상품은 임의로 만들지 않고 ‘쿠팡 링크 발급 대기’로 표기했어요.</p>
+        <p>유튜브 쇼츠·롱폼, 티스토리에서 방금 다룬 상품을 영상·글 순서 그대로 모았어요. 가격은 각 영상·글의 기준일 스냅샷이고, 26선 모두 2026.12.27 쿠팡 파트너스 단품 링크를 발급·검증해 연결했어요.</p>
       </div>
       <nav class="rc-jump" aria-label="최신 영상·글 바로가기">
         <a href="#gm38"><b>GM38</b> 편의점 김밥 12종</a>
@@ -2770,11 +2780,11 @@
             <div>
               <p class="rc-kicker">TISTORY /1 · 겨울 두피 홈클리닉 5종 · 2026.12.25 기준 (글 업데이트 2026.12.27)</p>
               <h3 class="rc-title">겨울 두피 건조·각질, 집에서 10분 홈클리닉 5종</h3>
-              <p class="rc-desc">티스토리 dailyselect2040.tistory.com/1 에 정리한 두피 스크럽·헤어팩·토닉·헤어쿠션·미용가위 5종이에요. 가격·리뷰 수는 2026.12.25 확인 스냅샷이고, 글은 2026.12.27 Tier-1 본문으로 업데이트했어요. 이 글은 아직 쿠팡 파트너스 단품 링크가 연결되지 않아 상품 상세는 티스토리 원문에서 볼 수 있어요.</p>
+              <p class="rc-desc">티스토리 dailyselect2040.tistory.com/1 에 정리한 두피 스크럽·헤어팩·토닉·헤어쿠션·미용가위 5종이에요. 가격·리뷰 수는 2026.12.25 확인 스냅샷이고, 글은 2026.12.27 Tier-1 본문으로 업데이트했어요. 5종 모두 2026.12.27 쿠팡 파트너스 단품 링크를 발급·검증해 카드의 ‘쿠팡 최저가 확인’ 버튼으로 연결했어요.</p>
               <ul class="rc-stats">
                 <li>기준일 <b>2026.12.25</b></li>
                 <li>글 업데이트 <b>2026.12.27</b></li>
-                <li>쿠팡 링크 <b>발급 대기</b></li>
+                <li>쿠팡 링크 <b>5종 발급 완료</b></li>
               </ul>
               <div class="rc-channels">
                 <a class="rc-ch" href="https://dailyselect2040.tistory.com/1" target="_blank" rel="noopener"><b>✎</b> 티스토리 /1 원문 보기</a>
@@ -2785,60 +2795,60 @@
             <article class="rc-card" id="ts01-1" data-qs-tag="티스토리 /1" data-search="ts01 ts01 티스토리 1 티스토리1 /1 두피 두피관리 두피스크럽 헤어팩 두피토닉 새치커버 헤어쿠션 셀프헤어커트 미용가위 홈헤어케어 겨울두피 두피 두피 스크럽 아로마티카 로즈마리 스칼프 스크럽 165g 12660원 리뷰 2331">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /1</span><span class="rc-slot">01 · 두피 스크럽</span></div>
               <h4 class="rc-name">아로마티카 로즈마리 스칼프 스크럽 165g</h4>
-              <p class="rc-role">주 1~2회, 소금 입자로 각질만 가볍게</p>
+              <p class="rc-role">겨울 각질·가려움 잦은 두피, 주 1~2회 소금 스크럽으로 정리</p>
               <p class="rc-price"><span class="price-now">12,660원</span><span class="price-note">2026.12.25 스냅샷 · 리뷰 2,331</span></p>
               <p class="rc-fact">10g당 767원 · 3주 평균 11,942원 · 역대 최저 7,600원. 소금 입자·멘톨·로즈마리잎오일이 들어 있어요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGp7fIfMy" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts01-1" data-partner-id="AF1108222" data-link-ready="1" data-item-title="아로마티카 로즈마리 스칼프 스크럽, 165g, 1개">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/1" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
             <article class="rc-card" id="ts01-2" data-qs-tag="티스토리 /1" data-search="ts01 ts01 티스토리 1 티스토리1 /1 두피 두피관리 두피스크럽 헤어팩 두피토닉 새치커버 헤어쿠션 셀프헤어커트 미용가위 홈헤어케어 겨울두피 두피 헤어팩 미쟝센 살롱10 단백질 에센스 헤어팩 990ml 18900원">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /1</span><span class="rc-slot">02 · 헤어팩</span></div>
               <h4 class="rc-name">미쟝센 살롱10 단백질 에센스 헤어팩 990ml</h4>
-              <p class="rc-role">10ml당 191원, 극손상 모발용</p>
+              <p class="rc-role">뻣뻣한 극손상 모발, 990ml 대용량 헤어팩으로 5~10분 팩</p>
               <p class="rc-price"><span class="price-now">18,900원</span><span class="price-note">2026.12.25 스냅샷</span></p>
               <p class="rc-fact">990ml 펌프형 · 쿠팡 뷰티 67위 · 30일 최저 18,400원. 샴푸 후 모발 중간부터 끝까지 5~10분 둬요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGte895uS" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts01-2" data-partner-id="AF1108222" data-link-ready="1" data-item-title="미쟝센 살롱10 단백질 에센스 헤어팩 극손상 모발용, 990ml, 1개">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/1" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
             <article class="rc-card" id="ts01-3" data-qs-tag="티스토리 /1" data-search="ts01 ts01 티스토리 1 티스토리1 /1 두피 두피관리 두피스크럽 헤어팩 두피토닉 새치커버 헤어쿠션 셀프헤어커트 미용가위 홈헤어케어 겨울두피 두피 두피 토닉 라운드랩 소나무 진정 시카 두피 헤어토닉 100ml 12330원">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /1</span><span class="rc-slot">03 · 두피 토닉</span></div>
               <h4 class="rc-name">라운드랩 소나무 진정 시카 두피 헤어토닉 100ml</h4>
-              <p class="rc-role">약산성 pH6.5, 샴푸 뒤 2분</p>
+              <p class="rc-role">샴푸 뒤 건조·가려운 두피, 약산성 pH6.5 토닉으로 2분 마무리</p>
               <p class="rc-price"><span class="price-now">12,330원</span><span class="price-note">2026.12.25 스냅샷</span></p>
               <p class="rc-fact">100ml 펌프형 · 무신사 후기 4.9/370건 · 43일 최저 9,580원. 약산성·설페이트프리·실리콘프리 표기예요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGu1y7GAS" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts01-3" data-partner-id="AF1108222" data-link-ready="1" data-item-title="라운드랩 소나무 진정 시카 두피 헤어토닉, 100ml, 1개">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/1" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
             <article class="rc-card" id="ts01-4" data-qs-tag="티스토리 /1" data-search="ts01 ts01 티스토리 1 티스토리1 /1 두피 두피관리 두피스크럽 헤어팩 두피토닉 새치커버 헤어쿠션 셀프헤어커트 미용가위 홈헤어케어 겨울두피 새치 커버 헤어쿠션 다슈 데일리 이지 커버 헤어쿠션 26g 12600원 리뷰 401">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /1</span><span class="rc-slot">04 · 새치 커버</span></div>
               <h4 class="rc-name">다슈 데일리 이지 커버 헤어쿠션 26g</h4>
-              <p class="rc-role">새치 뿌리만 약속 전 3분</p>
+              <p class="rc-role">약속·미팅 전 뿌리 새치만 3분 만에 지우는 임시 커버</p>
               <p class="rc-price"><span class="price-now">12,600원</span><span class="price-note">2026.12.25 스냅샷 · 리뷰 401</span></p>
               <p class="rc-fact">내추럴블랙 · 100g당 48,462원 · 3주 평균 12,300원. 샴푸로 지워지는 일시적 커버 제품이에요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGwSMmsxM" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts01-4" data-partner-id="AF1108222" data-link-ready="1" data-item-title="다슈 데일리 이지 커버 헤어쿠션 26g, 내추럴 블랙, 1개">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/1" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
-            <article class="rc-card" id="ts01-5" data-qs-tag="티스토리 /1" data-search="ts01 ts01 티스토리 1 티스토리1 /1 두피 두피관리 두피스크럽 헤어팩 두피토닉 새치커버 헤어쿠션 셀프헤어커트 미용가위 홈헤어케어 겨울두피 셀프 커트 미용가위 피젠트 프리미엄 올인원 미용가위 세트 가격 미확인">
+            <article class="rc-card" id="ts01-5" data-qs-tag="티스토리 /1" data-search="ts01 ts01 티스토리 1 티스토리1 /1 두피 두피관리 두피스크럽 헤어팩 두피토닉 새치커버 헤어쿠션 셀프헤어커트 미용가위 홈헤어케어 겨울두피 셀프 커트 미용가위 피젠트 프리미엄 올인원 미용가위 세트 19900원 19,900원 리뷰 24">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /1</span><span class="rc-slot">05 · 셀프 커트</span></div>
               <h4 class="rc-name">피젠트 프리미엄 올인원 미용가위 세트</h4>
-              <p class="rc-role">앞머리·아이 머리 끝, 5분 정리</p>
-              <p class="rc-price"><span class="price-now">가격 미확인</span><span class="price-note">추적 사이트 미등록</span></p>
-              <p class="rc-fact">사진상 6종 세트(실버). 2026.12.25 확인 시점에 추적 사이트에 등록되지 않아 가격을 미확인으로 표기했고, 판매 페이지에서 확인이 필요해요.</p>
+              <p class="rc-role">앞머리·아이 머리 끝 5분 정리, 집에서 쓰는 6종 셀프 커트 세트</p>
+              <p class="rc-price"><span class="price-now">19,900원</span><span class="price-note">2026.12.27 로우차트 확인 · 리뷰 24</span></p>
+              <p class="rc-fact">사진상 6종 세트(실버) · 1세트. 12.25에는 추적 사이트에 없어 ‘가격 미확인’으로 적었는데, 12.27 로우차트에서 19,900원(3일 새 17,000원↓·46%·역대최저)으로 확인됐어요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGyRnEELs" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts01-5" data-partner-id="AF1108222" data-link-ready="1" data-item-title="피젠트 프리미엄 올인원 미용가위 세트, 1세트, 실버">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/1" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
           </div>
-          <p class="rc-note">※ 티스토리 글에는 아직 쿠팡 파트너스 단품 링크가 연결되어 있지 않아, 링크를 임의로 만들지 않고 ‘쿠팡 링크 발급 대기’로 표기했어요. 가격·리뷰 수는 2026.12.25 확인 스냅샷이며 판매처·옵션에 따라 달라질 수 있어요.</p>
+          <p class="rc-note">※ 카드의 ‘쿠팡 최저가 확인’은 2026.12.27 발급·검증한 쿠팡 파트너스 단품 링크(파트너스 ID AF1108222 · 채널 dailyhub2040)예요. 가격·리뷰 수는 2026.12.25 확인 스냅샷이고, 5번 피젠트는 12.27 로우차트에서 19,900원(리뷰 24)으로 확인돼 그 값으로 표기했어요. 판매처·옵션에 따라 달라질 수 있어요.</p>
         </article>
 
         <!-- ============ TS02 · 티스토리 /2 생활 소모품 5종 ============ -->
@@ -2848,11 +2858,11 @@
             <div>
               <p class="rc-kicker">TISTORY /2 · 생활 소모품 5종 · 2026.12.25 기준 (글 업데이트 2026.12.27)</p>
               <h3 class="rc-title">매달 사는 생활 소모품 5종, 화장지·물티슈·세제·주방세제·핸드워시 안 아깝게 고르는 법</h3>
-              <p class="rc-desc">티스토리 dailyselect2040.tistory.com/2 에 정리한 화장지·물티슈·액츠 세제·프릴 주방세제·애경바세린 핸드워시 5종이에요. 가격은 2026.12.25 확인 스냅샷, 글은 2026.12.27 Tier-1 본문으로 업데이트했어요. 단품 쿠팡 링크는 아직 발급 전이라 티스토리 원문으로 연결해요.</p>
+              <p class="rc-desc">티스토리 dailyselect2040.tistory.com/2 에 정리한 화장지·물티슈·액츠 세제·프릴 주방세제·애경바세린 핸드워시 5종이에요. 가격은 2026.12.25 확인 스냅샷(4·5번은 12.27 재확인 값), 글은 2026.12.27 Tier-1 본문으로 업데이트했어요. 5종 모두 2026.12.27 쿠팡 파트너스 단품 링크를 발급·검증해 카드의 ‘쿠팡 최저가 확인’ 버튼으로 연결했어요.</p>
               <ul class="rc-stats">
                 <li>기준일 <b>2026.12.25</b></li>
                 <li>글 업데이트 <b>2026.12.27</b></li>
-                <li>쿠팡 링크 <b>발급 대기</b></li>
+                <li>쿠팡 링크 <b>5종 발급 완료</b></li>
               </ul>
               <div class="rc-channels">
                 <a class="rc-ch" href="https://dailyselect2040.tistory.com/2" target="_blank" rel="noopener"><b>✎</b> 티스토리 /2 원문 보기</a>
@@ -2863,64 +2873,64 @@
             <article class="rc-card" id="ts02-1" data-qs-tag="티스토리 /2" data-search="ts02 ts02 티스토리 2 티스토리2 /2 화장지 물티슈 세제 세탁세제 주방세제 핸드워시 생활소모품 리필 생활 소모품 화장지 한예지 3겹 데코 소프트 롤 화장지 30m 30롤 10720원">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /2</span><span class="rc-slot">01 · 화장지</span></div>
               <h4 class="rc-name">한예지 3겹 데코 소프트 롤 화장지 30m 30롤</h4>
-              <p class="rc-role">겹수보다 롤당 길이를 먼저</p>
-              <p class="rc-price"><span class="price-now">10,720원</span><span class="price-note">1롤당 357원 · 리뷰 8,584·4.5</span></p>
+              <p class="rc-role">겹수보다 롤당 길이를 보는 분, 30m×30롤에 1롤당 357원</p>
+              <p class="rc-price"><span class="price-now">10,720원</span><span class="price-note">1롤당 357원 · 2026.12.27 리뷰 9,484·4.5</span></p>
               <p class="rc-fact">30m·3겹·30롤 · 무형광 천연펄프 표기. 60일 최저 9,910원, 평균 10,802원이에요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGIgE4aiW" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts02-1" data-partner-id="AF1108222" data-link-ready="1" data-item-title="한예지 3겹 데코 소프트 롤 화장지, 30m, 30롤, 1개">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/2" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
             <article class="rc-card" id="ts02-2" data-qs-tag="티스토리 /2" data-search="ts02 ts02 티스토리 2 티스토리2 /2 화장지 물티슈 세제 세탁세제 주방세제 핸드워시 생활소모품 리필 생활 소모품 물티슈 시치미 데일리 물티슈 리필형 50g 100매 10개 10900원">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /2</span><span class="rc-slot">02 · 물티슈</span></div>
               <h4 class="rc-name">시치미 데일리 물티슈 리필형 50g 100매 10개</h4>
-              <p class="rc-role">1매당 11원, 평량 50g</p>
+              <p class="rc-role">매일 쓰는 물티슈를 1매당 11원으로 — 50g은 얇은 편</p>
               <p class="rc-price"><span class="price-now">10,900원</span><span class="price-note">1매당 11원 · 22일 가격 변동 0</span></p>
               <p class="rc-fact">총 1,000매 · 리필형이라 케이스·뚜껑은 별매 여부를 옵션에서 확인해야 해요. 50g은 두꺼운 물티슈(60~70g)보다 얇은 편이에요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGKBxG4Dk" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts02-2" data-partner-id="AF1108222" data-link-ready="1" data-item-title="시치미 데일리 물티슈 리필형, 50g, 100매, 10개">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/2" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
             <article class="rc-card" id="ts02-3" data-qs-tag="티스토리 /2" data-search="ts02 ts02 티스토리 2 티스토리2 /2 화장지 물티슈 세제 세탁세제 주방세제 핸드워시 생활소모품 리필 생활 소모품 세제 액츠 퍼펙트 베이킹소다 액상세제 리필 2l 2개 9720원">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /2</span><span class="rc-slot">03 · 세탁세제</span></div>
               <h4 class="rc-name">액츠 퍼펙트 베이킹소다 액상세제 리필 2L×2</h4>
-              <p class="rc-role">100ml당 243원, 리뷰 3만 5천</p>
+              <p class="rc-role">일반·드럼 겸용 세탁세제를 100ml당 243원으로, 리뷰 3만 5천</p>
               <p class="rc-price"><span class="price-now">9,720원</span><span class="price-note">리뷰 35,219 · 2026.12.25 스냅샷</span></p>
               <p class="rc-fact">일반·드럼겸용 · 무형광증백제·무파라벤·무인산염 표기. 리필 파우치에 계량컵이 없는 구성이에요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGMmrAQvc" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts02-3" data-partner-id="AF1108222" data-link-ready="1" data-item-title="액츠 퍼펙트 베이킹소다 액상세제 리필, 2L, 2개">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/2" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
-            <article class="rc-card" id="ts02-4" data-qs-tag="티스토리 /2" data-search="ts02 ts02 티스토리 2 티스토리2 /2 화장지 물티슈 세제 세탁세제 주방세제 핸드워시 생활소모품 리필 생활 소모품 주방세제 프릴 시크릿 오브 베이킹소다 플러스 퓨어레몬향 1l 10160원">
+            <article class="rc-card" id="ts02-4" data-qs-tag="티스토리 /2" data-search="ts02 ts02 티스토리 2 티스토리2 /2 화장지 물티슈 세제 세탁세제 주방세제 핸드워시 생활소모품 리필 생활 소모품 주방세제 프릴 시크릿 오브 베이킹소다 플러스 퓨어레몬향 리필 1l 2개 10160원">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /2</span><span class="rc-slot">04 · 주방세제</span></div>
-              <h4 class="rc-name">프릴 시크릿 오브 베이킹소다 플러스 퓨어레몬향 1L</h4>
-              <p class="rc-role">베이킹소다 주방세제 리필 1L</p>
-              <p class="rc-price"><span class="price-now">10,160원</span><span class="price-note">100ml당 508원 · 2026.12.24 스냅샷</span></p>
-              <p class="rc-fact">최근 30일 5,180~19,820원으로 가격 변동이 큰 편이에요. 100ml당 508원, 리필 파우치예요.</p>
+              <h4 class="rc-name">프릴 시크릿 오브 베이킹소다 플러스 퓨어레몬향 리필 1L×2</h4>
+              <p class="rc-role">베이킹소다 주방세제를 100ml당 508원으로, 1L×2 리필</p>
+              <p class="rc-price"><span class="price-now">10,160원</span><span class="price-note">100ml당 508원 · 2026.12.27 재확인</span></p>
+              <p class="rc-fact">리필 1L×2개(총 2L) · 100ml당 508원 · 3주 평균 10,160원 · 역대 최저 9,080원(로우차트 12.27). 1L 낱개로 보이지만 실제 판매 단위는 2개 묶음이에요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGN8N9f2q" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts02-4" data-partner-id="AF1108222" data-link-ready="1" data-item-title="프릴 시크릿 오브 베이킹소다 플러스 퓨어레몬향 리필, 1L, 2개">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/2" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
-            <article class="rc-card" id="ts02-5" data-qs-tag="티스토리 /2" data-search="ts02 ts02 티스토리 2 티스토리2 /2 화장지 물티슈 세제 세탁세제 주방세제 핸드워시 생활소모품 리필 생활 소모품 핸드워시 애경바세린 모이스처 버블 핸드워시 리필 1.8l 9210원">
+            <article class="rc-card" id="ts02-5" data-qs-tag="티스토리 /2" data-search="ts02 ts02 티스토리 2 티스토리2 /2 화장지 물티슈 세제 세탁세제 주방세제 핸드워시 생활소모품 리필 생활 소모품 핸드워시 애경바세린 모이스처 버블 핸드워시 리필 1.8l 9500원 9,500원">
               <div class="rc-card-top"><span class="rc-tag">티스토리 /2</span><span class="rc-slot">05 · 핸드워시</span></div>
               <h4 class="rc-name">애경바세린 모이스처 버블 핸드워시 리필 1.8L</h4>
-              <p class="rc-role">100ml당 528원, 리뷰 1만 3천</p>
-              <p class="rc-price"><span class="price-now">9,210원</span><span class="price-note">리뷰 13,833·4.8 · 2026.12.25 스냅샷</span></p>
-              <p class="rc-fact">1.8L 리필 파우치 · 3개월 최저 7,310원. 버블 타입이라 펌프 용기와 입구 호환을 먼저 확인해야 해요.</p>
+              <p class="rc-role">손이 자주 트는 집의 대용량 버블 핸드워시, 100ml당 528원</p>
+              <p class="rc-price"><span class="price-now">9,500원</span><span class="price-note">2026.12.27 로우차트 확인 · 리뷰 271</span></p>
+              <p class="rc-fact">1.8L 리필 파우치 · 100ml당 528원 · 3주 평균 9,495원 · 역대 최저 7,300원. 12.25에 적은 9,210원·리뷰 1만 3천은 다른 판매글 기준이라, 실제 연결 상품(리뷰 271)의 12.27 가격으로 정정했어요. 버블 타입이라 펌프 용기와 입구 호환을 먼저 확인해야 해요.</p>
               <div class="rc-actions">
-                <span class="rc-pending">쿠팡 링크 발급 대기</span>
+                <a class="rc-cta is-ready" href="https://link.coupang.com/a/jOGPLImZ08" target="_blank" rel="sponsored noopener noreferrer" data-coupang-slot="ts02-5" data-partner-id="AF1108222" data-link-ready="1" data-item-title="애경바세린 모이스처 버블 핸드워시 리필, 1.8L, 1개">쿠팡 최저가 확인 <span aria-hidden="true">→</span></a>
                 <a class="rc-cta is-read" href="https://dailyselect2040.tistory.com/2" target="_blank" rel="noopener">티스토리 원문에서 보기 <span aria-hidden="true">→</span></a>
               </div>
             </article>
           </div>
-          <p class="rc-note">※ 티스토리 글에는 아직 쿠팡 파트너스 단품 링크가 연결되어 있지 않아, 링크를 임의로 만들지 않고 ‘쿠팡 링크 발급 대기’로 표기했어요. 가격·리뷰 수는 2026.12.25 확인 스냅샷이며 판매처·옵션에 따라 달라질 수 있어요.</p>
+          <p class="rc-note">※ 카드의 ‘쿠팡 최저가 확인’은 2026.12.27 발급·검증한 쿠팡 파트너스 단품 링크(파트너스 ID AF1108222 · 채널 dailyhub2040)예요. 4번 프릴은 실제 판매 단위가 1L×2개(10,160원)라 제목에 ×2를 붙였고, 5번 바세린은 연결한 판매글 기준 12.27 가격 9,500원·리뷰 271로 정정했어요. 가격·리뷰 수는 바뀔 수 있어요.</p>
         </article>
 
       </div>
-      <p class="ser-footnote">※ 최신 영상·글 26선의 가격은 각 영상·글의 기준일(2026.12.24~27) 확인 스냅샷이며 판매처·옵션에 따라 달라집니다. 쇼츠 GM38~40·롱폼 3호 카드의 ‘쿠팡 최저가 확인’ 링크는 쿠팡 파트너스 단축 링크(파트너스 ID AF1108222 · 채널 dailyhub2040)이고, 티스토리 /1·/2 카드 10선은 아직 링크가 발급되지 않아 티스토리 원문으로 연결됩니다.</p>
+      <p class="ser-footnote">※ 최신 영상·글 26선의 가격은 각 영상·글의 기준일(2026.12.24~27) 확인 스냅샷이며 판매처·옵션에 따라 달라집니다. 26선 카드의 ‘쿠팡 최저가 확인’ 링크는 모두 쿠팡 파트너스 단축 링크(파트너스 ID AF1108222 · 채널 dailyhub2040)이고, 티스토리 /1·/2 카드의 ‘티스토리 원문에서 보기’ 버튼은 각 글(/1 · /2)로 연결됩니다.</p>
     </div>
   </section>
   <!-- RECENT-CHANNELS:END -->
