@@ -36,6 +36,7 @@
   - 03 건조기 시트 스너글 건조기용 드라이시트 허거블코튼 본품(14,850원) → `https://link.coupang.com/a/jNiI8A5Vf2`
   - 04 세탁조 클리너 프로쉬 세탁조 클리너(7,390원) → `https://link.coupang.com/a/jNiK2VswPA`
 - 시험 출처: 한국소비자원 「비교공감 제2026-13호」 캡슐형 세탁세제 8종(2026-08-19) · 기준일 2026.12.26 · 패치: `work/2040-gm41-upload/hub_patch_gm41.py`.
+- 채널 공개(2026-12-28 00:01~00:13 KST): 유튜브 쇼츠 `qJ-jn7v4Y1Q` · 인스타 릴스 `DhdNZSVzuja` · 틱톡 `7724001551563492609` · 스레드 `DhdON8jk3aq` (고정 답글 `DhdOZv_kxK8`) — 발행 기록 `work/2040-gm41-upload/UPLOAD-RECORD.md`.
 
 ## 2026-12-26 추가 — Tier-1 에디토리얼 3단계 선택 가이드 (`#series-guide`)
 - 연재 07~22호(16호 · 64선) 섹션 맨 위(`#series` section-head 아래, `ser-tools` 위)에 3단계 선택 가이드를 신설 — 이전에는 `daily-select-2040` 에 의사결정 트리 컴포넌트가 없었고, 01→02→03 구조를 새로 넣었습니다.
