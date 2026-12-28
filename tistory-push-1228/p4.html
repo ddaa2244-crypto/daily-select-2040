@@ -1,0 +1,308 @@
+<style>
+/* 오늘의 선택 2040 교체팩 — 본문 CSS (티스토리 HTML 모드 붙여넣기용 · 기존 글 본문 교체) */
+.ds-article { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.78; color: #1F2429; }
+.ds-article img { max-width: 100%; height: auto; border-radius: 6px; }
+.ds-article h2 { margin: 2.2em 0 0.7em; padding-bottom: 0.35em; border-bottom: 2px solid #8A4410; font-size: 1.45rem; line-height: 1.35; color: #2B2117; }
+.ds-article h3 { margin: 1.8em 0 0.6em; font-size: 1.15rem; line-height: 1.4; color: #5A2E0B; }
+.ds-article p { margin: 0.8em 0; }
+.ds-article a { color: #8A4410; text-decoration: underline; text-underline-offset: 3px; }
+.ds-article blockquote { margin: 16px 0; padding: 12px 16px; border-left: 4px solid #8A4410; border-radius: 6px; background: #FBF5EA; color: #4A3820; }
+.ds-article .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; }
+.ds-article table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.95rem; background: #FFFFFF; }
+.ds-article th, .ds-article td { border: 1px solid #D9D2C4; padding: 10px 12px; text-align: left; vertical-align: top; color: #1F2429; }
+.ds-article thead th { background: #2E3A47; color: #FFFFFF; font-weight: 700; white-space: nowrap; }
+.ds-article tbody tr:nth-child(even) { background: #FAF8F3; }
+.ds-article .ds-note { margin: 8px 0 0; font-size: 0.88rem; color: #5A626C; }
+.ds-article .ds-lead { font-size: 1.06rem; font-weight: 700; color: #2B2117; }
+.ds-article ol.ds-checklist { margin: 16px 0; padding: 14px 16px 14px 40px; border: 1px solid #D8D2C4; border-radius: 12px; background: #FAF8F3; color: #1F2429; }
+.ds-article ol.ds-checklist li { margin: 8px 0; }
+.ds-article .faq-list { margin: 14px 0; }
+.ds-article .faq-card { margin: 10px 0; border: 1px solid #C9D0D9; border-radius: 10px; background: #FFFFFF; overflow: hidden; }
+.ds-article .faq-card > summary { cursor: pointer; padding: 12px 14px; font-weight: 700; color: #2B2117; background: #F1F3F5; }
+.ds-article .faq-card .faq-answer { padding: 10px 16px; color: #1F2429; }
+.ds-article .faq-card .faq-answer p { margin: 0.4em 0; }
+.ds-article figure { margin: 18px 0; }
+.ds-article figcaption { margin-top: 8px; font-size: 0.88rem; color: #5A626C; }
+.ds-article sup.fn { font-size: 0.72em; color: #8A4410; margin-left: 2px; }
+.ds-article ol.ds-sources { margin: 12px 0 0; padding-left: 22px; font-size: 0.9rem; color: #5A626C; }
+.ds-article ol.ds-sources li { margin: 6px 0; }
+.ds-article .ds-src-url { color: #5A626C; word-break: break-all; }
+/* ── 에디토리얼 의사결정 트리 (01 → 02 → 03) ──
+   박스·굵은 검은 화살표·원색 배지·드롭섀도우 없이 1px 헤어라인과 타이포만 사용 */
+.ds-article .ds-tree { margin: 20px 0; padding: 4px 0 2px; border-top: 1px solid #2B2117; border-bottom: 1px solid #2B2117; }
+.ds-article .ds-tree-kicker { margin: 10px 0 2px; font-size: 0.78rem; letter-spacing: 0.16em; color: #5A626C; }
+.ds-article .ds-tree-steps { list-style: none; margin: 0; padding: 0; }
+.ds-article .ds-tree-steps > li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid #D8D2C4; }
+.ds-article .ds-tree-steps > li:first-child { border-top: 0; }
+.ds-article .ds-tree-num { font-size: 2rem; line-height: 1; font-weight: 400; color: #8A4410; letter-spacing: -0.02em; }
+.ds-article .ds-tree-q { margin: 2px 0 6px; font-weight: 700; color: #2B2117; }
+.ds-article .ds-tree-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; }
+.ds-article .ds-branch { padding: 4px 0; color: #5A2E0B; }
+.ds-article .ds-branch + .ds-branch { padding-left: 16px; border-left: 1px solid #C9D0D9; color: #1F2429; }
+.ds-article .ds-tree-conclusion { margin: 0; padding: 14px 0 16px; border-top: 1px solid #2B2117; font-size: 1.08rem; font-weight: 700; color: #2B2117; }
+.ds-article .ds-tree-conclusion .ds-tree-clabel { margin-right: 10px; font-size: 0.82rem; letter-spacing: 0.12em; color: #8A4410; }
+@media (max-width: 640px) { .ds-article .ds-tree-split { grid-template-columns: 1fr; } .ds-article .ds-branch + .ds-branch { padding-left: 0; border-left: 0; } }
+.ds-article .ds-figcap{margin:6px 0 18px;text-align:center;font-size:0.88rem;color:#5A626C;line-height:1.5}
+</style>
+<div class="ds-article">
+<p style="margin:0 0 18px;text-align:center;">[##_Image|kage@kIpK9/dJMcaaVsthO/AAAAAAAAAAAAAAAAAAAAANe1TnD9fmj7-1I8ElU0WpXrh2IKebEeVSw7dupgtZlp/img.png|CDM|1.3|{"originWidth": 1200, "originHeight": 630, "style": "alignCenter", "alt": "대표 이미지 — p4", "filename": "00_thumb.png"}_##]</p>
+
+  <p class="ds-lead">겨울에는 목욕탕에 갈 시간도, 나갈 결심도 쉽지 않아요. 집에서 따뜻한 물에 몸을 담그면 하루 종일 쌓인 냉기가 조금 풀리지만, 온도와 시간을 안 지키면 어지럽거나 화상을 입을 수 있어요. 홈스파 5종은 물 온도·시간·주의 대상을 먼저 정하고 도구를 고르는 순서가 중요해요.</p>
+  <p>결론은 이래요. 반신욕은 38~40도 물에 15~20분, 족욕은 40~42도 물에 최대 20분, 사우나는 80~100도에서 10분 이내가 기준이에요. 당뇨·심혈관질환·고혈압·임신 중이거나 어지럼이 잦다면 도구를 사기 전에 전문가와 먼저 상의하세요.</p>
+  <p>이 글은 공개된 안전 안내와 제품 표기를 정리한 가이드예요. 직접 써 본 후기는 아니고, 제품별 크기·온도·내열 수치는 판매처 표기를 확인해야 해요. 기준일은 2026년 12월 28일이에요.</p>
+
+  <!-- ADSENSE_SLOT 1 — 인트로 아래 -->
+  <h2>한눈에 보는 겨울 저녁 홈스파 5종 비교</h2>
+  <p><strong>표 1. 겨울 저녁 홈스파 5종 — 먼저 살 사람과 안전 기준 (2026-12-28 기준)</strong></p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>제품</th><th>먼저 살 사람</th><th>고르는 기준</th><th>안전·관리</th></tr></thead>
+  <tbody>
+    <tr><td>접이식 반신욕조</td><td>좁은 욕실·원룸에서 반신욕할 때</td><td>펼친 크기·깊이, 접었을 때 두께, 배수 밸브, 미끄럼 방지</td><td>38~40도 물, 15~20분, 가슴 아래까지</td></tr>
+    <tr><td>원적외선 홈사우나 텐트</td><td>사우나 갈 시간 없이 땀을 흘리고 싶을 때</td><td>최고 온도·도달 시간, 자동 꺼짐·과열 방지, KC 표시</td><td>10분 이내, 물 한두 잔, 어지러우면 바로 나오기</td></tr>
+    <tr><td>온열 버블 족욕기</td><td>저녁마다 발이 붓고 피로할 때</td><td>온도 조절·유지, 분리 세척, 방수·KC 표시</td><td>40~42도, 최대 20분, 온도계로 확인</td></tr>
+    <tr><td>스파 입욕제 세트</td><td>반신욕에 향과 거품을 더할 때</td><td>성분표, 버블·솔트 타입, 잔여물·피부 자극</td><td>한 포씩, 사용 후 욕조 헹구기, 상처 있으면 중단</td></tr>
+    <tr><td>사우나 펠트 모자</td><td>홈사우나에서 머리가 뜨거워 오래 못 있을 때</td><td>두께·머리 둘레·귀 덮개, 세탁 가능 여부</td><td>10~15분, 땀에 젖으면 바로 말리기</td></tr>
+  </tbody>
+</table>
+</div>
+  <p>표에서 세 번째 칸은 제품을 고를 때 볼 것, 네 번째 칸은 실제로 쓸 때 지킬 것이에요. 반신욕조와 족욕기는 물 온도와 시간이 핵심이고, 홈사우나 텐트는 온도계와 타이머를 함께 두는 게 안전해요.</p>
+  <p class="ds-note">제품별 크기·용량·최고 온도는 판매처마다 다르니 상세 표기를 확인하세요. 이 글에서는 공식 안내에서 확인한 기준만 숫자로 적었고, 제조사 표기 값은 확인 불가로 남겼어요.</p>
+  <p>[##_Image|kage@ecP1rz/dJMcadrbowV/AAAAAAAAAAAAAAAAAAAAAApvPufwFad7bGn5sWJl9AoxBhgSFte1QdWGPWUYM2rM/img.png|CDM|1.3|{"originWidth": 1200, "originHeight": 760, "style": "alignCenter", "alt": "그림 2. 홈스파 5종 비교 — 온도와 시간 기준은 공식 안전 안내에서 확인한 값이에요.", "filename": "02_compare.png"}_##]</p>
+<p class="ds-figcap">그림 2. 홈스파 5종 비교 — 온도와 시간 기준은 공식 안전 안내에서 확인한 값이에요.</p>
+
+  <!-- ADSENSE_SLOT 2 — 비교표·도해 아래 -->
+  <h2>01 → 02 → 03 의사결정 트리 — 홈스파, 오늘은 무엇을 할까</h2>
+  <p>홈스파는 도구보다 온도와 시간이 먼저예요. 01 → 02 → 03 질문으로 물인지 땀인지, 욕실 공간이 얼마나 되는지, 몸 상태는 괜찮은지를 가르면 오늘 쓸 도구 하나가 정해져요.</p>
+<div class="ds-tree" role="group" aria-label="의사결정 트리 01 → 02 → 03">
+  <p class="ds-tree-kicker">DECISION TREE · 01 → 02 → 03</p>
+  <ol class="ds-tree-steps">
+    <li>
+      <span class="ds-tree-num">01</span>
+      <div>
+        <p class="ds-tree-q">오늘은 물에 몸을 담그려나요, 땀을 흘리려나요?</p>
+        <div class="ds-tree-split">
+          <span class="ds-branch">→ 물 — 반신욕조·족욕기</span>
+          <span class="ds-branch">→ 땀 — 홈사우나 텐트</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="ds-tree-num">02</span>
+      <div>
+        <p class="ds-tree-q">욕실이 좁아 큰 욕조를 놓기 어렵나요?</p>
+        <div class="ds-tree-split">
+          <span class="ds-branch">→ 그렇다 — 접이식 반신욕조·족욕기</span>
+          <span class="ds-branch">→ 자리 넉넉 — 반신욕조 그대로</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="ds-tree-num">03</span>
+      <div>
+        <p class="ds-tree-q">평소 어지럼이 잦거나 심혈관 질환이 있나요?</p>
+        <div class="ds-tree-split">
+          <span class="ds-branch">→ 그렇다 — 온도 낮추고 5~10분부터</span>
+          <span class="ds-branch">→ 아니면 15~20분 기준 적용</span>
+        </div>
+      </div>
+    </li>
+  </ol>
+  <p class="ds-tree-conclusion"><span class="ds-tree-clabel">결론</span>물이면 반신욕조, 땀을 더 원하면 홈사우나 텐트를 고르고, 온도·시간은 짧게 시작해 5분씩 늘려요.</p>
+</div>
+  <p>[##_Image|kage@BTmfu/dJMcai0ajkw/AAAAAAAAAAAAAAAAAAAAAHJ1dZlhhpa_APJr8x3vOEzn7_KiVgQ2pODQEEjskKTb/img.png|CDM|1.3|{"originWidth": 1200, "originHeight": 760, "style": "alignCenter", "alt": "그림 1. 물/땀 → 욕실 공간 → 몸 상태 순서로 좁히는 홈스파 의사결정 트리.", "filename": "01_tree.png"}_##]</p>
+<p class="ds-figcap">그림 1. 물/땀 → 욕실 공간 → 몸 상태 순서로 좁히는 홈스파 의사결정 트리.</p>
+  <p>01에서 물을 고르면 반신욕조와 족욕기, 땀을 고르면 홈사우나 텐트와 펠트 모자가 후보예요. 02에서 욕실이 좁다면 접이식 반신욕조나 족욕기를 고르고, 03에서 어지럼이 잦거나 심혈관 질환이 있다면 온도를 낮추고 5~10분부터 시작해요.</p>
+  <p>서울시 안내는 반신욕을 38~40도 물에서 15~20분, 일주일에 2~3번으로 나눠 하라고 권해요. 30분 이상 담그면 수분을 뺏길 수 있고, 족욕은 40~42도 물에서 최대 20분을 넘기지 말라고 적고 있어요. 사우나는 80~100도에서 10분 이내가 기준이에요.</p>
+  <h2>제품별 고르는 기준 — 5종을 하나씩</h2>
+  <h3>1. 접이식 반신욕조 — 38~40도 물에 15~20분</h3>
+  <p class="ds-note">펼친 크기·깊이 · 배수 밸브 · 미끄럼 방지</p>
+  <p>쓰지 않을 때 납작하게 접어 보관하는 1인용 욕조예요. 좁은 욕실이나 원룸에서도 반신욕을 할 수 있어서, 목욕탕 대신 집에서 몸을 덥히려는 분들이 찾아요. 서울시 안내에 따르면 반신욕은 체온보다 조금 높은 38~40도 물이 알맞고, 물은 가슴 아래 명치까지만 오게 받아 상체와 팔은 밖에 두는 편이 좋아요.</p>
+  <p>30분 이상 담그면 수분을 뺏길 수 있다고 서울시는 경고하고, 일주일에 2~3번, 15~20분 정도로 나눠 하는 걸 권해요. 펼쳤을 때 크기와 깊이, 접었을 때 두께, 배수 밸브와 물 버리는 방식, 바닥 미끄럼 방지 처리가 되어 있는지 확인하세요.</p>
+  <p>단점은 물을 받고 버리는 데 시간이 걸리고, 접는 주름에 물때가 남기 쉽다는 거예요. 쓴 뒤에는 배수 밸브로 물을 빼고 접힌 틈까지 펴서 완전히 말려요. 드나들 때는 욕실 손잡이를 잡고 천천히 일어나세요.</p>
+  <h3>2. 원적외선 홈사우나 텐트 — 10분 이내, 물 한두 잔은 꼭</h3>
+  <p class="ds-note">최고 온도 · 자동 꺼짐 · 과열 방지 · KC 표시</p>
+  <p>텐트 안에 원적외선 히터를 두고 1인이 들어가 땀을 흘리는 가정용 사우나예요. 사우나에 다녀올 시간이 없는 분이나 혼자 사는 분들이 찾아요. 영국 사우스엔드 시의회 안전 지침은 사우나 온도를 80~100도로 두면서 한 번에 10분을 넘기지 않도록 적고 있고, 온도계와 타이머를 사우나 안팎에 두라고 권해요.</p>
+  <p>텐트를 고를 때는 최고 온도와 도달 시간, 소비전력, 자동 꺼짐과 과열 방지 같은 안전장치, KC 안전 인증 표시를 먼저 확인하세요. 텐트 소재와 조립 편의, 접었을 때 크기도 비교 포인트예요.</p>
+  <p>단점은 실제 온도가 표기보다 높아질 수 있고, 오래 있으면 어지럽거나 기운이 빠질 수 있다는 거예요. 5~10분부터 시작해 몸이 적응하면 10분 안팎으로 늘리고, 나오면 물을 한두 잔 마시고 바로 샤워로 땀을 씻어요. 어지러우면 즉시 나와 앉아서 쉬세요.</p>
+  <h3>3. 온열 버블 족욕기 — 40~42도 물에 최대 20분</h3>
+  <p class="ds-note">온도 조절 · 분리 세척 · 방수 등급 · KC 표시</p>
+  <p>저녁마다 발이 붓고 무거울 때 발만 담가도 금방 기분이 풀려요. 서울시 안내는 족욕 온도를 40~42도로 잡고, 복사뼈부터 손가락 네 마디 높이까지 물에 잠기게 하며 최대 20분을 넘기지 말라고 적고 있어요.</p>
+  <p>버블·진동·온열 기능이 있는 제품은 온도 조절과 유지 시간, 분리 세척이 되는지, 물이 새지 않는 방수 구조인지, KC 인증 표시가 있는지를 확인하세요. 습식 족욕기는 전기 제품이라 물에 젖은 손으로 전원을 만지지 않는 게 중요해요.</p>
+  <p>단점은 당뇨·말초신경질환으로 발 감각이 둔한 경우 뜨거운 물을 늦게 느껴 화상을 입을 수 있다는 거예요. 서울시는 당뇨병·심혈관질환이 있으면 족욕을 자제하라고 안내해요. 화상이 의심되면 흐르는 찬물에 20분 이상 식히고 물집은 터뜨리지 말고 병원에 가요.</p>
+  <h3>4. 스파 입욕제 세트 — 향과 거품으로 분위기까지</h3>
+  <p class="ds-note">성분표 · 버블·솔트 타입 · 잔여물 · 피부 자극</p>
+  <p>반신욕에 향과 거품을 더하면 겨울 저녁 분위기가 한결 달라져요. 입욕제는 버블 타입과 솔트 타입, 오일 타입으로 나뉘어요. 성분표에 알레르기 이력이 있는 향료나 색소가 없는지, 피부가 민감하면 향료가 적은 제품인지 확인하세요.</p>
+  <p>한 번에 한 포씩 쓰고, 입욕제를 푼 물은 오래 두지 말고 사용 후 욕조를 깨끗이 헹구세요. 잔여물이 남으면 미끄러질 수 있어요. 상처가 있거나 피부가 붉게 올라오면 바로 사용을 멈추고 씻어내세요.</p>
+  <p>단점은 향이 강한 제품은 머리가 아플 수 있고, 아이가 있는 집에서는 삼키지 않게 묶어 두는 게 좋다는 거예요. 욕조가 접이식이라면 서로 다른 소재에 얼룩이 남지 않는지 작은 부분에 먼저 시험해 보세요.</p>
+  <h3>5. 사우나 펠트 모자 — 머리는 시원하게, 몸은 뜨겁게</h3>
+  <p class="ds-note">두께 · 머리 둘레 · 귀 덮개 · 세탁 가능</p>
+  <p>홈사우나 텐트에 들어가면 몸보다 머리가 먼저 뜨거워서 오래 못 있기 쉬워요. 펠트 모자는 두꺼운 펠트가 열을 막아 머리를 조금 더 시원하게 유지해 주는 도구예요. 머리 둘레보다 큰 사이즈를 골라야 머리가 조이지 않고, 귀를 덮는 형태인지, 땀에 젖었을 때 세탁할 수 있는지 확인하세요.</p>
+  <p>사용 시간은 10~15분 이내로 잡고, 땀에 흠뻑 젖으면 바로 말리세요. 젖은 펠트를 그대로 두면 냄새가 배요. 사우나에서 나와 머리를 감고 두피를 말린 뒤 모자를 완전히 건조해 보관하세요.</p>
+  <p>단점은 두꺼운 펠트가 답답하게 느껴질 수 있고, 머리 둘레가 큰 편이면 챙이 작을 수 있다는 거예요. 귀 덮개가 있는 제품은 착용감을 먼저 확인하는 게 좋아요.</p>
+  <h2>겨울 저녁 홈스파 체크리스트 10줄</h2>
+  <ol class="ds-checklist">
+    <li>반신욕 전에 물 온도를 38~40도로 맞췄어요.</li>
+    <li>물은 가슴 아래 명치까지만 받았어요.</li>
+    <li>반신욕은 15~20분, 주 2~3회로 나눠 했어요.</li>
+    <li>사우나 온도계와 타이머를 손이 닿는 곳에 뒀어요.</li>
+    <li>사우나는 5~10분부터 시작해 10분을 넘기지 않았어요.</li>
+    <li>사우나 전후로 물을 한두 잔씩 마셨어요.</li>
+    <li>족욕기는 온도계로 실제 물 온도를 확인했어요.</li>
+    <li>족욕은 40~42도, 최대 20분을 넘기지 않았어요.</li>
+    <li>입욕제는 한 포씩 쓰고 욕조를 헹궜어요.</li>
+    <li>어지럽거나 가슴이 답답하면 바로 멈추고 앉아 쉬었어요.</li>
+  </ol>
+  <p>1~3번은 반신욕, 4~6번은 사우나, 7~8번은 족욕, 9~10번은 공통 점검이에요. 특히 당뇨·고혈압·심혈관질환·임신 중이거나 어지럼이 잦다면 도구를 쓰기 전에 전문가와 먼저 상의하세요.</p>
+  <h2>다만, 이런 점은 갈려요</h2>
+  <p>다만, 홈스파는 오래할수록 좋은 게 아니에요. 30분을 넘기면 체내 수분이 빠지고 어지러울 수 있어요. 서울시는 몸이 나른하거나 어지러우면 즉시 중단하라고 안내하고, 사우스엔드 시의회 지침도 사우나 후 30분은 쉬라고 권해요. 욕조 물은 매번 새로 받고, 쓴 뒤에는 배수하고 말려요.</p>
+  <p>제품별 최고 온도·도달 시간·용량은 제조사 표기 값이라 이 글에서 확인 불가로 남겼어요. 전기 제품은 KC 안전 인증을 확인하고, 물에 젖은 손으로 전원을 만지지 않으며, 어린이가 혼자 쓰지 않게 하세요. 화상이 의심되면 흐르는 찬물에 20분 이상 식히고, 물집을 터뜨리지 말고 병원에 가세요.</p>
+  <h2>함께 보면 좋은 자료</h2>
+  <p>홈사우나와 반신욕 도구는 <a href="https://ddaa2244-crypto.github.io/daily-select-2040/#ts04" target="_blank" rel="noopener">오늘의 선택 2040 허브 · 웰니스·건강 모음(#ts04)</a>에서 카테고리별로 함께 볼 수 있어요. 물 온도와 시간 기준을 다시 확인할 때도 편해요.</p>
+  <p>비교표와 체크리스트만 빠르게 훑고 싶다면 <a href="https://ddaa2244-crypto.github.io/daily-select-2040/#ts04" target="_blank" rel="noopener">데스크픽노트 비교 허브 · 겨울 저녁 홈스파 5종(#ts04)</a>를 북마크해 두세요.</p>
+
+  <!-- ADSENSE_SLOT 3 — FAQ 앞 -->
+  <h2>자주 묻는 질문</h2>
+  <div class="faq-list">
+    <details class="faq-card"><summary>Q. 반신욕은 매일 해도 되나요?</summary><div class="faq-answer"><p>서울시 안내는 반신욕을 일주일에 2~3번, 38~40도 물에서 15~20분 정도로 나눠 하라고 권해요. 30분 이상 오래 담그면 수분을 뺏길 수 있고, 피부가 건조하거나 감기 기운이 있을 때는 짧게 하는 편이 안전해요.</p></div></details>
+    <details class="faq-card"><summary>Q. 홈사우나 텐트에서 어지러우면 어떻게 하나요?</summary><div class="faq-answer"><p>바로 텐트 밖으로 나와 앉아서 쉬고, 물을 천천히 마셔요. 어지러움이 계속되거나 가슴 통증·호흡 곤란이 있으면 혼자 두지 말고 도움을 요청하세요. 다음에는 온도를 낮추고 5분 정도로 시간을 줄여 보세요.</p></div></details>
+    <details class="faq-card"><summary>Q. 족욕기 온도가 설정과 달라요.</summary><div class="faq-answer"><p>제품마다 설정 온도와 실제 물 온도에 차이가 있을 수 있어요. 온도계로 한 번 재 보고, 손으로 먼저 확인하세요. 당뇨로 발 감각이 둔하면 화상을 입기 쉬우니 족욕을 자제하고 의료진과 상의하는 게 먼저예요.</p></div></details>
+  </div>
+  <p class="ds-note">기준일 2026-12-28 · 위 출처는 모두 이 날짜에 HTTP 200으로 확인한 1차 공식 자료예요. 제품별 최고 온도·용량은 제조사 표기 값이라 확인 불가로 남겼어요.</p>
+  <h2>출처</h2>
+  <ol class="ds-sources">
+    <li>피로를 풀어주는 반신욕과 족욕 효과적으로 하는 방법 — 서울시민 건강포털 (서울시보건정책과). <span class="ds-src-url">https://health.seoulmc.or.kr/healthSeoul/healthPromotionView.do?boardPid=15186</span></li>
+    <li>Code of Practice 4 — Saunas and Steam Rooms — Southend-on-Sea City Council. <span class="ds-src-url">https://www.southend.gov.uk/downloads/file/5499/code-of-practice-4---sauna-and-steam-rooms</span></li>
+    <li>화상 (질병 및 장애) — 질병관리청 국가건강정보포털. <span class="ds-src-url">https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6584</span></li>
+    <li>Heat exposure — U.S. OSHA. <span class="ds-src-url">https://www.osha.gov/heat-exposure</span></li>
+    <li>Legionnaires&#x27; disease — A brief guide for dutyholders (INDG458) — UK Health and Safety Executive. <span class="ds-src-url">https://www.hse.gov.uk/pubns/indg458.htm</span></li>
+    <li>Control of legionella and other infectious agents in spa-pool systems (HSG282) — UK Health and Safety Executive. <span class="ds-src-url">https://www.hse.gov.uk/pubns/books/hsg282.htm</span></li>
+    <li>전기용품 및 생활용품 안전관리법 — 국가법령정보센터. <span class="ds-src-url">https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%84%EA%B8%B0%EC%9A%A9%ED%92%88%EB%B0%8F%EC%83%9D%ED%99%9C%EC%9A%A9%ED%92%88%EC%95%88%EC%A0%84%EA%B4%80%EB%A6%AC%EB%B2%95</span></li>
+  </ol>
+  <!-- 내부링크 자리 1 — 오늘의 선택 2040의 다른 홈카페·가전 글 주소를 발행 후 이 주석 자리에 넣으세요 -->
+  <!-- 내부링크 자리 2 — 이 글과 이어지는 체크리스트·비교 글 주소를 발행 후 이 주석 자리에 넣으세요 -->
+</div>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "겨울 저녁 홈스파 5종, 접이식 반신욕조·홈사우나 텐트·족욕기·입욕제·펠트 모자",
+ "description": "겨울 저녁 집에서 몸을 덥히는 홈스파 5종이에요. 반신욕 38~40도 15~20분, 사우나 80~100도 10분 이내, 족욕 40~42도 최대 20분처럼 서울시와 해외 지자체 안전 안내를 기준으로 온도·시간·주의 대상과 고르는 법을 정리했어요.",
+ "inLanguage": "ko",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-28",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://dailyselect2040.tistory.com/4"
+ },
+ "url": "https://dailyselect2040.tistory.com/4",
+ "author": {
+  "@type": "Organization",
+  "name": "오늘의 선택 2040"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "오늘의 선택 2040"
+ },
+ "articleSection": "웰니스·건강",
+ "keywords": "홈스파, 반신욕조, 홈사우나 텐트, 족욕기, 입욕제, 사우나 펠트 모자, 겨울 홈스파, 오늘의 선택 2040",
+ "image": "images/00_thumb.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "name": "겨울 저녁 홈스파 5종, 접이식 반신욕조·홈사우나 텐트·족욕기·입욕제·펠트 모자 — 5종",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "접이식 반신욕조",
+   "description": "펼친 크기·깊이, 접었을 때 두께, 배수 밸브, 미끄럼 방지"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "원적외선 홈사우나 텐트",
+   "description": "최고 온도·도달 시간, 자동 꺼짐·과열 방지, KC 표시"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "온열 버블 족욕기",
+   "description": "온도 조절·유지, 분리 세척, 방수·KC 표시"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "스파 입욕제 세트",
+   "description": "성분표, 버블·솔트 타입, 잔여물·피부 자극"
+  },
+  {
+   "@type": "ListItem",
+   "position": 5,
+   "name": "사우나 펠트 모자",
+   "description": "두께·머리 둘레·귀 덮개, 세탁 가능 여부"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "반신욕은 매일 해도 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "서울시 안내는 반신욕을 일주일에 2~3번, 38~40도 물에서 15~20분 정도로 나눠 하라고 권해요. 30분 이상 오래 담그면 수분을 뺏길 수 있고, 피부가 건조하거나 감기 기운이 있을 때는 짧게 하는 편이 안전해요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "홈사우나 텐트에서 어지러우면 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "바로 텐트 밖으로 나와 앉아서 쉬고, 물을 천천히 마셔요. 어지러움이 계속되거나 가슴 통증·호흡 곤란이 있으면 혼자 두지 말고 도움을 요청하세요. 다음에는 온도를 낮추고 5분 정도로 시간을 줄여 보세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "족욕기 온도가 설정과 달라요.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "제품마다 설정 온도와 실제 물 온도에 차이가 있을 수 있어요. 온도계로 한 번 재 보고, 손으로 먼저 확인하세요. 당뇨로 발 감각이 둔하면 화상을 입기 쉬우니 족욕을 자제하고 의료진과 상의하는 게 먼저예요."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "오늘의 선택 2040",
+   "item": "https://dailyselect2040.tistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "웰니스·건강",
+   "item": "https://dailyselect2040.tistory.com/category/%EC%9B%B0%EB%8B%88%EC%8A%A4%C2%B7%EA%B1%B4%EA%B0%95"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "겨울 저녁 홈스파 5종, 접이식 반신욕조·홈사우나 텐트·족욕기·입욕제·펠트 모자",
+   "item": "https://dailyselect2040.tistory.com/4"
+  }
+ ]
+}
+</script>
