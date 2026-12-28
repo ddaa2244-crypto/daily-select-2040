@@ -128,3 +128,10 @@ gh api -X POST repos/ddaa2244-crypto/daily-select-2040/pages \
 - 25선 + 과월호 아카이브(연/월별 접힘 개편) 검증(데스크톱 1280 · 모바일 390): `../screenshots/verify-hub-archive-reorg-local.json` · `verify-hub-archive-reorg-live.json` (스크립트 `../_build/verify_hub_archive.py`) — 카드 25·아카이브 25·연도 탭·월/호수/카테고리 아코디언 기본 접힘과 단계별 펼침·필터·`coupang_click` 이벤트· 다년/다월 합성 데이터(2026.11 + 2027.01) 자동 그룹 검증
 - 스크린샷: `../screenshots/2026-12-21-hub-archive-reorg-{local|live}-{desktop|mobile}-archive-{collapsed,month-open,issue-open,expanded-top,expanded-full}.png` · `-top.png`
 - 블로그 연재 07~22호 64선 검증(2026-12-25): `work/daily-select-2040-build/screenshots/verify-local.json` · `verify-live.json` (46/46 PASS) — 앵커 16/16 호수·64/64 카드, 콘솔 에러 0, 390/1280 가로 넘침 0(접힘·펼침·검색), 필터·검색·해시 딥링크·토스트·이미지 64장 200 확인. 스크린샷: `live-1280.png` · `live-390.png` · `live-1280-ep07.png` · `live-390-ep07.png`
+
+
+### 2026-12-28 야간 세션 — 티스토리 /3·/4·/6·/7·/8·/11 허브 앵커 6개 선반영
+- `#recent-channels`에 `#ts03` 홈카페 티타임 5종 · `#ts04` 겨울 저녁 홈스파 5종 · `#ts06` 실내 공기·습도 소형가전 5종 · `#ts07` 에어프라이어 홈베이킹 5종 · `#ts08` 출퇴근길 겨울 레이어드 5종 · `#ts11` 겨울 피부장벽 홈케어 5종 블록 추가(커버 `assets/recent/ts03·ts04·ts06·ts07·ts08·ts11.webp` 640×336).
+- 최근 영상·글 9편·38선 → **15편·68선**, 통합 검색 127선 → **157선**. 카드 30장 모두 쿠팡 파트너스 단품 링크(파트너스 ID AF1108222 · 채널 dailyhub2040, 2026.12.28 발급·검증).
+- 대체 연결 6건: `ts04-2` 홈사우나 → 폴스킨 바디케어 홈 사우나(660,000원) · `ts04-3` 버블 족욕기 → 온휴 접이식 족욕기(40,500원) · `ts11-5` 라네즈 BERRY 다른 판매글(20,209리뷰) · `ts06-1` 듀플렉스 가습기 → 에어보나 AB-A7UH(26,960원) · `ts08-2` 무드인더 무스탕 조끼 → 벨레타 양털 조끼(16,500원) · `ts08-4` 아모르데이 니트 → 제니트 라운드 니트(19,900원).
+- 검증 기록: `work/tistory-night-2026-12-28/` (`links_raw.json` · `links_verify*.json` · `patch_hub.py` · `build_ts_blocks.py` · `REPORT.md`).
