@@ -34,6 +34,7 @@
   - GM42: 01 지아지조 키즈라이드 유아 캐리어 VER 2 S 20인치, 옐로우(76,000원) → `https://link.coupang.com/a/jNiMWKR6lg` · 02 아이코지 PVC 강화소재 여행용 캐리어 보호 커버(6,490원, 대체) → `https://link.coupang.com/a/jNi1B1avkq` · 03 실리콘 캐리어 바퀴 커버 8p 세트 그레이(4,690원, 대체) → `https://link.coupang.com/a/jNi8opWWgC` · 04 보니온 캐리어 네임택 5p(6,110원) → `https://link.coupang.com/a/jNi93XHW1c`
   - GM43: 01 도브초콜릿 밀크 228g(8,730원·10g당 383원, 대체) → `https://link.coupang.com/a/jNjeRXoWku` · 02 락앤락 클래식 직사각 밀폐용기 2.3L(6,400원) → `https://link.coupang.com/a/jNjgjEdwyW` · 03 코코아 파우더 D-11-S 1kg 무가당(23,920원·500g당 11,960원, 대체) → `https://link.coupang.com/a/jNjjtDAubs` · 04 샤오미 미지아 블루투스 온습도계 2(7,030원) → `https://link.coupang.com/a/jNjld0sWFU`
 - 시험 출처: 서울YWCA 「비교공감 제2025-8호」 어린이용 캐리어 13종(2025-03-25) · 대전충남소비자연맹 「비교공감 제2023-6호」 밀크초콜릿 15종(2023-05-16) · 기준일 2026.12.26 · 링크 `work/2040-gm41-43-upload/links.json` GM42·GM43(12-26 18:45 발급) · 패치: `work/2040-gm42-upload/hub_patch_gm42_43.py`. 채널 링크는 `11:30`·`20:15` 발행 후 `#gm42-channels`·`#gm43-channels`에 반영 예정.
+- 채널 공개(GM42 · 2026-12-28 11:50~12:03 KST): 유튜브 쇼츠 `zD5Zs4rO8kw` · 인스타 릴스 `DhedmwhTDOr` · 틱톡 `7724183943561366836` · 스레드 `DhefQWgFLC3` (고정 답글 `DhefURXFHbc`) — 발행 기록 `work/2040-gm42-upload/UPLOAD-RECORD.md`.
 
 ### 2026-12-27 밤 추가 — 최신 영상·글 `GM41` (`#gm41`)
 - `#recent-channels` 안 `#gm40` 뒤에 **`#gm41` 겨울 빨래 캡슐형 세탁세제 8종** 블록 추가(rc-block `data-rc="gm41"` · 커버 `assets/recent/gm41.webp` 480×600). 카드 앵커 `#gm41-1`~`#gm41-4`, data-qs-tag `GM41` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **7편 · 30선**, 통합 검색 **119선**).
