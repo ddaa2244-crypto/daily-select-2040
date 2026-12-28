@@ -29,6 +29,12 @@
 - 패치·검증: `work/daily-select-2040-recent-2026-12-27/patch.py` · `verify_recent.py`(57/57 PASS, 1280·390 가로 넘침 0, 콘솔·페이지 에러 0) · `coupang-link-check.json`(실링크 41/41 `HTTP 302` + `lptag=AF1108222` + `subid=dailyhub2040`).
 - **2026-12-27 후속(티스토리 /1·/2 쿠팡 10종 링크 반영)**: `#ts01-1~5`·`#ts02-1~5`의 `rc-pending`을 발급된 `<a class="rc-cta is-ready" … data-coupang-slot="tsNN-K">`로 교체(26선 쿠팡 링크 26/26), 통합 검색 결과 390px 잘림 CSS 보정(`.qs-hit-list > li{min-width:0}` · 모바일 `.qs-hit-name` 2줄 줄바꿈 · `grid-template-columns:minmax(0,1fr)`), 한 줄 이유(`rc-role`)·근거 박스(`rc-fact`) 가독성 상향. 검증 기록: `work/coupang-ts01-02-2026-12-27/`(`links.json` · `verify.json` 10/10 · 스크린샷).
 
+### 2026-12-28 아침 추가 — 최신 영상·글 `GM42`·`GM43` (`#gm42`·`#gm43`)
+- `#recent-channels` 안 `#gm41` 뒤에 **`#gm42` 겨울방학 여행 어린이용 캐리어 13종**(`data-rc="gm42"` · 커버 `assets/recent/gm42.webp` 480×600)과 **`#gm43` 연말 간식 밀크초콜릿 15종**(`data-rc="gm43"` · 커버 `assets/recent/gm43.webp` 480×600) 블록을 선배포(RULES §11). 카드 앵커 `#gm42-1`~`#gm42-4`·`#gm43-1`~`#gm43-4`, data-qs-tag `GM42`·`GM43` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **9편 · 38선**, 통합 검색 **127선**).
+  - GM42: 01 지아지조 키즈라이드 유아 캐리어 VER 2 S 20인치, 옐로우(76,000원) → `https://link.coupang.com/a/jNiMWKR6lg` · 02 아이코지 PVC 강화소재 여행용 캐리어 보호 커버(6,490원, 대체) → `https://link.coupang.com/a/jNi1B1avkq` · 03 실리콘 캐리어 바퀴 커버 8p 세트 그레이(4,690원, 대체) → `https://link.coupang.com/a/jNi8opWWgC` · 04 보니온 캐리어 네임택 5p(6,110원) → `https://link.coupang.com/a/jNi93XHW1c`
+  - GM43: 01 도브초콜릿 밀크 228g(8,730원·10g당 383원, 대체) → `https://link.coupang.com/a/jNjeRXoWku` · 02 락앤락 클래식 직사각 밀폐용기 2.3L(6,400원) → `https://link.coupang.com/a/jNjgjEdwyW` · 03 코코아 파우더 D-11-S 1kg 무가당(23,920원·500g당 11,960원, 대체) → `https://link.coupang.com/a/jNjjtDAubs` · 04 샤오미 미지아 블루투스 온습도계 2(7,030원) → `https://link.coupang.com/a/jNjld0sWFU`
+- 시험 출처: 서울YWCA 「비교공감 제2025-8호」 어린이용 캐리어 13종(2025-03-25) · 대전충남소비자연맹 「비교공감 제2023-6호」 밀크초콜릿 15종(2023-05-16) · 기준일 2026.12.26 · 링크 `work/2040-gm41-43-upload/links.json` GM42·GM43(12-26 18:45 발급) · 패치: `work/2040-gm42-upload/hub_patch_gm42_43.py`. 채널 링크는 `11:30`·`20:15` 발행 후 `#gm42-channels`·`#gm43-channels`에 반영 예정.
+
 ### 2026-12-27 밤 추가 — 최신 영상·글 `GM41` (`#gm41`)
 - `#recent-channels` 안 `#gm40` 뒤에 **`#gm41` 겨울 빨래 캡슐형 세탁세제 8종** 블록 추가(rc-block `data-rc="gm41"` · 커버 `assets/recent/gm41.webp` 480×600). 카드 앵커 `#gm41-1`~`#gm41-4`, data-qs-tag `GM41` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **7편 · 30선**, 통합 검색 **119선**).
   - 01 캡슐형 세탁세제 리큐 진한겔 실내건조 미니파워 레몬시트러스향 캡슐세제 25개입(9,600원·1개입당 384원) → `https://link.coupang.com/a/jNiF0aUnim`
