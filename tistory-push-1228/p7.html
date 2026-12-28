@@ -1,0 +1,308 @@
+<style>
+/* 오늘의 선택 2040 교체팩 — 본문 CSS (티스토리 HTML 모드 붙여넣기용 · 기존 글 본문 교체) */
+.ds-article { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.78; color: #1F2429; }
+.ds-article img { max-width: 100%; height: auto; border-radius: 6px; }
+.ds-article h2 { margin: 2.2em 0 0.7em; padding-bottom: 0.35em; border-bottom: 2px solid #8A4410; font-size: 1.45rem; line-height: 1.35; color: #2B2117; }
+.ds-article h3 { margin: 1.8em 0 0.6em; font-size: 1.15rem; line-height: 1.4; color: #5A2E0B; }
+.ds-article p { margin: 0.8em 0; }
+.ds-article a { color: #8A4410; text-decoration: underline; text-underline-offset: 3px; }
+.ds-article blockquote { margin: 16px 0; padding: 12px 16px; border-left: 4px solid #8A4410; border-radius: 6px; background: #FBF5EA; color: #4A3820; }
+.ds-article .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; }
+.ds-article table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.95rem; background: #FFFFFF; }
+.ds-article th, .ds-article td { border: 1px solid #D9D2C4; padding: 10px 12px; text-align: left; vertical-align: top; color: #1F2429; }
+.ds-article thead th { background: #2E3A47; color: #FFFFFF; font-weight: 700; white-space: nowrap; }
+.ds-article tbody tr:nth-child(even) { background: #FAF8F3; }
+.ds-article .ds-note { margin: 8px 0 0; font-size: 0.88rem; color: #5A626C; }
+.ds-article .ds-lead { font-size: 1.06rem; font-weight: 700; color: #2B2117; }
+.ds-article ol.ds-checklist { margin: 16px 0; padding: 14px 16px 14px 40px; border: 1px solid #D8D2C4; border-radius: 12px; background: #FAF8F3; color: #1F2429; }
+.ds-article ol.ds-checklist li { margin: 8px 0; }
+.ds-article .faq-list { margin: 14px 0; }
+.ds-article .faq-card { margin: 10px 0; border: 1px solid #C9D0D9; border-radius: 10px; background: #FFFFFF; overflow: hidden; }
+.ds-article .faq-card > summary { cursor: pointer; padding: 12px 14px; font-weight: 700; color: #2B2117; background: #F1F3F5; }
+.ds-article .faq-card .faq-answer { padding: 10px 16px; color: #1F2429; }
+.ds-article .faq-card .faq-answer p { margin: 0.4em 0; }
+.ds-article figure { margin: 18px 0; }
+.ds-article figcaption { margin-top: 8px; font-size: 0.88rem; color: #5A626C; }
+.ds-article sup.fn { font-size: 0.72em; color: #8A4410; margin-left: 2px; }
+.ds-article ol.ds-sources { margin: 12px 0 0; padding-left: 22px; font-size: 0.9rem; color: #5A626C; }
+.ds-article ol.ds-sources li { margin: 6px 0; }
+.ds-article .ds-src-url { color: #5A626C; word-break: break-all; }
+/* ── 에디토리얼 의사결정 트리 (01 → 02 → 03) ──
+   박스·굵은 검은 화살표·원색 배지·드롭섀도우 없이 1px 헤어라인과 타이포만 사용 */
+.ds-article .ds-tree { margin: 20px 0; padding: 4px 0 2px; border-top: 1px solid #2B2117; border-bottom: 1px solid #2B2117; }
+.ds-article .ds-tree-kicker { margin: 10px 0 2px; font-size: 0.78rem; letter-spacing: 0.16em; color: #5A626C; }
+.ds-article .ds-tree-steps { list-style: none; margin: 0; padding: 0; }
+.ds-article .ds-tree-steps > li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid #D8D2C4; }
+.ds-article .ds-tree-steps > li:first-child { border-top: 0; }
+.ds-article .ds-tree-num { font-size: 2rem; line-height: 1; font-weight: 400; color: #8A4410; letter-spacing: -0.02em; }
+.ds-article .ds-tree-q { margin: 2px 0 6px; font-weight: 700; color: #2B2117; }
+.ds-article .ds-tree-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; }
+.ds-article .ds-branch { padding: 4px 0; color: #5A2E0B; }
+.ds-article .ds-branch + .ds-branch { padding-left: 16px; border-left: 1px solid #C9D0D9; color: #1F2429; }
+.ds-article .ds-tree-conclusion { margin: 0; padding: 14px 0 16px; border-top: 1px solid #2B2117; font-size: 1.08rem; font-weight: 700; color: #2B2117; }
+.ds-article .ds-tree-conclusion .ds-tree-clabel { margin-right: 10px; font-size: 0.82rem; letter-spacing: 0.12em; color: #8A4410; }
+@media (max-width: 640px) { .ds-article .ds-tree-split { grid-template-columns: 1fr; } .ds-article .ds-branch + .ds-branch { padding-left: 0; border-left: 0; } }
+.ds-article .ds-figcap{margin:6px 0 18px;text-align:center;font-size:0.88rem;color:#5A626C;line-height:1.5}
+</style>
+<div class="ds-article">
+<p style="margin:0 0 18px;text-align:center;">[##_Image|kage@t9tYW/dJMcabGLLp2/AAAAAAAAAAAAAAAAAAAAAMaX7wPWowrne8UwTMXVBHKkhv1Dl9RA0fQb432CNKfN/img.png|CDM|1.3|{"originWidth": 1200, "originHeight": 630, "style": "alignCenter", "alt": "대표 이미지 — p7", "filename": "00_thumb.png"}_##]</p>
+
+  <p class="ds-lead">겨울 주말에 집에서 머핀 한 판 구워 커피와 같이 먹으면 하루가 꽤 괜찮아져요. 요즘은 오븐 없이 에어프라이어로 굽는 레시피가 많아서 입문 장벽이 낮아졌고요. 그런데 막상 사려면 뭘 먼저 사야 할지 막막해요. 매트, 몰드, 틀, 저울까지 다 사면 부담스럽고요.</p>
+  <p>결론은 이래요. 처음이라면 실리콘 베이킹 매트와 0.1g 저울을 먼저 사고, 자주 굽는 모양이 정해지면 머핀 몰드 → 마들렌 몰드 → 원형 케이크 틀 순서로 더하세요. 에어프라이어 바스켓 크기를 먼저 재고, 식품용 실리콘 표시와 사용 가능한 기기·온도를 확인하는 게 첫 단계예요.</p>
+  <p>이 글은 공개된 공식 기준과 제품 표기를 정리한 가이드예요. 직접 구워 본 후기는 아니고, 제품별 내열 온도·사용 기기는 판매처 표기를 확인해야 해요. 기준일은 2026년 12월 28일이에요.</p>
+
+  <!-- ADSENSE_SLOT 1 — 인트로 아래 -->
+  <h2>한눈에 보는 에어프라이어 홈베이킹 입문 5종 비교</h2>
+  <p><strong>표 1. 에어프라이어 홈베이킹 입문 5종 — 먼저 살 사람과 고르는 기준 (2026-12-28 기준)</strong></p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>제품</th><th>먼저 살 사람</th><th>고르는 기준</th><th>관리·주의</th></tr></thead>
+  <tbody>
+    <tr><td>실리콘 베이킹 매트</td><td>에어프라이어에 반복해서 쓸 매트가 필요할 때</td><td>내열 온도 표기, 식품용·BPA 프리, 바스켓 크기</td><td>칼·금속 도구 금지, 기름때는 베이킹소다</td></tr>
+    <tr><td>12구 머핀 실리콘 몰드</td><td>종이컵 없이 머핀을 자주 구울 때</td><td>1구 지름·깊이, 식품용 실리콘, 사용 기기</td><td>반죽은 70~80%만, 첫 사용 전 세척</td></tr>
+    <tr><td>원형 분리형 케이크 몰드</td><td>1~2인용 케이크를 깔끔하게 꺼내고 싶을 때</td><td>바닥 분리·스프링 방식, 지름, 호환 기기</td><td>유산지·버터 코팅, 날 부분 주의</td></tr>
+    <tr><td>마들렌·휘낭시에 실리콘 몰드</td><td>카페 디저트를 집에서 만들어 선물할 때</td><td>1구 용량·지름, 실리콘 두께, 내열 온도</td><td>바스켓 크기 확인, 사전 세척</td></tr>
+    <tr><td>0.1g 디지털 정밀 주방 저울</td><td>빵·쿠키 레시피를 정확히 재현하고 싶을 때</td><td>0.1g 분해능, 최대 측정량, 제로 기능, KC 표시</td><td>물에 담그지 않기, 건전지 관리</td></tr>
+  </tbody>
+</table>
+</div>
+  <p>표에서 마지막 줄 0.1g 저울은 0.1g이 100mg에 해당하는 정밀 계량 도구예요. 베이킹파우더·이스트·소금처럼 적게 들어가는 재료를 정확히 재면 레시피를 그대로 재현하기 쉬워요.</p>
+  <p class="ds-note">제품별 내열 온도·사용 기기·용량은 판매처마다 다르니 상세 표기를 확인하세요. 이 글에서는 공식 기준에서 확인한 식품 접촉 재질 기준과 계량 단위만 숫자로 적었어요.</p>
+  <p>[##_Image|kage@q2F1m/dJMcailN3Me/AAAAAAAAAAAAAAAAAAAAAPoEimwSKzxTdZ-7zNAhp0RAbpuqcJyllVF7tT3BY3Hb/img.png|CDM|1.3|{"originWidth": 1200, "originHeight": 760, "style": "alignCenter", "alt": "그림 2. 홈베이킹 입문 5종 비교 — 매트와 저울을 먼저, 몰드와 틀은 자주 굽는 모양부터.", "filename": "02_compare.png"}_##]</p>
+<p class="ds-figcap">그림 2. 홈베이킹 입문 5종 비교 — 매트와 저울을 먼저, 몰드와 틀은 자주 굽는 모양부터.</p>
+
+  <!-- ADSENSE_SLOT 2 — 비교표·도해 아래 -->
+  <h2>01 → 02 → 03 의사결정 트리 — 에어프라이어 홈베이킹, 무엇부터</h2>
+  <p>에어프라이어 홈베이킹은 바스켓이 작아서 크기부터 재는 게 먼저예요. 01 → 02 → 03 질문으로 바스켓 크기, 오늘 구울 모양, 계량 정밀도를 차례로 가르면 처음 살 도구 세 가지가 정해져요.</p>
+<div class="ds-tree" role="group" aria-label="의사결정 트리 01 → 02 → 03">
+  <p class="ds-tree-kicker">DECISION TREE · 01 → 02 → 03</p>
+  <ol class="ds-tree-steps">
+    <li>
+      <span class="ds-tree-num">01</span>
+      <div>
+        <p class="ds-tree-q">에어프라이어 바스켓의 가로·세로·높이를 쟀나요?</p>
+        <div class="ds-tree-split">
+          <span class="ds-branch">→ 쟀다 — 매트·몰드 크기 맞추기</span>
+          <span class="ds-branch">→ 아니다 — 바스켓 크기부터 재기</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="ds-tree-num">02</span>
+      <div>
+        <p class="ds-tree-q">오늘 바로 뭘 구울 건가요?</p>
+        <div class="ds-tree-split">
+          <span class="ds-branch">→ 머핀·마들렌 — 몰드 먼저</span>
+          <span class="ds-branch">→ 케이크 — 분리형 틀</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="ds-tree-num">03</span>
+      <div>
+        <p class="ds-tree-q">레시피대로 정확히 재고 싶나요?</p>
+        <div class="ds-tree-split">
+          <span class="ds-branch">→ 그렇다 — 0.1g 저울 먼저</span>
+          <span class="ds-branch">→ 아니다 — 계량컵으로 시작</span>
+        </div>
+      </div>
+    </li>
+  </ol>
+  <p class="ds-tree-conclusion"><span class="ds-tree-clabel">결론</span>바스켓 크기를 재고 매트를 깐 뒤, 자주 굽는 모양의 몰드 하나와 0.1g 저울을 더하면 처음 세트가 끝나요.</p>
+</div>
+  <p>[##_Image|kage@bIgnON/dJMcacZ7Op6/AAAAAAAAAAAAAAAAAAAAAKwuBCAa3FVxtB0JUtYB0zxJZXEMw9sGqxXyRQUBBA2B/img.png|CDM|1.3|{"originWidth": 1200, "originHeight": 760, "style": "alignCenter", "alt": "그림 1. 바스켓 크기 → 구울 모양 → 계량 정밀도 순서로 좁히는 홈베이킹 의사결정 트리.", "filename": "01_tree.png"}_##]</p>
+<p class="ds-figcap">그림 1. 바스켓 크기 → 구울 모양 → 계량 정밀도 순서로 좁히는 홈베이킹 의사결정 트리.</p>
+  <p>01에서 바스켓 크기를 쟀다면 세로와 높이에 맞는 매트·몰드를 고르고, 아직 안 쟀다면 가로·세로·높이부터 재세요. 02에서 머핀·마들렌을 굽는다면 몰드를 먼저 넣고, 케이크를 굽는다면 바닥이 분리되는 틀을 골라요. 03에서 정확한 계량이 필요하면 0.1g 저울을 먼저 사요.</p>
+  <p>식품용 실리콘은 고무제 기준을 적용받아요. 미국 연방규정 21 CFR 177.2600은 반복 사용하는 고무제에 대해 물 추출 잔류물 20mg/in² 이하 같은 용출 기준을 두고, 식품에 닿기 전에 깨끗이 씻으라고 적고 있어요. 국내에서는 식약처 「기구 및 용기·포장의 기준 및 규격」의 고무제 규격을 함께 확인하면 돼요.</p>
+  <h2>제품별 고르는 기준 — 5종을 하나씩</h2>
+  <h3>1. 실리콘 베이킹 매트 — 종이호일 대신 깔고 굽고 씻어 쓰는 매트</h3>
+  <p class="ds-note">내열 온도 표기 · 식품용·BPA 프리 · 바스켓 크기</p>
+  <p>에어프라이어 바스켓이나 오븐 철판에 깔아 반죽이 달라붙지 않게 해 주는 실리콘 매트예요. 유산지를 매번 버리지 않아도 되고, 매트 위에서 반죽을 떼거나 밀기 편해서 홈베이킹 입문 도구로 먼저 많이 찾아요.</p>
+  <p>고를 때는 내열 온도와 사용 가능한 기기를 먼저 보세요. 오븐·에어프라이어·전자레인지·식기세척기 중 어디까지 쓸 수 있는지 제품마다 표기가 달라요. 식품용 실리콘·BPA 프리 표시가 있는지 확인하고, 집에 있는 에어프라이어 바스켓의 가로·세로를 재서 매트가 접히거나 들뜨지 않는 크기를 골라요. 매트가 바스켓보다 크면 공기 순환이 막혀 윗면이 고르게 익지 않을 수 있어요.</p>
+  <p>미국 연방규정 21 CFR 177.2600은 반복 사용하는 고무제(실리콘 포함)에 대해 식품 접촉 전 깨끗이 씻으라고 적고 있고, 물 추출 잔류물 20mg/in² 이하 같은 용출 기준을 둬요. 국내에서는 식약처 「기구 및 용기·포장의 기준 및 규격」의 고무제 규격을 함께 확인하세요.</p>
+  <p>단점은 표면에 기름때가 남기 쉽고, 칼이나 금속 도구로 긁으면 흠이 생긴다는 거예요. 부드러운 스펀지와 중성세제로 닦아 완전히 말린 뒤 펴서 보관하고, 바스켓은 매우 뜨거우니 장갑을 끼고 꺼내세요.</p>
+  <h3>2. 12구 머핀 실리콘 몰드 — 종이컵 없이 한 판에 12개</h3>
+  <p class="ds-note">1구 지름·깊이 · 식품용 실리콘 · 사용 기기</p>
+  <p>머핀과 컵케이크 반죽을 한 판에 12개까지 구울 수 있는 실리콘 틀이에요. 종이 머핀컵을 매번 사서 버리지 않아도 되고, 금속 틀처럼 코팅이 벗겨질 걱정이 적어요.</p>
+  <p>고를 때는 식품용 실리콘·BPA 프리 표시, 내열 온도, 쓸 수 있는 기기, 1구 지름과 깊이를 확인하세요. 반죽은 1구의 70~80%만 채워야 부풀 때 넘치지 않아요. 첫 사용 전에는 끓는 물에 데치거나 세제로 씻어 말린 뒤 써요.</p>
+  <p>단점은 실리콘 몰드가 바스켓에서 흔들릴 수 있다는 거예요. 몰드를 바스켓에 넣었을 때 가장자리가 들뜨지 않는지 재 보고, 필요하면 얇은 철판 위에 올려 안정적으로 구워요. 몰드가 크면 공기 순환이 줄어 윗면이 덜 익을 수 있어요.</p>
+  <h3>3. 원형 분리형 케이크 몰드 — 바닥이 분리돼 깨지지 않게</h3>
+  <p class="ds-note">바닥 분리·스프링 방식 · 지름 · 호환 기기</p>
+  <p>1~2인용 케이크를 깔끔하게 꺼내고 싶을 때 쓰는 틀이에요. 바닥이 분리되거나 옆면이 열리는 스프링 방식이라 케이크가 식은 뒤 틀을 풀면 윗면이 깨지지 않아요. 지름과 높이, 쓸 수 있는 기기(에어프라이어 크기 포함), 코팅 상태를 확인하세요.</p>
+  <p>바닥이 분리되는 틀은 반죽이 새지 않게 유산지를 깔거나 버터를 얇게 발라요. 금속 틀은 날 부분이 날카로울 수 있어 세척할 때 장갑을 끼거나 행주로 잡아요.</p>
+  <p>단점은 금속 틀의 코팅이 긁히면 녹슬 수 있다는 거예요. 금속 도구는 쓰지 말고 실리콘 주걱을 쓰세요. 에어프라이어 바스켓보다 지름이 큰 틀은 애초에 들어가지 않으니, 구매 전에 바스켓 안쪽 지름과 높이를 재는 게 먼저예요.</p>
+  <h3>4. 마들렌·휘낭시에 실리콘 몰드 — 조개 모양 그대로 쏙</h3>
+  <p class="ds-note">1구 용량·지름 · 실리콘 두께 · 내열 온도</p>
+  <p>카페 디저트를 집에서 만들어 선물하고 싶을 때, 조개 모양이 그대로 나오는 실리콘 몰드가 편해요. 마들렌은 겉이 바삭하고 속이 촉촉해야 하는데, 몰드가 얇으면 가장자리가 덜 익거나 모양이 뭉개질 수 있어요.</p>
+  <p>1구 용량과 지름, 실리콘 두께, 내열 온도, 바스켓에 들어가는 개수를 확인하세요. 마들렌은 반죽을 절반 정도만 채워도 부풀어요. 첫 사용 전에 세척해 말리고, 사용 후에는 틈새까지 스펀지로 닦아요.</p>
+  <p>단점은 모양이 잔 머리 모양·조개 모양으로 나뉘어 중앙이 잘 익지 않을 수 있다는 거예요. 굽는 도중 한 번 꺼내 판을 돌려 주면 색이 고르게 나요. 식기세척기 사용 가능 표기가 없으면 손으로 씻어요.</p>
+  <h3>5. 0.1g 디지털 정밀 주방 저울 — 레시피를 그대로 재현하는 계량</h3>
+  <p class="ds-note">0.1g 분해능 · 최대 측정량 · 제로 기능 · KC 표시</p>
+  <p>베이킹은 눈대중보다 무게가 중요해요. 0.1g 단위로 읽히는 저울은 0.1g이 100mg에 해당해 작은 양의 베이킹파우더나 이스트를 적은 오차로 쟀어요. 레시피를 그대로 재현하고 싶다면 먼저 살 도구예요.</p>
+  <p>측정 범위와 최대 측정량, 0.1g 분해능, 제로 기능, 단위 변환(g·oz·ml), KC 인증 표시를 확인하세요. 계량 접시를 올린 뒤 제로를 누르고 가루를 부으면 된다는 점도 기억해요. 배터리 소모가 심하면 한 번 충전이나 건전지 교체가 잦아요.</p>
+  <p>단점은 물에 담그면 고장이 난다는 거예요. 닦을 때는 마른 천이나 물기를 짠 천으로 표면만 닦고, 습한 곳에 두지 마세요. 1g 단위 저울과 가격 차이가 크다고 무조건 좋은 건 아니고, 내가 자주 재는 최소 단위가 0.1g인지부터 생각해 보세요.</p>
+  <h2>에어프라이어 홈베이킹 입문 체크리스트 10줄</h2>
+  <ol class="ds-checklist">
+    <li>에어프라이어 바스켓의 가로·세로·높이를 쟀어요.</li>
+    <li>매트에 &#x27;식품용&#x27; 표시와 내열 온도가 있는지 확인했어요.</li>
+    <li>매트가 바스켓에 접히거나 들뜨지 않는 크기인지 봤어요.</li>
+    <li>실리콘 몰드는 첫 사용 전에 세척해 말렸어요.</li>
+    <li>머핀 몰드는 반죽을 1구의 70~80%만 채웠어요.</li>
+    <li>케이크 틀은 바닥 분리·스프링 방식을 확인했어요.</li>
+    <li>케이크 틀이 바스켓보다 작은지 확인했어요.</li>
+    <li>마들렌 몰드는 1구 용량과 실리콘 두께를 봤어요.</li>
+    <li>저울은 0.1g 단위로 읽히는지, 제로 기능이 있는지 확인했어요.</li>
+    <li>저울은 물에 담그지 않고 마른 천으로 닦았어요.</li>
+  </ol>
+  <p>1~3번은 매트, 4~8번은 몰드와 틀, 9~10번은 저울이에요. 에어프라이어는 바스켓이 작아서 머핀은 6개씩 나눠 굽는 편이 고르게 익어요. 한 번에 많이 굽기보다 바스켓에 여유를 두세요.</p>
+  <h2>다만, 이런 점은 갈려요</h2>
+  <p>다만, 실리콘 제품의 내열 온도는 제조사 표기마다 달라요. '230도'처럼 적힌 수치는 판매처마다 기준이 다르고 공식 자료로 확인되지 않은 값이라 이 글에서 확인 불가로 남겼어요. 제품에 적힌 사용 온도와 사용 가능한 기기를 지키고, 표기가 없는 제품은 오븐처럼 높은 온도에서는 쓰지 마세요.</p>
+  <p>에어프라이어 바스켓은 매우 뜨거워요. 꺼낼 때는 장갑을 끼고, 매트를 바스켓에 넣은 뒤 바닥이 평평한지 확인하세요. 반죽이 매트보다 크면 옆으로 흘러내려 공기 순환이 막힐 수 있어요. 식품용 기구는 '식품용' 표시와 사용 온도·용도가 적혀 있는지 보는 게 먼저예요.</p>
+  <h2>함께 보면 좋은 자료</h2>
+  <p>홈베이킹 도구를 갖췄다면 <a href="https://ddaa2244-crypto.github.io/daily-select-2040/#ts07" target="_blank" rel="noopener">오늘의 선택 2040 허브 · 홈카페·가전 모음(#ts07)</a>에서 다른 홈카페 아이템도 이어서 볼 수 있어요. 홈카페 티타임 5종과 실내 공기 소형가전 5종이 같이 정리되어 있어요.</p>
+  <p>매트·몰드 비교표와 체크리스트만 따로 보려면 <a href="https://ddaa2244-crypto.github.io/daily-select-2040/#ts07" target="_blank" rel="noopener">데스크픽노트 비교 허브 · 에어프라이어 홈베이킹 입문 5종(#ts07)</a>를 저장해 두세요.</p>
+
+  <!-- ADSENSE_SLOT 3 — FAQ 앞 -->
+  <h2>자주 묻는 질문</h2>
+  <div class="faq-list">
+    <details class="faq-card"><summary>Q. 에어프라이어에 실리콘 몰드를 바로 넣어도 되나요?</summary><div class="faq-answer"><p>몰드가 바스켓에 눕고 가장자리가 들뜨지 않으면 그대로 넣어도 돼요. 다만 흔들리면 반죽이 쏠릴 수 있으니 얇은 철판이나 바스켓 바닥에 평평하게 올려 주세요. 사용 온도와 사용 기기 표기를 먼저 확인하세요.</p></div></details>
+    <details class="faq-card"><summary>Q. 식품용 실리콘과 일반 실리콘은 어떻게 다른가요?</summary><div class="faq-answer"><p>식품용 실리콘은 식품 접촉 재질 기준을 적용받아 &#x27;식품용&#x27; 표시와 사용 온도·용도가 붙어요. 일반 실리콘은 식품과 닿는 용도로 판매되지 않을 수 있으니, 제품에 식품용 표시와 BPA 프리 표시가 있는지 확인하세요.</p></div></details>
+    <details class="faq-card"><summary>Q. 0.1g 저울이랑 1g 저울 중 뭘 사야 하나요?</summary><div class="faq-answer"><p>작은 양의 베이킹파우더·이스트·소금을 정확히 재려면 0.1g 저울이 편해요. 0.1g은 100mg이에요. 밀가루처럼 큰 양만 잰다면 1g 저울도 충분하니, 자주 재는 최소 단위를 먼저 생각해 보세요.</p></div></details>
+  </div>
+  <p class="ds-note">기준일 2026-12-28 · 위 출처는 모두 이 날짜에 HTTP 200으로 확인한 1차 공식 자료예요. 제품별 내열 온도·사용 기기는 제조사 표기 값이라 확인 불가로 남겼어요.</p>
+  <h2>출처</h2>
+  <ol class="ds-sources">
+    <li>21 CFR 177.2600 — Rubber articles intended for repeated use — eCFR (U.S. FDA 규정). <span class="ds-src-url">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/section-177.2600</span></li>
+    <li>「기구 및 용기·포장의 기준 및 규격」 고시 제2026-24호 — 식품의약품안전처. <span class="ds-src-url">https://www.mfds.go.kr/brd/m_211/view.do?seq=14961</span></li>
+    <li>행정규칙 「기구 및 용기·포장의 기준 및 규격」 — 국가법령정보센터. <span class="ds-src-url">https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000276504</span></li>
+    <li>21 CFR 175.300 — Resinous and polymeric coatings — eCFR (U.S. FDA 규정). <span class="ds-src-url">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-175/section-175.300</span></li>
+    <li>Metric (SI) Prefixes — NIST. <span class="ds-src-url">https://www.nist.gov/pml/owm/metric-si-prefixes</span></li>
+    <li>제품안전기본법 — 국가법령정보센터. <span class="ds-src-url">https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%9C%ED%92%88%EC%95%88%EC%A0%84%EA%B8%B0%EB%B3%B8%EB%B2%95</span></li>
+  </ol>
+  <!-- 내부링크 자리 1 — 오늘의 선택 2040의 다른 홈카페·가전 글 주소를 발행 후 이 주석 자리에 넣으세요 -->
+  <!-- 내부링크 자리 2 — 이 글과 이어지는 체크리스트·비교 글 주소를 발행 후 이 주석 자리에 넣으세요 -->
+</div>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "에어프라이어 홈베이킹 입문 5종, 실리콘 매트·머핀 몰드·케이크 틀·마들렌 틀·0.1g 저울 고르는 기준",
+ "description": "에어프라이어 홈베이킹 입문은 실리콘 베이킹 매트, 머핀 몰드, 원형 분리형 케이크 몰드, 마들렌 몰드, 0.1g 저울 순서로 맞추면 돼요. 식품용 실리콘 기준(21 CFR 177.2600)과 식약처 기구·용기 기준, 사용 온도·기기 표기를 확인하는 방법을 정리했어요.",
+ "inLanguage": "ko",
+ "datePublished": "2026-12-23",
+ "dateModified": "2026-12-28",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://dailyselect2040.tistory.com/7"
+ },
+ "url": "https://dailyselect2040.tistory.com/7",
+ "author": {
+  "@type": "Organization",
+  "name": "오늘의 선택 2040"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "오늘의 선택 2040"
+ },
+ "articleSection": "홈카페·가전",
+ "keywords": "에어프라이어 홈베이킹, 실리콘 베이킹 매트, 머핀 몰드, 마들렌 몰드, 케이크 틀, 디지털 주방 저울, 홈베이킹 입문, 오늘의 선택 2040",
+ "image": "images/00_thumb.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "name": "에어프라이어 홈베이킹 입문 5종, 실리콘 매트·머핀 몰드·케이크 틀·마들렌 틀·0.1g 저울 고르는 기준 — 5종",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "실리콘 베이킹 매트",
+   "description": "내열 온도 표기, 식품용·BPA 프리, 바스켓 크기"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "12구 머핀 실리콘 몰드",
+   "description": "1구 지름·깊이, 식품용 실리콘, 사용 기기"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "원형 분리형 케이크 몰드",
+   "description": "바닥 분리·스프링 방식, 지름, 호환 기기"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "마들렌·휘낭시에 실리콘 몰드",
+   "description": "1구 용량·지름, 실리콘 두께, 내열 온도"
+  },
+  {
+   "@type": "ListItem",
+   "position": 5,
+   "name": "0.1g 디지털 정밀 주방 저울",
+   "description": "0.1g 분해능, 최대 측정량, 제로 기능, KC 표시"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "에어프라이어에 실리콘 몰드를 바로 넣어도 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "몰드가 바스켓에 눕고 가장자리가 들뜨지 않으면 그대로 넣어도 돼요. 다만 흔들리면 반죽이 쏠릴 수 있으니 얇은 철판이나 바스켓 바닥에 평평하게 올려 주세요. 사용 온도와 사용 기기 표기를 먼저 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "식품용 실리콘과 일반 실리콘은 어떻게 다른가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "식품용 실리콘은 식품 접촉 재질 기준을 적용받아 '식품용' 표시와 사용 온도·용도가 붙어요. 일반 실리콘은 식품과 닿는 용도로 판매되지 않을 수 있으니, 제품에 식품용 표시와 BPA 프리 표시가 있는지 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "0.1g 저울이랑 1g 저울 중 뭘 사야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "작은 양의 베이킹파우더·이스트·소금을 정확히 재려면 0.1g 저울이 편해요. 0.1g은 100mg이에요. 밀가루처럼 큰 양만 잰다면 1g 저울도 충분하니, 자주 재는 최소 단위를 먼저 생각해 보세요."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "오늘의 선택 2040",
+   "item": "https://dailyselect2040.tistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "홈카페·가전",
+   "item": "https://dailyselect2040.tistory.com/category/%ED%99%88%EC%B9%B4%ED%8E%98%C2%B7%EA%B0%80%EC%A0%84"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "에어프라이어 홈베이킹 입문 5종, 실리콘 매트·머핀 몰드·케이크 틀·마들렌 틀·0.1g 저울 고르는 기준",
+   "item": "https://dailyselect2040.tistory.com/7"
+  }
+ ]
+}
+</script>
