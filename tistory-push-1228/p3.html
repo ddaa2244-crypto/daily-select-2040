@@ -1,0 +1,307 @@
+<style>
+/* 오늘의 선택 2040 교체팩 — 본문 CSS (티스토리 HTML 모드 붙여넣기용 · 기존 글 본문 교체) */
+.ds-article { word-break: keep-all; overflow-wrap: anywhere; line-height: 1.78; color: #1F2429; }
+.ds-article img { max-width: 100%; height: auto; border-radius: 6px; }
+.ds-article h2 { margin: 2.2em 0 0.7em; padding-bottom: 0.35em; border-bottom: 2px solid #8A4410; font-size: 1.45rem; line-height: 1.35; color: #2B2117; }
+.ds-article h3 { margin: 1.8em 0 0.6em; font-size: 1.15rem; line-height: 1.4; color: #5A2E0B; }
+.ds-article p { margin: 0.8em 0; }
+.ds-article a { color: #8A4410; text-decoration: underline; text-underline-offset: 3px; }
+.ds-article blockquote { margin: 16px 0; padding: 12px 16px; border-left: 4px solid #8A4410; border-radius: 6px; background: #FBF5EA; color: #4A3820; }
+.ds-article .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 16px 0; }
+.ds-article table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.95rem; background: #FFFFFF; }
+.ds-article th, .ds-article td { border: 1px solid #D9D2C4; padding: 10px 12px; text-align: left; vertical-align: top; color: #1F2429; }
+.ds-article thead th { background: #2E3A47; color: #FFFFFF; font-weight: 700; white-space: nowrap; }
+.ds-article tbody tr:nth-child(even) { background: #FAF8F3; }
+.ds-article .ds-note { margin: 8px 0 0; font-size: 0.88rem; color: #5A626C; }
+.ds-article .ds-lead { font-size: 1.06rem; font-weight: 700; color: #2B2117; }
+.ds-article ol.ds-checklist { margin: 16px 0; padding: 14px 16px 14px 40px; border: 1px solid #D8D2C4; border-radius: 12px; background: #FAF8F3; color: #1F2429; }
+.ds-article ol.ds-checklist li { margin: 8px 0; }
+.ds-article .faq-list { margin: 14px 0; }
+.ds-article .faq-card { margin: 10px 0; border: 1px solid #C9D0D9; border-radius: 10px; background: #FFFFFF; overflow: hidden; }
+.ds-article .faq-card > summary { cursor: pointer; padding: 12px 14px; font-weight: 700; color: #2B2117; background: #F1F3F5; }
+.ds-article .faq-card .faq-answer { padding: 10px 16px; color: #1F2429; }
+.ds-article .faq-card .faq-answer p { margin: 0.4em 0; }
+.ds-article figure { margin: 18px 0; }
+.ds-article figcaption { margin-top: 8px; font-size: 0.88rem; color: #5A626C; }
+.ds-article sup.fn { font-size: 0.72em; color: #8A4410; margin-left: 2px; }
+.ds-article ol.ds-sources { margin: 12px 0 0; padding-left: 22px; font-size: 0.9rem; color: #5A626C; }
+.ds-article ol.ds-sources li { margin: 6px 0; }
+.ds-article .ds-src-url { color: #5A626C; word-break: break-all; }
+/* ── 에디토리얼 의사결정 트리 (01 → 02 → 03) ──
+   박스·굵은 검은 화살표·원색 배지·드롭섀도우 없이 1px 헤어라인과 타이포만 사용 */
+.ds-article .ds-tree { margin: 20px 0; padding: 4px 0 2px; border-top: 1px solid #2B2117; border-bottom: 1px solid #2B2117; }
+.ds-article .ds-tree-kicker { margin: 10px 0 2px; font-size: 0.78rem; letter-spacing: 0.16em; color: #5A626C; }
+.ds-article .ds-tree-steps { list-style: none; margin: 0; padding: 0; }
+.ds-article .ds-tree-steps > li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid #D8D2C4; }
+.ds-article .ds-tree-steps > li:first-child { border-top: 0; }
+.ds-article .ds-tree-num { font-size: 2rem; line-height: 1; font-weight: 400; color: #8A4410; letter-spacing: -0.02em; }
+.ds-article .ds-tree-q { margin: 2px 0 6px; font-weight: 700; color: #2B2117; }
+.ds-article .ds-tree-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; }
+.ds-article .ds-branch { padding: 4px 0; color: #5A2E0B; }
+.ds-article .ds-branch + .ds-branch { padding-left: 16px; border-left: 1px solid #C9D0D9; color: #1F2429; }
+.ds-article .ds-tree-conclusion { margin: 0; padding: 14px 0 16px; border-top: 1px solid #2B2117; font-size: 1.08rem; font-weight: 700; color: #2B2117; }
+.ds-article .ds-tree-conclusion .ds-tree-clabel { margin-right: 10px; font-size: 0.82rem; letter-spacing: 0.12em; color: #8A4410; }
+@media (max-width: 640px) { .ds-article .ds-tree-split { grid-template-columns: 1fr; } .ds-article .ds-branch + .ds-branch { padding-left: 0; border-left: 0; } }
+.ds-article .ds-figcap{margin:6px 0 18px;text-align:center;font-size:0.88rem;color:#5A626C;line-height:1.5}
+</style>
+<div class="ds-article">
+<p style="margin:0 0 18px;text-align:center;">[##_Image|kage@bnz3o5/dJMcagPa8Dj/AAAAAAAAAAAAAAAAAAAAAOIioU-J7caR8DjQl0lJMEo67LoO2F_6qD8_o7ypBvUE/img.png|CDM|1.3|{"originWidth": 1200, "originHeight": 630, "style": "alignCenter", "alt": "대표 이미지 — p3", "filename": "00_thumb.png"}_##]</p>
+
+  <p class="ds-lead">주말 아침에 집에서 라떼 한 잔을 만들려고 우유를 데웠는데 거품이 잘 안 올라오고, 티백은 컵에 대충 담가 두면 맛이 밍밍해요. 카페처럼은 아니어도 매일 아침 5분이면 충분한데, 도구가 따로 놀면 식탁은 금세 어수선해지죠. 홈카페 티타임 5종은 한 번에 다 사는 게 아니라 내가 자주 마시는 음료 하나를 기준으로 순서대로 맞추는 편이에요.</p>
+  <p>결론은 이래요. 라떼를 자주 마시면 핸드헬드 밀크포머, 차를 자주 마시면 유리 티메이커, 둘 다 마시면 이 두 가지가 먼저예요. 나머지 원목 트레이·유리컵·얼음 트레이는 준비와 정리 동선을 줄여 주는 역할이라, 물 온도와 재질 표기를 확인한 뒤 마지막 순서에 넣으면 돼요.</p>
+  <p>이 글은 제품 표기와 공개된 공식 자료를 바탕으로 정리한 가이드예요. 직접 써 본 후기는 아니고, 가격·구성·재고는 판매처마다 달라질 수 있어요. 기준일은 2026년 12월 28일이고, 근거는 본문 아래에 번호로 남겼어요.</p>
+
+  <!-- ADSENSE_SLOT 1 — 인트로 아래 -->
+  <h2>한눈에 보는 홈카페 티타임 5종 비교</h2>
+  <p><strong>표 1. 홈카페 티타임 5종 — 먼저 살 사람과 고르는 기준 (2026-12-28 기준)</strong></p>
+<div class="table-scroll">
+<table>
+  <thead><tr><th>제품</th><th>먼저 살 사람</th><th>고르는 기준</th><th>관리·주의</th></tr></thead>
+  <tbody>
+    <tr><td>핸드헬드 전동 밀크포머</td><td>아침 라떼·카푸치노 거품이 필요할 때</td><td>스프링형·코일형 날, 건전지·USB 충전 방식, 분리 세척 구조</td><td>우유는 따뜻하게 데우고, 사용 직후 헹구기</td></tr>
+    <tr><td>유리 티메이커</td><td>티백·찻잎을 깔끔하게 우려 마실 때</td><td>내열 유리, 거름망 분리·구멍 크기, 넓은 입구, 사용 가능한 열원</td><td>녹차 70~80℃, 홍차 80℃ 이상, 우롱·보이차 90℃ 이상</td></tr>
+    <tr><td>홈카페 원목 트레이</td><td>컵·티백·숟가락을 한 번에 나를 때</td><td>컵과 티메이커가 올라가는 크기, 손잡이 홈, 오일 코팅·모서리 마감</td><td>물에 담그지 않고 마른 천으로 닦아 말리기</td></tr>
+    <tr><td>레이어드 유리컵·머그 세트</td><td>차·라떼 색을 그대로 보여 주고 싶을 때</td><td>내열 유리·냉온 겸용 표기, 입구 넓이, 2~4개 세트 구성</td><td>뜨거운 차는 컵을 한 번 예열한 뒤 붓기</td></tr>
+    <tr><td>대형 실리콘 얼음 트레이</td><td>얼음이 금방 녹아 음료가 묽어질 때</td><td>식품용 실리콘 표시, 냉동실에 맞는 크기, 뚜껑 유무</td><td>첫 사용 전 세척, 베이킹소다로 냄새 제거, 완전히 말리기</td></tr>
+  </tbody>
+</table>
+</div>
+  <p>표에서 먼저 볼 줄은 두 번째 칸 '먼저 살 사람'이에요. 이번 주에 라떼를 세 번 이상 마셨다면 밀크포머가 1순위고, 녹차나 홍차를 자주 마신다면 티메이커가 1순위예요. 둘 다 즐긴다면 두 가지를 먼저 사고, 트레이·컵·얼음 트레이는 덜 번거로워질 때 하나씩 더하면 돼요.</p>
+  <p class="ds-note">가격과 구성은 판매처마다 다르니 같은 제품이라도 옵션 이름과 포함 구성을 나눠서 비교하세요. 온라인 상세 페이지에 적힌 용량·크기·내열 온도는 제조사 표기라 이 글에서는 확인 불가로 남겼고, 대신 공식 자료에서 확인한 온도와 기준만 본문에 적었어요.</p>
+  <p>[##_Image|kage@sCvK2/dJMcabmHzC4/AAAAAAAAAAAAAAAAAAAAAD_J0Nf_Az2VB3SCSW8Nrz-7qjvcZ9aDqY5OKX7PgSH0/img.png|CDM|1.3|{"originWidth": 1200, "originHeight": 760, "style": "alignCenter", "alt": "그림 2. 5종을 한눈에 비교한 헤어라인 표 — 제품별로 &#x27;먼저 살 사람&#x27;과 &#x27;고르는 기준&#x27;을 먼저 보세요.", "filename": "02_compare.png"}_##]</p>
+<p class="ds-figcap">그림 2. 5종을 한눈에 비교한 헤어라인 표 — 제품별로 &#x27;먼저 살 사람&#x27;과 &#x27;고르는 기준&#x27;을 먼저 보세요.</p>
+
+  <!-- ADSENSE_SLOT 2 — 비교표·도해 아래 -->
+  <h2>01 → 02 → 03 의사결정 트리 — 홈카페 5종, 무엇부터 살까</h2>
+  <p>홈카페 도구를 사다 보면 뭐가 먼저인지 헷갈려요. 01 → 02 → 03 질문으로 내가 자주 마시는 음료와 준비 시간을 먼저 가르면, 오늘 필요한 도구가 하나만 남아요. 물 온도와 재질 표기가 정해지면 나머지는 식탁 위에 놓는 순서만 남아요.</p>
+<div class="ds-tree" role="group" aria-label="의사결정 트리 01 → 02 → 03">
+  <p class="ds-tree-kicker">DECISION TREE · 01 → 02 → 03</p>
+  <ol class="ds-tree-steps">
+    <li>
+      <span class="ds-tree-num">01</span>
+      <div>
+        <p class="ds-tree-q">매일 마시는 음료가 커피인가요, 차인가요?</p>
+        <div class="ds-tree-split">
+          <span class="ds-branch">→ 커피 — 핸드헬드 밀크포머</span>
+          <span class="ds-branch">→ 차 — 유리 티메이커</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="ds-tree-num">02</span>
+      <div>
+        <p class="ds-tree-q">둘 다 마시나요, 한 가지만 마시나요?</p>
+        <div class="ds-tree-split">
+          <span class="ds-branch">→ 둘 다 — 두 가지 먼저</span>
+          <span class="ds-branch">→ 하나 — 음료에 맞는 것 하나만</span>
+        </div>
+      </div>
+    </li>
+    <li>
+      <span class="ds-tree-num">03</span>
+      <div>
+        <p class="ds-tree-q">준비와 정리가 10분을 넘나요?</p>
+        <div class="ds-tree-split">
+          <span class="ds-branch">→ 그렇다 — 원목 트레이·얼음 트레이 추가</span>
+          <span class="ds-branch">→ 아니다 — 유리컵만 추가</span>
+        </div>
+      </div>
+    </li>
+  </ol>
+  <p class="ds-tree-conclusion"><span class="ds-tree-clabel">결론</span>커피면 밀크포머, 차면 티메이커를 먼저 사고, 준비 동선이 길어질 때 트레이와 얼음 트레이를 더해요.</p>
+</div>
+  <p>[##_Image|kage@N5iRv/dJMcagInSqf/AAAAAAAAAAAAAAAAAAAAAIyTpI_lahDUM6wdjZQbx1M_lu2vZtOEbl7IBT2EfCRv/img.png|CDM|1.3|{"originWidth": 1200, "originHeight": 760, "style": "alignCenter", "alt": "그림 1. 음료 종류 → 하나/둘 → 준비 시간 순서로 좁히는 홈카페 의사결정 트리.", "filename": "01_tree.png"}_##]</p>
+<p class="ds-figcap">그림 1. 음료 종류 → 하나/둘 → 준비 시간 순서로 좁히는 홈카페 의사결정 트리.</p>
+  <p>01에서 커피를 고르면 밀크포머를, 차를 고르면 티메이커를 먼저 잡아요. 02에서 둘 다 마신다면 두 가지 모두 첫 세트에 넣고, 하나만 마신다면 그 음료에 맞는 도구 하나만 사요. 03에서 준비 시간이 길다고 느껴지면 원목 트레이와 얼음 트레이를 더하고, 그렇지 않으면 유리컵만 추가해도 충분해요.</p>
+  <p>물 온도는 공식 자료에서 확인한 값을 그대로 쓰면 돼요. 녹차는 물을 100도 이상 끓인 뒤 70~80도로 식혀 1인분에 2g 정도를 넣고 2~3분 우려요. 홍차는 80도 이상, 우롱차·보이차는 90도 이상의 물이 어울리고, 커피를 내릴 때는 86~96도가 이상적이에요.</p>
+  <h2>제품별 고르는 기준 — 5종을 하나씩</h2>
+  <h3>1. 핸드헬드 전동 밀크포머 — 우유는 따뜻하게 데워야 거품이 잘 올라와요</h3>
+  <p class="ds-note">스프링형·코일형 날 · 분리 세척 · 건전지/충전</p>
+  <p>라떼와 카푸치노의 차이는 우유 거품의 결에서 갈려요. 손으로 휘젓는 것보다 버튼 한 번으로 거품이 올라오면 아침 시간이 20초쯤 줄어요. 날은 스프링형이 거품이 촘촘하고 코일형은 빨리 올라오는데, 어느 쪽이든 우유를 차갑게 쓰면 거품이 잘 안 잡혀요.</p>
+  <p>우유는 너무 뜨겁지 않게 따뜻한 정도로 데워서 컵에 담고, 거품기 끝이 우유에 충분히 잠기도록 넣어 둬요. 건전지식은 한 번 사 두면 오래 쓰고, USB 충전식은 충전 단자와 사용 시간을 확인하세요. 날 부분이 분리되는지, 손잡이가 미끄럽지 않은지도 보면 좋아요.</p>
+  <p>단점은 날과 손잡이 이음새에 우유가 남기 쉽다는 거예요. 쓰자마자 미지근한 물에 헹구고 분리되는 날은 따로 씻어 말려요. 저가 제품은 거품이 거칠게 올라오거나 모터 소리가 클 수 있으니, 분리 세척이 되는 구조인지부터 보세요.</p>
+  <h3>2. 유리 티메이커 — 녹차는 70~80도, 홍차는 80도 이상</h3>
+  <p class="ds-note">녹차 70~80℃ · 홍차 80℃ 이상 · 우롱·보이차 90℃ 이상</p>
+  <p>티백을 컵에 그냥 담가 두면 우러나는 정도도, 맛도 애매해요. 유리 티메이커는 거름망에 찻잎이나 티백을 넣고 물을 부어 우려진 차만 따라 마시는 도구예요. 보성군 녹차 안내에 따르면 녹차는 물을 100도 이상 끓인 뒤 70~80도로 식혀 1인분에 2g 정도를 넣고 2~3분 우려요.</p>
+  <p>홍차는 80도 이상, 우롱차·보이차는 90도 이상의 물이 어울린다고 국가물관리위원회 뉴스레터는 적고 있어요. 커피를 내릴 때는 86~96도가 이상적이라고 하니, 하나의 온도계가 있으면 차와 커피를 같이 관리하기 좋아요.</p>
+  <p>제품을 고를 때는 내열 유리인지, 전자레인지·직화·인덕션 중 어디까지 쓸 수 있는지, 거름망이 분리되는지, 입구가 넓어 손이 들어가는지를 확인하세요. 유리 제품은 급격한 온도 차이에 깨질 수 있어 표기된 사용 범위를 지키는 게 안전해요. 거름망 구멍이 너무 작으면 미세 찻잎이 내려오고, 너무 크면 찌꺼기가 들어오니 구멍 크기도 살펴보세요.</p>
+  <h3>3. 홈카페 원목 트레이 — 식탁 위를 한 번에 정리</h3>
+  <p class="ds-note">크기 · 손잡이 홈 · 오일 코팅 · 모서리 마감</p>
+  <p>컵, 티백, 숟가락, 작은 간식을 몇 번씩 나르다 보면 식탁이 금방 어수선해져요. 원목 트레이는 한 번에 들고 나를 수 있어서 준비와 정리 동선을 줄여 줘요. 컵과 1인용 티메이커를 올렸을 때 가장자리가 넘치지 않는 크기인지, 손가락이 들어가는 손잡이 홈이 있는지 확인하세요.</p>
+  <p>표면은 오일 코팅이나 우레탄 마감이 되어 있는지, 모서리가 둥글게 다듬어졌는지도 보세요. 나무는 물에 오래 담그면 갈라지거나 얼룩이 생길 수 있어, 물기 많은 컵은 물기를 닦은 뒤 올리고 마른 천으로 닦아 말려요.</p>
+  <p>단점은 습한 곳에 두면 변색이나 곰팡이가 생길 수 있다는 거예요. 싱크대 바로 옆이나 욕실에는 두지 말고, 통풍되는 식탁 위나 선반에 보관하세요. 무늬목보다 통원목이 무겁고 단단하지만 가격이 올라가요.</p>
+  <h3>4. 레이어드 유리컵·머그 세트 — 차 색이 그대로 보이는 잔</h3>
+  <p class="ds-note">내열 유리 · 냉온 겸용 · 세트 구성 · 입구 넓이</p>
+  <p>차를 우려 놓으면 색이 예쁜데, 불투명한 머그에 담으면 그 색이 잘 안 보여요. 레이어드 유리컵은 차의 색과 얼음 양을 눈으로 확인할 수 있어 홈카페 분위기를 가장 쉽게 바꿔 주는 잔이에요.</p>
+  <p>내열 유리인지, 냉온 겸용인지, 전자레인지에 쓸 수 있는지 표기를 먼저 보세요. 뜨거운 차를 바로 부으면 유리에 무리가 갈 수 있으니 컵에 따뜻한 물을 한 번 헹궈 데운 뒤 붓는 편이 안전해요. 용량은 250~350ml면 1인용 차나 라떼에 알맞고, 세트는 2~4개 구성이면 둘이 쓰거나 손님 왔을 때 맞춰 쓰기 좋아요.</p>
+  <p>얇은 유리컵은 가볍지만 깨지기 쉬워요. 식기세척기 사용 가능 표시가 있는지 확인하고, 손으로 씻을 때는 미끄러지지 않게 잡아요. 세트로 살 때는 컵끼리 포개어 보관할 수 있는지도 보면 수납이 편해요.</p>
+  <h3>5. 대형 실리콘 얼음 트레이 — 작은 얼음은 금방 녹아요</h3>
+  <p class="ds-note">식품용 실리콘 · 냉동실 크기 · 뚜껑 · 한 변 크기</p>
+  <p>아이스커피를 오래 마시려면 얼음이 작아 금방 녹는 게 문제예요. 큰 얼음은 표면적이 적어 천천히 녹아서 마지막까지 맛이 덜 묽어져요. 한 변 4~5cm 정도의 큰 큐브는 음료 양이 줄어드는 속도를 늦춰 줘요.</p>
+  <p>실리콘 트레이는 식품 접촉 재질이라 고무제 기준을 적용받아요. 미국 연방규정 21 CFR 177.2600은 반복 사용하는 고무제에 대해 물 추출 잔류물 20mg/in² 이하 같은 용출 기준을 두고, 식품에 닿기 전에 깨끗이 씻으라고 적고 있어요. 국내에서는 식약처 「기구 및 용기·포장의 기준 및 규격」의 고무제 규격을 함께 확인하면 돼요.</p>
+  <p>냉동실 선반 높이와 트레이 크기를 먼저 재고, 뚜껑이 있어 냄새가 배지 않는지 보세요. 실리콘은 냄새가 잘 배니 쓰기 전에 베이킹소다를 푼 물에 헹구고 완전히 말려요. 얼음을 뺄 때 트레이를 비틀면 쉽게 빠지지만, 날카로운 도구로 긁으면 흠이 생겨요.</p>
+  <h2>홈카페 티타임 5종 체크리스트 10줄</h2>
+  <ol class="ds-checklist">
+    <li>자주 마시는 음료가 커피인지 차인지 먼저 정했어요.</li>
+    <li>밀크포머는 날이 분리돼 씻기 쉬운 구조인지 확인했어요.</li>
+    <li>우유는 차갑지 않게 따뜻한 정도로 데워서 넣었어요.</li>
+    <li>티메이커는 내열 유리와 사용 가능한 열원 표기를 확인했어요.</li>
+    <li>녹차는 70~80도, 홍차는 80도 이상으로 물 온도를 맞췄어요.</li>
+    <li>거름망이 분리되고 입구가 넓어 씻기 편한지 봤어요.</li>
+    <li>트레이는 컵과 티메이커를 올렸을 때 넘치지 않는 크기인지 쟀어요.</li>
+    <li>유리컵은 따뜻한 물로 한 번 예열한 뒤 뜨거운 차를 부었어요.</li>
+    <li>얼음 트레이는 냉동실 크기와 뚜껑 유무를 확인했어요.</li>
+    <li>실리콘 제품은 첫 사용 전에 세척해 말렸어요.</li>
+  </ol>
+  <p>1~3번은 커피, 4~6번은 차, 7~10번은 식탁과 잔을 정리하는 순서예요. 다 사겠다고 한 번에 결제하기보다, 이번 주에 자주 마신 음료에 맞는 두 가지부터 시작해 보세요.</p>
+  <h2>다만, 이런 점은 갈려요</h2>
+  <p>다만, 모든 제품을 갖출 필요는 없어요. 주 1~2회 홈카페를 즐긴다면 밀크포머와 유리컵만으로도 충분하고, 트레이와 얼음 트레이는 식탁 정리가 번거로울 때 하나씩 더하면 돼요. 큰 얼음이 좋다고 해서 음료를 더 오래 마실 수 있는 건 아니고, 얼음을 너무 많이 넣으면 음료 맛이 옅어져요.</p>
+  <p>제품별 용량·크기·내열 온도는 제조사 표기 값이라 이 글에서 확인 불가로 남겼어요. '한 변 4cm' 같은 수치는 판매처마다 다를 수 있으니 결제 전에 상세 표기를 확인해 주세요. 유리와 전자제품은 KC 안전 인증이나 내열 표시가 있는지 보는 게 먼저고, 실리콘 제품은 '식품용' 표시와 사용 온도·용도 표기를 확인하세요.</p>
+  <h2>함께 보면 좋은 자료</h2>
+  <p>홈카페·가전 카테고리에는 에어프라이어 홈베이킹 5종과 실내 공기·습도 소형가전 5종도 정리해 두었어요. <a href="https://ddaa2244-crypto.github.io/daily-select-2040/#ts03" target="_blank" rel="noopener">오늘의 선택 2040 허브 · 홈카페·가전 모음(#ts03)</a>에서 글을 한 번에 볼 수 있어요.</p>
+  <p>주간 비교표와 체크리스트만 따로 모아 보려면 <a href="https://ddaa2244-crypto.github.io/daily-select-2040/#ts03" target="_blank" rel="noopener">데스크픽노트 비교 허브 · 홈카페 티타임 5종(#ts03)</a>를 북마크해 두세요.</p>
+
+  <!-- ADSENSE_SLOT 3 — FAQ 앞 -->
+  <h2>자주 묻는 질문</h2>
+  <div class="faq-list">
+    <details class="faq-card"><summary>Q. 밀크포머로 만든 거품이 금방 꺼져요.</summary><div class="faq-answer"><p>우유가 차가우면 거품이 잘 잡히지 않아요. 우유를 따뜻한 정도로 데우고, 거품기 끝이 우유에 충분히 잠기게 넣어 15초 안팎으로 돌려 보세요. 거품을 낸 뒤 컵에 붓기 전에 큰 거품을 숟가락으로 걷어내면 결이 더 촘촘해져요.</p></div></details>
+    <details class="faq-card"><summary>Q. 티메이커와 티포트는 어떻게 다른가요?</summary><div class="faq-answer"><p>티메이커는 거름망이 들어 있어 찻잎을 걸러 마시는 도구예요. 주전자처럼 직접 불에 올리는 제품이 아니라 내열 유리 표기에 따라 전자레인지나 열탕까지 쓰는 경우가 많아요. 사기 전에 사용 가능한 열원과 최대 용량을 표기에서 확인하세요.</p></div></details>
+    <details class="faq-card"><summary>Q. 얼음 트레이 실리콘에서 냄새가 나요.</summary><div class="faq-answer"><p>새 제품은 제조 냄새가 남을 수 있어요. 베이킹소다를 푼 미지근한 물에 담갔다 헹구고, 냄새가 남으면 식초 물에 한 번 더 헹궈 완전히 말리세요. 전자레인지나 열탕 소독은 제품 표기를 먼저 확인하고 피하는 편이 안전해요.</p></div></details>
+  </div>
+  <p class="ds-note">기준일 2026-12-28 · 위 출처는 모두 이 날짜에 HTTP 200으로 확인한 1차 공식 자료예요. 제품별 용량·크기·내열 온도는 제조사 표기 값이라 확인 불가로 남겼어요.</p>
+  <h2>출처</h2>
+  <ol class="ds-sources">
+    <li>이보다 좋을 水 — 차·커피의 물 온도 — 국가물관리위원회 뉴스레터 Vol.7. <span class="ds-src-url">https://www.water.go.kr/letter/07/sub3.html</span></li>
+    <li>녹차 우려내는 법 — 보성군. <span class="ds-src-url">https://www.boseong.go.kr/tea/enjoy_greentea/tea_info/drink_greentea</span></li>
+    <li>맛있게 우리기 — 보성군. <span class="ds-src-url">https://www.boseong.go.kr/tea/enjoy_greentea/tea_info/drink_tea</span></li>
+    <li>21 CFR 177.2600 — Rubber articles intended for repeated use — eCFR (U.S. FDA 규정). <span class="ds-src-url">https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-177/section-177.2600</span></li>
+    <li>「기구 및 용기·포장의 기준 및 규격」 고시 제2026-24호 — 식품의약품안전처. <span class="ds-src-url">https://www.mfds.go.kr/brd/m_211/view.do?seq=14961</span></li>
+    <li>행정규칙 「기구 및 용기·포장의 기준 및 규격」 — 국가법령정보센터. <span class="ds-src-url">https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000276504</span></li>
+  </ol>
+  <!-- 내부링크 자리 1 — 오늘의 선택 2040의 다른 홈카페·가전 글 주소를 발행 후 이 주석 자리에 넣으세요 -->
+  <!-- 내부링크 자리 2 — 이 글과 이어지는 체크리스트·비교 글 주소를 발행 후 이 주석 자리에 넣으세요 -->
+</div>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "집에서 카페 한 잔, 홈카페 티타임 5종 (밀크포머·티메이커·원목 트레이·유리컵·얼음 트레이)",
+ "description": "주말 아침 집에서 라떼 한 잔, 차 한 잔을 30분 만에 끝내는 홈카페 티타임 5종이에요. 밀크포머·유리 티메이커·원목 트레이·유리컵·실리콘 얼음 트레이를 고를 때 볼 기준과 온도, 관리법을 2026년 12월 기준 공식 자료로 정리했어요.",
+ "inLanguage": "ko",
+ "datePublished": "2026-12-22",
+ "dateModified": "2026-12-28",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://dailyselect2040.tistory.com/3"
+ },
+ "url": "https://dailyselect2040.tistory.com/3",
+ "author": {
+  "@type": "Organization",
+  "name": "오늘의 선택 2040"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "오늘의 선택 2040"
+ },
+ "articleSection": "홈카페·가전",
+ "keywords": "홈카페, 밀크포머, 유리 티메이커, 홈카페 트레이, 유리컵 세트, 실리콘 얼음 트레이, 홈카페 티타임, 오늘의 선택 2040",
+ "image": "images/00_thumb.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ItemList",
+ "name": "집에서 카페 한 잔, 홈카페 티타임 5종 (밀크포머·티메이커·원목 트레이·유리컵·얼음 트레이) — 5종",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "핸드헬드 전동 밀크포머",
+   "description": "스프링형·코일형 날, 건전지·USB 충전 방식, 분리 세척 구조"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "유리 티메이커",
+   "description": "내열 유리, 거름망 분리·구멍 크기, 넓은 입구, 사용 가능한 열원"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "홈카페 원목 트레이",
+   "description": "컵과 티메이커가 올라가는 크기, 손잡이 홈, 오일 코팅·모서리 마감"
+  },
+  {
+   "@type": "ListItem",
+   "position": 4,
+   "name": "레이어드 유리컵·머그 세트",
+   "description": "내열 유리·냉온 겸용 표기, 입구 넓이, 2~4개 세트 구성"
+  },
+  {
+   "@type": "ListItem",
+   "position": 5,
+   "name": "대형 실리콘 얼음 트레이",
+   "description": "식품용 실리콘 표시, 냉동실에 맞는 크기, 뚜껑 유무"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "밀크포머로 만든 거품이 금방 꺼져요.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "우유가 차가우면 거품이 잘 잡히지 않아요. 우유를 따뜻한 정도로 데우고, 거품기 끝이 우유에 충분히 잠기게 넣어 15초 안팎으로 돌려 보세요. 거품을 낸 뒤 컵에 붓기 전에 큰 거품을 숟가락으로 걷어내면 결이 더 촘촘해져요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "티메이커와 티포트는 어떻게 다른가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "티메이커는 거름망이 들어 있어 찻잎을 걸러 마시는 도구예요. 주전자처럼 직접 불에 올리는 제품이 아니라 내열 유리 표기에 따라 전자레인지나 열탕까지 쓰는 경우가 많아요. 사기 전에 사용 가능한 열원과 최대 용량을 표기에서 확인하세요."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "얼음 트레이 실리콘에서 냄새가 나요.",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "새 제품은 제조 냄새가 남을 수 있어요. 베이킹소다를 푼 미지근한 물에 담갔다 헹구고, 냄새가 남으면 식초 물에 한 번 더 헹궈 완전히 말리세요. 전자레인지나 열탕 소독은 제품 표기를 먼저 확인하고 피하는 편이 안전해요."
+   }
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "오늘의 선택 2040",
+   "item": "https://dailyselect2040.tistory.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "홈카페·가전",
+   "item": "https://dailyselect2040.tistory.com/category/%ED%99%88%EC%B9%B4%ED%8E%98%C2%B7%EA%B0%80%EC%A0%84"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "집에서 카페 한 잔, 홈카페 티타임 5종 (밀크포머·티메이커·원목 트레이·유리컵·얼음 트레이)",
+   "item": "https://dailyselect2040.tistory.com/3"
+  }
+ ]
+}
+</script>
