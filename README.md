@@ -37,6 +37,12 @@
 - 채널 공개(GM42 · 2026-12-28 11:50~12:03 KST): 유튜브 쇼츠 `zD5Zs4rO8kw` · 인스타 릴스 `DhedmwhTDOr` · 틱톡 `7724183943561366836` · 스레드 `DhefQWgFLC3` (고정 답글 `DhefURXFHbc`) — 발행 기록 `work/2040-gm42-upload/UPLOAD-RECORD.md`.
 - 채널 공개(GM43 · 2026-12-28 20:22~20:35 KST): 유튜브 쇼츠 `2uxjKl8ATcg` · 인스타 릴스 `DhfZURbzk--` · 틱톡 `7724316188918009140` · 스레드 `DhfaCZ9k8hb` (고정 답글 `DhfaHEikwsl`) — 발행 기록 `work/2040-gm43-upload/UPLOAD-RECORD.md`.
 
+### 2026-12-29 추가 — 최신 영상·글 `GM44`·`GM45` (`#gm44`·`#gm45`)
+- `#recent-channels` 안 `#gm43` 뒤에 **`#gm44` 실내 빨래 건조 4종**(`data-rc="gm44"` · 커버 `assets/recent/gm44.webp` 480×600 · 실사 4장 콜라주)과 **`#gm45` 메이크업 브러시·퍼프 세척 4종**(`data-rc="gm45"` · 커버 `assets/recent/gm45.webp` 480×600 · 실사 4장 콜라주) 블록을 선배포(RULES §11). 카드 앵커 `#gm44-1`~`#gm44-4`·`#gm45-1`~`#gm45-4`, data-qs-tag `GM44`·`GM45` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **17편 · 76선**, 통합 검색 **165선**).
+  - GM44: 01 코멧 이동접이식 빨래건조대 특대형 혼합색상 1개(27,550원) → `https://link.coupang.com/a/jRNCvy2mYe` · 02 캐리어 공식인증점 미니제습기 원룸 소형 저소음 실내건조 8L CDHC-080AONWOYH(152,000원) → `https://link.coupang.com/a/jRNEt5XY4a` · 03 르젠 프리미엄 저소음 BLDC모터 발터치 리모컨 키높이 서큘레이터 LZEF-DF4-P(67,900원) → `https://link.coupang.com/a/jRNGa9GdR6` · 04 코코쥬 속옷 양말 다용도 스텐 빨래 집게건조대 20개클립 그레이(7,890원) → `https://link.coupang.com/a/jRNHFg2Odx`
+  - GM45: 01 더블유뷰티 메이크업 브러쉬 클렌져 500ml(12,750원) → `https://link.coupang.com/a/jRNXauvdgO` · 02 타이탄 메이크업 브러쉬 퍼프 세척 실리콘 패드 랜덤발송 3개(10,650원·1개당 3,550원) → `https://link.coupang.com/a/jRNYYVXPH2` · 03 오렌 올인원 브러시 세척 브러쉬 건조대 러블리 핑크(4,990원·대체, 가격대 문구 '약 5천 원~') → `https://link.coupang.com/a/jROazWkAmG` · 04 스튜디오17 브러쉬 퍼프 클렌저 44g(8,800원) → `https://link.coupang.com/a/jROcr0hAQe`
+- 공식 출처: 질병관리청 국가건강정보포털(겨울철 한파·대설 대비 건강수칙) · 한국소비자원 제습기 9종 비교정보(2024-07-17) · 식품의약품안전처 화장도구 세척 안내 · 질병관리청(메이크업 브러시 매주 세척) · 기준일 2026.12.29 · 링크 `work/2040-gm44-prep/links-gm44.json`(12-29 11:43~11:53 발급·검증, HTTP/2 302 · lptag=AF1108222 · subid=dailyhub2040 · pageType=PRODUCT) · 패치: `work/2040-gm44-gm45-patch/patch_hub_gm44_gm45.py` · 커버: `work/2040-gm44-gm45-patch/make_covers.py`. 채널 링크는 `11:30`·`20:15` 발행 후 `#gm44-channels`·`#gm45-channels`에 반영 예정.
+
 ### 2026-12-27 밤 추가 — 최신 영상·글 `GM41` (`#gm41`)
 - `#recent-channels` 안 `#gm40` 뒤에 **`#gm41` 겨울 빨래 캡슐형 세탁세제 8종** 블록 추가(rc-block `data-rc="gm41"` · 커버 `assets/recent/gm41.webp` 480×600). 카드 앵커 `#gm41-1`~`#gm41-4`, data-qs-tag `GM41` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **7편 · 30선**, 통합 검색 **119선**).
   - 01 캡슐형 세탁세제 리큐 진한겔 실내건조 미니파워 레몬시트러스향 캡슐세제 25개입(9,600원·1개입당 384원) → `https://link.coupang.com/a/jNiF0aUnim`
