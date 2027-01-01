@@ -45,6 +45,14 @@
 - 채널 공개(GM45 · 2026-12-30 20:33~20:54 KST · 실사 릴스 v3): 유튜브 쇼츠 `1u1WHg9pCkg` · 인스타 릴스 `DhkkVm4ToEu` · 틱톡 `7725062607513603380` · 스레드 `DhklyEGk79A` (고정 답글 `Dhkl2w7E_oU`) — 발행 기록 `work/2040-gm44-45-v3-upload/UPLOAD-RECORD.md`.
 - 공식 출처: 질병관리청 국가건강정보포털(겨울철 한파·대설 대비 건강수칙) · 한국소비자원 제습기 9종 비교정보(2024-07-17) · 식품의약품안전처 화장도구 세척 안내 · 질병관리청(메이크업 브러시 매주 세척) · 기준일 2026.12.29 · 링크 `work/2040-gm44-prep/links-gm44.json`(12-29 11:43~11:53 발급·검증, HTTP/2 302 · lptag=AF1108222 · subid=dailyhub2040 · pageType=PRODUCT) · 패치: `work/2040-gm44-gm45-patch/patch_hub_gm44_gm45.py` · 커버: `work/2040-gm44-gm45-patch/make_covers.py`. 채널 링크는 `11:30`·`20:15` 발행 후 `#gm44-channels`·`#gm45-channels`에 반영 예정.
 
+### 2027-01-02 추가 — 최신 영상·글 `GM49`·`GM50` (`#gm49`·`#gm50`)
+- `#recent-channels` 안 `#gm45` 뒤에 **`#gm49` 겨울 러닝 재킷 8종**(`data-rc="gm49"` · 커버 `assets/recent/gm49.webp` 480×600 · 실사 커버)과 **`#gm50` 연말 선물 무선이어폰 10종**(`data-rc="gm50"` · 커버 `assets/recent/gm50.webp` 480×600 · 실사 커버) 블록 추가. 카드 앵커 `#gm49-1`~`#gm49-4`·`#gm50-1`~`#gm50-4`, data-qs-tag `GM49`·`GM50` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **19편 · 84선**, 통합 검색 **173선**).
+  - GM49(기준일 2026.12.31 · 한국소비자원 비교공감 제2025-19호): 01 아디다스 OWN THE RUN BASE JACKET 3 STRIPES 러닝 운동용 바람막이(99,000원) → `https://link.coupang.com/re/AFFSDP?lptag=AF1108222&pageKey=9083474306` · 02 노바핏 고급형 러닝 벨트 에센셜 가방 플립 벨트(19,970원) → `…pageKey=8625423187` · 03 오니지 러닝 등산 방한 비니, 블랙(16,910원) → `…pageKey=8500686720` · 04 NIKWAX 닉왁스 다이렉스 스프레이온 고어텍스용 발수제 300ml(15,000원) → `…pageKey=41019953`
+  - GM50(기준일 2026.12.31 · 한국소비자원 비교공감 제2025-12호): 01 QCY ANC 노이즈캔슬링 블루투스 6.0 무선 이어폰, 블랙, QCY HT19 MeloBuds DUAL BT6(48,500원) → `…pageKey=9669001044` · 02 신지모루 변색방지 이어폰 TPU 투명케이스 + 철가루 방지 스티커 + 카라비너 세트, 에어팟 5/4세대(7,930원) → `…pageKey=6164055018` · 03 ANNIBER Qi 15W C타입 고속 무선충전기 패드, 블랙(15,810원) → `…pageKey=8448366185` · 04 유그린 블루투스 5.0 aptX LL 오디오 송신기 트랜스미터 + AUX 연장케이블(39,900원) → `…pageKey=6333440922`
+- 채널 공개(GM49 · 2027-01-01 11:44~12:00 KST · 실사 릴스 v4): 유튜브 쇼츠 `urY-sQvlGos` · 인스타 릴스 `DhoxaimTMKz` · 틱톡 `7725667468223597830` · 스레드 `DhoyLHUlPov` (고정 답글 `DhoyQX-FAyA`) — 발행 기록 `work/2040-gm49-50-v4-upload/UPLOAD-RECORD.md`.
+- 채널 공개(GM50 · 2027-01-01 20:38~20:58 KST · 실사 릴스 v4): 유튜브 쇼츠 `c9er8VSKT1g` · 인스타 릴스 `DhpvEBlThkz` · 틱톡 `7725806345504574772` · 스레드 `Dhpvvabk6dk` (고정 답글 `DhpvzN7k7TZ`) — 발행 기록 `work/2040-gm50-v4-upload/UPLOAD-RECORD.md`.
+- 링크: `work/2040-gm49-50-v4-upload/0-2040-gm49-50-realphoto-reels-v4/COUPANG-LINK-MAP.md` · `link-http-check.json`(2026-12-31, AF1108222 딥링크 8종 HTTP 200·lptag 일치) · 패치: `work/2040-gm49-gm50-hub-patch/patch_hub_gm49_gm50.py`.
+
 ### 2026-12-27 밤 추가 — 최신 영상·글 `GM41` (`#gm41`)
 - `#recent-channels` 안 `#gm40` 뒤에 **`#gm41` 겨울 빨래 캡슐형 세탁세제 8종** 블록 추가(rc-block `data-rc="gm41"` · 커버 `assets/recent/gm41.webp` 480×600). 카드 앵커 `#gm41-1`~`#gm41-4`, data-qs-tag `GM41` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **7편 · 30선**, 통합 검색 **119선**).
   - 01 캡슐형 세탁세제 리큐 진한겔 실내건조 미니파워 레몬시트러스향 캡슐세제 25개입(9,600원·1개입당 384원) → `https://link.coupang.com/a/jNiF0aUnim`
