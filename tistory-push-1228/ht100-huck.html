@@ -1,0 +1,564 @@
+<style>.ht-post { --paper:#f4f0e4; --paper-soft:#eae4d2; --card:#fffdf6; --ink:#191a1f; --ink-soft:#4a4d57;
+  --accent:#6b2737; --link:#1c4a6b; --gold:#6a5210; --border:#cfc8b2;
+  --header-bg:#182135; --header-ink:#f3eee0; --banner-bg:#ffe7a3; --banner-ink:#352500;
+  --quote-bg:#eae4d2; --table-head:#e0d9c4; }
+.ht-post, .ht-post * { box-sizing:border-box }
+.ht-post { margin:0 auto;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-size:17px;line-height:1.8;overflow-wrap:anywhere;word-break:keep-all;max-width:880px;margin:0 auto;padding:26px 18px 40px }
+.ht-post img { max-width:100%;height:auto }
+.ht-post a { color:var(--link);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere }
+.ht-post a:hover, .ht-post a:focus { color:var(--accent) }
+.ht-post .staging-banner { background:var(--banner-bg);color:var(--banner-ink);border-bottom:2px solid #c79a1d;
+  padding:9px 16px;text-align:center;font-weight:800;font-size:.8rem;line-height:1.5;letter-spacing:-.01em }
+.ht-post .site-header { background:var(--header-bg);color:var(--header-ink);padding:16px 18px }
+.ht-post .site-header .inner { max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between }
+.ht-post .brand { font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;font-size:1.25rem;font-weight:700;letter-spacing:.04em;color:var(--header-ink) }
+.ht-post .brand small { display:block;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:.72rem;font-weight:500;letter-spacing:.02em;color:var(--header-ink);opacity:.9;margin-top:2px }
+.ht-post .issue-tag { font-size:.75rem;font-weight:700;border:1px solid var(--header-ink);border-radius:999px;padding:3px 10px;color:var(--header-ink);white-space:normal }
+.ht-post .wrap { max-width:880px;margin:0 auto;padding:26px 18px 0 }
+.ht-post .kicker { margin:0 0 8px;font-size:.78rem;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase }
+.ht-post h1 { font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.36;
+  letter-spacing:-.02em;margin:0 0 14px;color:var(--ink);font-weight:800 }
+.ht-post .dek { font-size:1.04rem;color:var(--ink-soft);line-height:1.75;margin:0 0 24px }
+.ht-post .cover-cite { margin:0 auto 26px;max-width:340px;width:100% }
+.ht-post .cover-slot { display:block }
+.ht-post .cover-slot img { display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--border);box-shadow:0 10px 28px rgba(24,33,53,.2) }
+.ht-post .cover-cap { font-size:.8rem;color:var(--ink-soft);margin:8px 0 0;line-height:1.55;text-align:center }
+.ht-post .cover-src { font-size:.74rem;color:var(--ink-soft);margin:4px 0 0;line-height:1.5;text-align:center }
+.ht-post .meta-card { background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:0 0 26px }
+.ht-post .meta-card dl { margin:0;display:grid;gap:8px }
+.ht-post .meta-card dl > div { display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;align-items:start }
+.ht-post .meta-card dt { font-weight:700;color:var(--accent);font-size:.86rem;line-height:1.6 }
+.ht-post .meta-card dd { margin:0;font-size:.9rem;line-height:1.62;color:var(--ink) }
+.ht-post nav[aria-label="목차"] { background:var(--paper-soft);border:1px solid var(--border);border-left:5px solid var(--accent);
+  border-radius:10px;padding:16px 18px;margin:0 0 34px }
+.ht-post .toc-title { margin:0 0 8px;font-weight:800;font-size:1.02rem;font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;color:var(--ink) }
+.ht-post nav ol { margin:0;padding-left:22px;display:grid;gap:4px }
+.ht-post nav li { margin:0;line-height:1.6 }
+.ht-post nav a { color:var(--link);text-decoration:none;font-weight:600 }
+.ht-post nav a:hover, .ht-post nav a:focus { text-decoration:underline;color:var(--accent) }
+.ht-post h2 { font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;font-size:clamp(1.25rem,3.1vw,1.55rem);line-height:1.42;
+  margin:42px 0 14px;padding-top:10px;border-top:2px solid var(--border);color:var(--ink);letter-spacing:-.01em }
+.ht-post h2:target { scroll-margin-top:16px }
+.ht-post h3 { font-size:1.02rem;line-height:1.5;margin:24px 0 8px;color:var(--ink) }
+.ht-post p { margin:0 0 16px }
+.ht-post blockquote { margin:22px 0;padding:16px 18px;background:var(--quote-bg);border-left:5px solid var(--gold);border-radius:0 10px 10px 0 }
+.ht-post blockquote p { margin:0 0 8px }
+.ht-post blockquote p[lang="en"] { font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--ink);font-size:1rem;line-height:1.7 }
+.ht-post blockquote .trans { color:var(--ink-soft);font-size:.92rem;margin:0;line-height:1.7 }
+.ht-post ul.key-list, .ht-post ol.steps { margin:14px 0 20px;padding-left:22px }
+.ht-post ul.key-list li, .ht-post ol.steps li { margin:0 0 10px;line-height:1.72 }
+.ht-post .table-scroll { overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;margin:18px 0 24px;
+  border:1px solid var(--border);border-radius:10px;background:var(--card) }
+.ht-post table { border-collapse:collapse;width:100%;min-width:520px;font-size:.88rem }
+.ht-post caption { caption-side:top;text-align:left;padding:10px 12px;font-weight:700;color:var(--ink);font-size:.9rem }
+.ht-post th, .ht-post td { padding:9px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;line-height:1.56 }
+.ht-post thead th { background:var(--table-head);color:var(--ink);font-weight:700 }
+.ht-post tbody tr:last-child td { border-bottom:0 }
+.ht-post .faq details { background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin:0 0 10px }
+.ht-post .faq summary { font-weight:700;cursor:pointer;line-height:1.55;color:var(--ink) }
+.ht-post .faq details p { margin:10px 0 0;font-size:.94rem;line-height:1.72 }
+.ht-post ol.sources { padding-left:22px;font-size:.86rem;line-height:1.62 }
+.ht-post ol.sources li { margin:0 0 6px }
+.ht-post .figure { margin:24px 0 26px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px }
+.ht-post .figure-slot { display:block }
+.ht-post .figure-slot img { display:block;width:100%;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border) }
+.ht-post .figure-cap { font-size:.8rem;color:var(--ink-soft);line-height:1.55;margin:9px 0 0 }
+.ht-post .figure-cap .credit { display:block;font-size:.76rem;margin-top:3px }
+.ht-post .diagram { margin:24px 0 28px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 14px 12px }
+.ht-post .diagram-title { font-family:Georgia,"Nanum Myeongjo","Noto Serif KR",serif;font-size:1.04rem;font-weight:800;margin:0 0 3px;color:var(--ink) }
+.ht-post .diagram-sub { font-size:.8rem;color:var(--ink-soft);margin:0 0 12px;line-height:1.5 }
+.ht-post .diagram-cap { font-size:.8rem;color:var(--ink-soft);line-height:1.55;margin:11px 0 0 }
+.ht-post .pair-grid { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px }
+.ht-post .pair-col { display:grid;gap:8px;align-content:start }
+.ht-post .pair-head { background:var(--header-bg);color:var(--header-ink);font-weight:800;font-size:.82rem;padding:8px 10px;border-radius:8px;text-align:center;line-height:1.4 }
+.ht-post .pair-cell { padding:9px 11px;border-radius:8px;font-size:.84rem;line-height:1.55;border:1px solid var(--border) }
+.ht-post .pair-us { background:var(--paper-soft);color:var(--ink) }
+.ht-post .pair-them { background:var(--table-head);color:var(--ink) }
+.ht-post .pair-cell b { color:var(--accent) }
+.ht-post .flow { display:grid;gap:8px }
+.ht-post .flow-step { display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;background:var(--paper-soft);border:1px solid var(--border);border-radius:10px;padding:10px 12px }
+.ht-post .flow-num { display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--header-bg);color:var(--header-ink);font-weight:800;font-size:.85rem }
+.ht-post .flow-h { margin:0 0 3px;font-weight:800;font-size:.93rem;color:var(--ink);line-height:1.45 }
+.ht-post .flow-d { margin:0;font-size:.82rem;color:var(--ink-soft);line-height:1.55 }
+.ht-post .chips { display:flex;flex-wrap:wrap;gap:5px;margin-top:6px }
+.ht-post .chip { font-size:.72rem;font-weight:700;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:2px 8px;color:var(--ink) }
+.ht-post .stages { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px }
+.ht-post .stage { background:var(--paper-soft);border:1px solid var(--border);border-radius:10px;padding:10px 11px }
+.ht-post .stage .era { font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--accent) }
+.ht-post .stage .name { font-size:.98rem;font-weight:800;margin:2px 0 4px;color:var(--ink);line-height:1.35 }
+.ht-post .stage p { margin:0;font-size:.8rem;line-height:1.55;color:var(--ink-soft) }
+.ht-post .band { margin-top:8px;background:var(--header-bg);color:var(--header-ink);border-radius:10px;padding:9px 12px;font-size:.82rem;line-height:1.55;font-weight:600 }
+.ht-post .room-flow { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px }
+.ht-post .room { background:var(--paper-soft);border:1px solid var(--border);border-radius:10px;padding:9px 10px }
+.ht-post .room .k { font-size:.7rem;font-weight:800;letter-spacing:.04em;color:var(--accent) }
+.ht-post .room .n { font-size:.92rem;font-weight:800;margin:2px 0 3px;color:var(--ink);line-height:1.35 }
+.ht-post .room p { margin:0;font-size:.78rem;line-height:1.5;color:var(--ink-soft) }
+.ht-post .notes { display:grid;gap:6px;margin-top:8px }
+.ht-post .note { background:var(--card);border:1px dashed var(--border);border-radius:8px;padding:8px 11px;font-size:.8rem;line-height:1.55;color:var(--ink) }
+.ht-post .article-footer { margin:36px 0 0;padding:16px 18px;border-top:2px solid var(--border);font-size:.84rem;color:var(--ink-soft);line-height:1.65 }
+.ht-post .site-footer { background:var(--header-bg);color:var(--header-ink);margin-top:48px;padding:22px 18px;font-size:.82rem;line-height:1.6 }
+.ht-post .site-footer .inner { max-width:880px;margin:0 auto }
+@media (max-width:640px) { .ht-post .pair-grid, .ht-post .stages, .ht-post .room-flow { grid-template-columns:minmax(0,1fr) } .ht-post .flow-step { grid-template-columns:32px minmax(0,1fr);gap:8px } }
+@media (max-width:520px) { .ht-post { font-size:16px } .ht-post { padding:20px 14px 0 } .ht-post .meta-card dl > div { grid-template-columns:1fr;gap:2px } .ht-post table { min-width:460px } .ht-post .site-header .inner { flex-direction:column;align-items:flex-start } }
+.ht-post .cover-slot figure.imageblock, .ht-post .figure-slot figure.imageblock { display: block; width: 100%; max-width: 100%; margin: 0; padding: 0; background: transparent; border: 0; }
+.ht-post .cover-slot figure.imageblock span[data-url], .ht-post .figure-slot figure.imageblock span[data-url] { display: block; }
+.ht-post .cover-slot figure.imageblock img { display: block; width: 100%; height: auto; margin: 0; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 10px 28px rgba(24,33,53,.2); }
+.ht-post .figure-slot figure.imageblock img { display: block; width: 100%; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; border: 1px solid var(--border); }
+</style>
+<div class="ht-post">
+      <p class="kicker">HIDDEN TOMES · 19세기 미국 문학</p>
+<p class="dek">도망친 소년 허크와 도망친 노예 짐이 미시시피 강의 뗏목을 타고 내려가요. 강 위에서 두 사람은 평등해지지만, 기슭의 사회는 허크에게 ‘양심’이라는 이름으로 거짓말을 가르치지요. 미국 문학의 출발점이자 여전히 금서 논쟁의 한가운데에 있는 이 책을 읽어 볼게요.</p>
+
+      <div class="cover-cite">
+          <div class="cover-slot">
+            [##_Image|kage@k5nPg/dJMcah8mR8K/AAAAAAAAAAAAAAAAAAAAAExDTjlylNhSg1il_0BTLj5WNI2MCrCWCX7j4l4rbr5H/img.jpg|CDM|1.3|{"originWidth": 1024, "originHeight": 1536, "style": "alignCenter", "alt": "《허클베리 핀의 모험》 정규 표지 — 초록 바탕 위에 MARK TWAIN과 ADVENTURES OF HUCKLEBERRY FINN을 얹고, 가운데에 E. W. 케블의 삽화 ‘AMONG THE SNAGS’를 배치한 디자인", "filename": "huckleberry-finn-cover.jpg"}_##]
+          </div>
+          <p class="cover-cap">《Adventures of Huckleberry Finn》 정규 판형 표지(1024×1536). E. W. 케블의 1884년 삽화 ‘Among the Snags’(퍼블릭 도메인)를 바탕으로 새로 조판한 디자인이에요.</p>
+          <p class="cover-src">표지 도판: Project Gutenberg #76 삽화(1884년 E. W. 케블 그림, 퍼블릭 도메인) · 참고 서지: 1885년 뉴욕 Charles L. Webster &amp; Co. 초판</p>
+      </div>
+
+      <div class="meta-card" aria-label="도서 정보">
+        <dl>
+          <div><dt>원제</dt><dd>Adventures of Huckleberry Finn (Tom Sawyer's Comrade)</dd></div>
+          <div><dt>저자</dt><dd>마크 트웨인(Mark Twain, 본명 Samuel L. Clemens, 1835–1910)</dd></div>
+          <div><dt>초판</dt><dd>1884년 12월 10일 영국·캐나다(채토 &amp; 윈더스) / 1885년 2월 18일 미국(찰스 L. 웹스터 &amp; 컴퍼니)</dd></div>
+          <div><dt>삽화</dt><dd>E. W. 케블(1884년, 초판 수록)</dd></div>
+          <div><dt>분량</dt><dd>43장(권두의 ‘주의’와 ‘해설’ 포함)</dd></div>
+          <div><dt>무대</dt><dd>1840년대 미주리 주 세인트피터스버그(허니발이 모델)와 미시시피 강 일대</dd></div>
+          <div><dt>성격</dt><dd>피카레스크 소설, 성장 소설, 미국 남부 사회 풍자</dd></div>
+        </dl>
+      </div>
+
+            <nav aria-label="목차">
+        <p class="toc-title">목차</p>
+                <ol>
+          <li><a href="#sec-1">왜 지금, 1884년의 《허클베리 핀의 모험》인가</a></li>
+          <li><a href="#sec-2">한눈에 보는 《허클베리 핀의 모험》 — 요약표</a></li>
+          <li><a href="#sec-3">마크 트웨인의 생애 — 미주리 강의 키잡이에서 미국 문학의 아버지로</a></li>
+          <li><a href="#sec-4">책이 태어난 자리 — 1876년의 첫 문장, 1884년의 초판과 1885년의 금서</a></li>
+          <li><a href="#sec-5">설계도 — 43장, 강을 따라 흐르는 다섯 구간</a></li>
+          <li><a href="#sec-6">이름의 문제 — ‘허클베리 핀’과 ‘마크 트웨인’</a></li>
+          <li><a href="#sec-7">인물 지도 — 허크, 짐, 톰, 그리고 강가의 사람들</a></li>
+          <li><a href="#sec-8">1~11장 — 도망자 둘, 잭슨스 섬에서 카이로를 향하여</a></li>
+          <li><a href="#sec-9">12~18장 — 난파선, 안개, 그리고 그레인저퍼드의 피비린내</a></li>
+          <li><a href="#sec-10">19~31장 — ‘왕’과 ‘공작’, 그리고 양심의 재판정</a></li>
+          <li><a href="#sec-11">32~43장 — 펠프스 농장, 톰의 계획, 그리고 마지막 문장</a></li>
+          <li><a href="#sec-12">핵심 상징과 주제 다섯</a></li>
+          <li><a href="#sec-13">명문장·명장면 — 일곱 장면으로 다시 읽기</a></li>
+          <li><a href="#sec-14">오늘의 독해 — 《허클베리 핀》은 인종차별적인가</a></li>
+          <li><a href="#sec-15">원작과 각색 — 영화, 뮤지컬, 그리고 《제임스》</a></li>
+          <li><a href="#sec-16">처음 펼치는 독자를 위한 실전 안내</a></li>
+          <li><a href="#sec-17">판본 안내 — 영문판과 국내 번역본 비교</a></li>
+          <li><a href="#sec-18">독후감·토론 논제 — 다섯 질문과 작성 팁</a></li>
+          <li><a href="#sec-19">자주 묻는 질문</a></li>
+          <li><a href="#sec-20">출처 및 더 읽을거리</a></li>
+        </ol>
+      </nav>
+
+<h2 id="sec-1">왜 지금, 1884년의 《허클베리 핀의 모험》인가</h2>
+      <p>“당신은 내 얘기를 모를 거예요. 《톰 소여의 모험》이라는 책을 읽지 않았다면 말이에요. 하지만 그건 상관없어요.” 미주리 주의 작은 강 마을에 사는 열세 살이나 열네 살쯤 된 소년이 이렇게 자기 이야기를 시작해요. 이름은 허클베리 핀. 동네 사람들은 그를 ‘허크’라고 부르지요. 어머니는 없고, 술에 빠진 아버지에게서 도망쳐 다니는 아이. 그가 이 소설에서 겪는 일은, 한마디로 ‘문명’과 ‘자유’ 사이에서 벌어지는 긴 줄다리기예요.</p>
+      <p>마크 트웨인이 1884년에 발표한 《허클베리 핀의 모험》은 오늘날 ‘미국 문학의 출발점’처럼 읽히지만, 처음부터 그런 대접을 받은 것은 아니었어요. 1885년 미국에서 나오자마자 콩코드 공립도서관은 이 책을 “쓰레기 같은 책”이라며 서가에서 뺐지요. 거친 말버릇과 예의 없는 아이가 주인공이라는 이유였어요. 그 뒤로도 이 책은 수없이 금서 목록에 올랐고, 지금도 인종 비하어가 반복된다는 이유로 학교 교육 현장에서 논쟁의 대상이 되지요.</p>
+      <p>그런데 그 논쟁이야말로 이 소설이 아직 살아 있다는 증거예요. 허크와 도망친 노예 짐이 뗏목을 타고 미시시피 강을 내려가는 동안, 허크는 사회가 가르쳐 준 ‘양심’과 자기 마음의 소리 사이에서 거듭 흔들리지요. 그리고 마침내 “좋아, 그럼 지옥에 가겠어”라고 말하며 편지를 찢어요. 이 한 장면이 미국 문학사에서 가장 많이 인용되는 순간 중 하나가 된 이유는, 그가 옳은 일을 해서가 아니라 사회가 옳다고 가르친 것을 거스르면서까지 한 사람을 사람으로 보기로 결심했기 때문이에요.</p>
+      <p>이 글은 작가의 생애와 집필 배경에서 시작해 43장의 설계도, 인물, 상징과 주제, 명장면, 판본과 각색, 그리고 실제 읽기 안내까지 한 번에 정리해요. 영문 인용은 모두 프로젝트 구텐베르크 #76 전자본을 따랐고, 한국어 옮김은 이 글을 위해 새로 했어요. 원문에 반복해 등장하는 인종 비하어는 이 글에서 그대로 옮기지 않고 줄임표로 처리했음을 먼저 밝혀 둘게요.</p>
+
+      <h2 id="sec-2">한눈에 보는 《허클베리 핀의 모험》 — 요약표</h2>
+      <p>처음 펼치는 독자가 먼저 알고 싶어 하는 것을 한 장으로 정리했어요. 아래 표만 읽어도 이 책이 어떤 책이고, 어디서 무엇을 확인하며 읽으면 되는지 잡히지요.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>《허클베리 핀의 모험》 한눈 요약</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>한 문장 정의</td><td>도망친 소년 허크와 도망친 노예 짐이 미시시피 강의 뗏목 위에서 함께 내려가며, 사회가 가르쳐 준 양심과 자기 마음의 소리가 부딪히는 이야기.</td></tr>
+            <tr><td>저자</td><td>마크 트웨인(본명 새뮤얼 랭혼 클레먼스, 1835–1910). 미시시피 강의 키잡이 출신으로, 미국의 대표적 유머리스트이자 풍자 작가.</td></tr>
+            <tr><td>초판</td><td>1884년 12월 10일 영국·캐나다(채토 &amp; 윈더스), 1885년 2월 18일 미국(찰스 L. 웹스터 &amp; 컴퍼니). 삽화는 E. W. 케블.</td></tr>
+            <tr><td>분량·구성</td><td>모두 43장이에요. 권두의 ‘주의(Notice)’와 ‘해설(Explanatory)’ 뒤에 제1장이 시작되고, 마지막은 ‘마지막 장(Chapter the Last)’이지요.</td></tr>
+            <tr><td>무대</td><td>1840년대 미주리 주 세인트피터스버그(작가의 고향 허니발이 모델)와 미시시피 강, 그리고 강 연안의 마을들.</td></tr>
+            <tr><td>서술자</td><td>허크 핀의 1인칭 서술이에요. 허크의 발음과 문법이 그대로 문장이 되어 이야기를 끌고 가지요.</td></tr>
+            <tr><td>핵심 인물</td><td>허크 핀 · 짐 · 톰 소여 · 파 핀 · 더글러스 과부 · 왓슨 양 · 그레인저퍼드가 · 셰퍼드슨가 · ‘왕’과 ‘공작’ · 펠프스 부부</td></tr>
+            <tr><td>가장 많이 인용되는 문장</td><td>제31장 “좋아, 그럼 지옥에 가겠어(All right, then, I’ll go to hell)” — 그리고 편지를 찢는 손.</td></tr>
+            <tr><td>읽는 법</td><td>1~11장은 탈출, 12~18장은 강 위의 모험, 19~31장은 사기꾼들과 양심의 위기, 32~43장은 펠프스 농장과 결말이에요. 네 묶음이면 충분해요.</td></tr>
+            <tr><td>함께 읽을 책</td><td>《톰 소여의 모험》(1876), 《인생은 미시시피에서》(1883), 퍼시벌 에버렛 《제임스》(2024), 존 클린치 《핀》(2007)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>표의 ‘읽는 법’에서 말한 네 묶음은 어디까지나 길잡이예요. 이 소설은 한 장씩 이어지는 모험담이지만, 19장을 지나면서부터는 이야기의 결이 확 달라지지요. 아래 제5절에서 다섯 구간의 장 번호와 핵심 사건을 한눈에 볼 수 있도록 정리했어요.</p>
+
+      <h2 id="sec-3">마크 트웨인의 생애 — 미주리 강의 키잡이에서 미국 문학의 아버지로</h2>
+      <p>마크 트웨인의 본명은 새뮤얼 랭혼 클레먼스예요. 그는 1835년 11월 30일, 미주리 주 플로리다라는 작은 마을에서 태어났지요. 네 살 때 가족이 미시시피 강 변의 항구 마을 허니발로 옮겨 살면서 그의 삶의 무대가 정해졌어요. 훗날 《톰 소여의 모험》과 《허클베리 핀의 모험》에 나오는 ‘세인트피터스버그’는 바로 이 허니발을 옮겨 놓은 마을이지요. 변호사이자 판사였던 아버지는 그가 열한 살이던 1847년에 세상을 떠났고, 이듬해 그는 학교를 그만두고 인쇄소의 견습공이 되었어요. 다섯 학년을 마친 것이 그의 마지막 정규 교육이었지요.</p>
+      <p>그는 열두 살에 인쇄소의 견습공이 되었고, 열다섯 살부터는 형 오라이언이 운영하는 신문사에서 식자공으로 일하며 활자를 짜 맞추고 기사를 썼어요. 그리고 스물한 살 무렵, 그는 미시시피 강의 증기선 키잡이가 되기로 마음먹지요. 키잡이 호러스 빅스비에게 오백 달러를 내고 뉴올리언스에서 세인트루이스까지 이어지는 강을 배웠고, 이 년 남짓 뒤에 정식 면허를 받았어요. “마크 트웨인”이라는 필명은 이 시절에서 나왔지요. 뱃사람이 물의 깊이를 잴 때 외치는 “마크 트웨인”—두 길(열두 피트)의 깊이를 뜻하는 말이에요.</p>
+      <p>남북전쟁이 터지자 강의 증기선 운항이 끊겼고, 그는 형을 따라 서쪽 네바다 준주로 갔어요. 광산에서 돈을 벌지 못한 그는 버지니아시티의 신문 《테리토리얼 엔터프라이즈》의 기자가 되어 유머와 풍자를 팔기 시작했지요. 1865년에 발표한 단편 「캘래버러스 군의 유명한 도약하는 개구리」로 이름을 얻었고, 1869년에는 유럽과 중동을 여행한 기록 《순진한 여행자들》을 냈어요.</p>
+
+      <div class="figure">
+          <div class="figure-slot" style="max-width:520px;margin:0 auto">
+            [##_Image|kage@0DjBK/dJMcah1ogmO/AAAAAAAAAAAAAAAAAAAAAN7VvSthBq9-CfvP-mwzJPjRebbF5w-x4tMVxLtX_tDs/img.jpg|CDM|1.3|{"originWidth": 756, "originHeight": 1061, "style": "alignCenter", "alt": "1907년 A. F. 브래들리가 뉴욕에서 찍은 마크 트웨인의 흑백 초상 사진. 흰 머리카락과 흰 콧수염을 기른 노신사가 어두운 배경 앞에서 정면을 바라본다.", "filename": "huck-mark-twain-bradley-1907.jpg"}_##]
+          </div>
+          <p class="figure-cap">1907년, 뉴욕에서 A. F. 브래들리가 찍은 마크 트웨인이에요. 《허클베리 핀의 모험》이 나온 지 스물세 해 뒤의 모습이지요.<span class="credit">출처: Wikimedia Commons, <em>File:Mark Twain by AF Bradley.jpg</em> — A. F. 브래들리 촬영, 1907년. 미국에서 1907년에 간행되어 미국 퍼블릭 도메인.</span></p>
+      </div>
+
+      <p>1870년 2월, 그는 엘마이라에서 올리비아 랭던과 결혼했어요. 부유한 집안의 딸이던 올리비아는 훗날 남편의 원고를 가장 먼저 읽어 주는 가까운 편집자가 되지요. 1873년에는 코네티컷 주 하트퍼드로 옮겨 살았고, 1874년에는 올리비아의 언니 수전 크레인이 지어 준 팔각형 서재에서 여름마다 글을 썼어요. 이 서재에서 《톰 소여의 모험》(1876), 《왕자와 거지》(1881), 《미시시피의 삶》(1883), 《허클베리 핀의 모험》(1884), 《아서 왕 궁정의 코네티컷 양키》(1889)가 차례로 나왔지요.</p>
+      <p>말년은 평탄하지 않았어요. 그가 투자한 자동 식자기가 실패하면서 재정이 무너졌고, 1894년에는 파산을 신청했지요. 스탠더드 오일의 간부 헨리 허틀스턴 로저스가 재정을 맡아 준 덕에 그는 빚을 모두 갚을 수 있었어요. 1904년에는 올리비아가 피렌체에서 세상을 떠났고, 1909년 12월 24일에는 막내딸 진이 먼저 떠났지요. 그는 이듬해인 1910년 4월 21일 심장마비로 세상을 떠났어요. 그가 태어난 해와 마찬가지로 핼리 혜성이 지구에 가장 가까이 다가온 다음 날이었지요. 그는 생전에 예일 대학교의 명예 문학박사(1901), 미주리 대학교의 명예 법학박사(1902), 옥스퍼드 대학교의 명예 문학박사(1907)를 받았어요. 윌리엄 포크너는 그를 “미국 문학의 아버지”라고 불렀지요.</p>
+
+      <h2 id="sec-4">책이 태어난 자리 — 1876년의 첫 문장, 1884년의 초판과 1885년의 금서</h2>
+      <p>《허클베리 핀의 모험》의 씨앗은 《톰 소여의 모험》이었어요. 트웨인은 1876년, 《톰 소여의 모험》을 쓰고 남은 종이 조각에서 허크 이야기를 시작했지요. 처음 제목은 《허클베리 핀의 자서전》이었어요. 그는 이 원고를 몇 해에 걸쳐 쓰다 말다 했고, 한동안은 관심을 접고 책상 한쪽에 묻어 두었지요. 그러다 다시 펜을 들어 1883년에야 탈고했어요. 원고는 종이에 펜으로 쓴 것이었고, 훗날 타자 원고로 프린터에 넘긴 것으로도 기록에 남아 있어요.</p>
+      <p>첫 문장은 세 번 고쳐졌어요. “당신은 나에 대해 알지 못할 것이다”로 시작했다가 “당신은 나에 대해 모른다”로 바뀌었고, 마침내 “당신은 내 얘기를 모를 거예요. 《톰 소여의 모험》이라는 책을 읽지 않았다면 말이에요”라는 지금의 문장이 되었지요. 이 작은 수정은 이 책 전체의 문체를 보여 줘요. 허크는 독자를 향해 거리낌 없이 말을 걸고, 자기 이야기를 자기 입으로 털어놓는 소년이니까요.</p>
+      <p>트웨인은 이 책을 자기 출판사에서 내기로 했어요. 그가 1884년에 세운 ‘찰스 L. 웹스터 &amp; 컴퍼니’에서 《허클베리 핀의 모험》을 내기로 한 거죠. 삽화는 《라이프》 잡지의 젊은 화가 E. W. 케블에게 맡겼는데, 케블은 트웨인이 직접 고른 사람이었어요. 책은 1884년 12월 10일 영국과 캐나다에서 먼저 나왔고, 미국에서는 이듬해 2월 18일에야 정식 출간되었지요. 미국판 발행이 늦어진 데에는 사소하지만 유명한 사연이 있어요. 인쇄소 조판공이 케블의 삽화 한 장—283쪽의 실라스 삼촌 그림—을 마지막 순간에 손대어 외설적인 낙서를 더한 거예요. 이미 삼만 부가 인쇄된 뒤에 발견되어, 판을 새로 만들어 고치고 파손된 책을 수선해야 했지요.</p>
+
+      <div class="figure">
+          <div class="figure-slot" style="max-width:560px;margin:0 auto">
+            [##_Image|kage@dtK7lF/dJMcaaIaahj/AAAAAAAAAAAAAAAAAAAAAIGdPRPrZ0uh3UXR6ofZ_evhH_P_-ZI1OgQBPr8y4qg8/img.jpg|CDM|1.3|{"originWidth": 877, "originHeight": 973, "style": "alignCenter", "alt": "1885년 미국 초판 《허클베리 핀의 모험》의 초록색 천 표지. 금색 활자로 Adventures of HUCKLEBERRY FINN (Tom Sawyer's Comrade) BY MARK TWAIN, ILLUSTRATED, CHARLES L. WEBSTER & Co.라고 적혀 있고, 가운데에 허크가 모자를 쓰고 양손을 주머니에 넣은 삽화가 있다.", "filename": "huck-first-edition-1885.jpg"}_##]
+          </div>
+          <p class="figure-cap">1885년 미국 초판의 초록 천 표지예요. ‘Adventures of Huckleberry Finn (Tom Sawyer’s Comrade)’, ‘By Mark Twain’, ‘Illustrated’가 금박으로 새겨져 있지요.<span class="credit">출처: Project Gutenberg #76 삽화 파일(1884~85년 미국 초판 스캔), 동일 이미지가 Wikimedia Commons <em>File:E. W. Kemble - Adventures of Huckleberry Finn Cover.jpg</em>로도 공개되어 있어요. 1885년 간행으로 퍼블릭 도메인이지요.</span></p>
+      </div>
+
+      <p>책이 나오자마자 논쟁이 시작되었어요. 미국에서 1885년 2월에 나온 직후, 매사추세츠 주 콩코드 공립도서관 위원회는 이 책을 서가에서 제외하기로 결정했지요. 한 위원은 “유머가 별로 없고, 있다 해도 아주 저속한 종류”라며 “가장 순수한 쓰레기”라고 평했어요. 《보스턴 트랜스크립트》가 그 결정을 보도하자, 트웨인은 “우리 도서관이 좋아하는 것을 팔아 치우는 것이니 그들 마음대로 하라”는 취지의 답을 남겼지요. 같은 해 《작은 아씨들》의 작가 루이자 메이 올컷도 “순수한 아이들에게 그런 책을 읽히려면 글을 그만두는 편이 낫다”고 비판했어요. 1905년에는 뉴욕 브루클린 공공도서관이 “나쁜 단어 선택”과 “허크가 긁고 문지르는 묘사”를 이유로 다시 이 책을 금지했지요.</p>
+      <p>그런데 이 책은 처음부터 ‘아이들의 책’으로만 읽히지도 않았어요. 트웨인은 1885년 자신을 찾아온 사서에게 이렇게 답했다고 전해져요. “나는 《톰 소여》와 《허크 핀》을 어른만을 위해 썼습니다. 어린아이들이 그 책을 읽게 둔다는 말을 들을 때마다 늘 슬펐습니다.” 이 말에는 농담과 진심이 뒤섞여 있지요. 아무튼 《허클베리 핀의 모험》은 태어난 첫해부터 ‘금서’라는 이름표를 달고 걸어온 책이에요.</p>
+      <p>원고의 운명도 흥미로워요. 1885년 버펄로 공공도서관의 큐레이터 제임스 글러크가 트웨인에게 원고를 기증해 달라고 청했고, 트웨인은 흔쾌히 원고를 넘겼지요. 그런데 인쇄 과정에서 앞부분의 절반이 어디론가 사라졌어요. 반세기가 지난 1991년, 잃어버린 앞부분이 글러크의 후손들이 보관하던 여행용 트렁크에서 발견되어 도서관으로 돌아왔지요. 도서관은 1994년 ‘마크 트웨인 룸’을 열어 이 원고를 전시했어요. 소설 속에서 허크가 “무엇이든 증거가 있으면 좋겠다”고 말하던 소년의 목소리가, 백 년 뒤 서류 뭉치로 돌아온 셈이에요.</p>
+
+      <h2 id="sec-5">설계도 — 43장, 강을 따라 흐르는 다섯 구간</h2>
+      <p>《허클베리 핀의 모험》은 겉보기에는 에피소드의 연속처럼 보이지만, 허크와 짐이 강을 따라 내려가는 한 줄기의 여정이에요. 책은 권두의 ‘주의’와 ‘해설’로 시작해 43장으로 이어지지요. ‘해설’에서 트웨인은 이 책에 일곱 가지 방언이 쓰인다고 밝히며, 미주리 흑인 방언, 남서부 오지 방언, ‘파이크 카운티’ 방언과 그 변이형들을 구별해 적어 두었어요. 허크의 문장에 맞춤법이 어긋난 것처럼 보이는 것은 실수가 아니라 이 방언 설계의 일부예요.</p>
+
+      <div class="diagram" role="group" aria-labelledby="dg-huck-1-title">
+        <p class="diagram-title" id="dg-huck-1-title">도해 1 · 《허클베리 핀의 모험》 43장의 여정 — 다섯 구간과 핵심 장</p>
+        <p class="diagram-sub">괄호 안은 장 번호예요. 굵게 표시한 장이 오늘날 가장 자주 인용되는 대목이지요.</p>
+        <div class="flow">
+          <div class="flow-step">
+            <span class="flow-num" aria-hidden="true">1</span>
+            <div>
+              <p class="flow-h">탈출 — 세인트피터스버그 · 제1~7장</p>
+              <p class="flow-d">과부의 집에서 ‘문명화’가 싫어진 허크(1) → 톰의 도둑떼 놀이(2~4) → 아버지 파 핀이 나타나 오두막에 가둠(5~6) → <strong>가짜 살인 현장(7)</strong>. 강으로 나갈 준비가 끝나요.</p>
+              <div class="chips"><span class="chip">1~2 과부의 집</span><span class="chip">3~4 도둑떼</span><span class="chip">5~6 파 핀</span><span class="chip">7 탈출</span></div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num" aria-hidden="true">2</span>
+            <div>
+              <p class="flow-h">잭슨스 섬과 카이로 — 제8~11장</p>
+              <p class="flow-d">섬에서 짐을 만남(8) → 떠내려온 집과 시체(9) → 뱀 껍질과 재수 없는 장난(10) → <strong>여자 옷을 입고 마을에 들어간 허크, 주디스 로프터스(11)</strong>. 카이로로 가는 길이 열리지요.</p>
+              <div class="chips"><span class="chip">8 짐</span><span class="chip">9 떠내려온 집</span><span class="chip">10 뱀 껍질</span><span class="chip">11 여장</span></div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num" aria-hidden="true">3</span>
+            <div>
+              <p class="flow-h">강 위의 모험 — 제12~18장</p>
+              <p class="flow-d">난파선 ‘월터 스콧호’(12~13) → 솔로몬의 재판과 불어(14) → <strong>안개 속에서 짐을 속인 뒤 사과(15)</strong> → 카이로를 지나침(16) → 그레인저퍼드가의 피비린내 나는 원한(17~18).</p>
+              <div class="chips"><span class="chip">12~13 난파선</span><span class="chip">14 솔로몬</span><span class="chip">15 안개</span><span class="chip">16 카이로</span><span class="chip">17~18 원한</span></div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num" aria-hidden="true">4</span>
+            <div>
+              <p class="flow-h">사기꾼들과 양심의 재판 — 제19~31장</p>
+              <p class="flow-d">‘왕’과 ‘공작’이 뗏목에 오름(19) → 셔번 대령과 보그스(21~22) → 윌크스 가의 유산 사기(24~29) → <strong>짐이 팔려 가고, “좋아, 그럼 지옥에 가겠어”(31)</strong>.</p>
+              <div class="chips"><span class="chip">19~20 왕과 공작</span><span class="chip">21~22 셔번</span><span class="chip">23 왕의 공연</span><span class="chip">24~29 윌크스</span><span class="chip">31 지옥</span></div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num" aria-hidden="true">5</span>
+            <div>
+              <p class="flow-h">펠프스 농장과 마지막 문장 — 제32~43장</p>
+              <p class="flow-d">펠프스 부인의 집에 톰으로 오인되어 들어감(32) → 진짜 톰 소여 등장(33) → 톰의 과장된 탈출 작전(34~40) → 톰 부상, 짐 체포(41~42) → <strong>미리 자유인이었던 짐, 그리고 ‘테리토리로’(43)</strong>.</p>
+              <div class="chips"><span class="chip">32 오인</span><span class="chip">33 톰</span><span class="chip">34~40 작전</span><span class="chip">41~42 부상</span><span class="chip">43 결말</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="diagram-cap">도해 1 — 본문 제8~11절의 구간 구분을 바탕으로 제작한 HTML/CSS 인포그래픽이에요. 장 번호와 제목은 프로젝트 구텐베르크 #76 전자본의 목차를 따랐어요.</p>
+      </div>
+
+      <p>이 구조에서 가장 눈여겨볼 점은 ‘강’이 이야기의 축이라는 사실이에요. 1~7장은 강에 닿기 전의 육지이고, 8장 이후부터는 강 위의 시간이 이어지지요. 강 위에서 허크와 짐은 비로소 평등한 관계를 맺지만, 강은 동시에 안개와 난파선과 밀수꾼과 사기꾼을 실어 나르는 통로이기도 해요. 19장에서 ‘왕’과 ‘공작’이 뗏목에 올라탄 뒤로는 강의 리듬이 무너지고, 32장에서 펠프스 농장에 닿는 순간 이야기는 다시 육지의 규칙으로 돌아가지요.</p>
+
+      <h2 id="sec-6">이름의 문제 — ‘허클베리 핀’과 ‘마크 트웨인’</h2>
+      <p>이 소설의 이름들을 하나씩 들여다보면 재미있는 사실들이 나와요. ‘허클베리’는 미국 남부에 자생하는 베리(월귤과 비슷한 야생 열매)의 이름에서 온 것이에요. ‘핀’은 가족 이름이고, ‘허크’는 그 이름을 줄인 별명이지요. ‘세인트피터스버그’는 러시아의 도시 이름이 아니라, 작가의 고향 허니발을 모델로 한 가상의 강 마을이에요. ‘파이크 카운티’는 트웨인이 미주리 주에서 살던 지역의 이름에서 빌려온 말이지요.</p>
+      <p>더 흥미로운 것은 작가의 이름이에요. ‘마크 트웨인’은 뱃사람이 물의 깊이를 재며 외치는 말이었어요. 그가 이 필명을 쓰기 시작한 것은 강의 키잡이 시절이었지요. 다시 말해 ‘마크 트웨인’은 강 위에서 태어난 이름이고, ‘허클베리 핀’은 그 강을 내려가는 소년의 이름이에요. 작가와 주인공 모두 미시시피 강에서 자기 이름을 얻은 셈이지요.</p>
+      <p>또 하나, 이 소설에는 ‘sivilize’라는 단어가 반복해 나와요. ‘civilize(문명화하다)’를 허크가 자기 식으로 적은 말이지요. 과부와 왓슨 양은 허크에게 이 동작이 무슨 뜻인지 설명하며 밥상 예절과 기도와 옷차림을 가르치려 해요. 허크는 그 규율을 ‘sivilize’라는 철자로 기억해요. 올바른 철자를 모르는 소년의 말투가, 오히려 문명의 허위를 더 정확하게 드러내는 장치예요. 이 단어 하나만 기억해 두어도 《허클베리 핀의 모험》의 절반은 읽은 셈이에요.</p>
+
+      <h2 id="sec-7">인물 지도 — 허크, 짐, 톰, 그리고 강가의 사람들</h2>
+      <p>허클베리 핀은 열세 살이나 열네 살쯤 된 소년이에요. 학교 공부보다 강물과 숲을 더 잘 알고, 겁이 많은 듯하면서도 위기 앞에서는 기가 막힐 정도로 재치가 있지요. 그는 거짓말을 잘하지만, 거짓말로 사람을 해치는 일은 싫어해요. 가장 어려운 순간에 그는 규칙을 따르는 대신 자기 마음의 소리를 들어요. 소설의 마지막에 그가 “테리토리로 도망가겠다”고 말하는 것도, 문명의 규칙에 끝까지 적응하지 못하는 소년이기 때문이에요.</p>
+      <p>짐은 왓슨 양의 노예예요. 그는 왓슨 양이 자신을 강 아래로 팔아넘기려 한다는 말을 우연히 듣고 도망치지요. 짐은 미신을 믿고, 자기 꿈 이야기를 좋아하고, 때로는 허크의 장난에 속아 넘어가요. 그러나 그는 허크가 어디로 가야 할지 모를 때 길을 알고, 허크가 다친 톰을 버리지 않고 간호할 줄 알아요. 이 소설에서 ‘사람다움’의 기준이 무엇인지 가장 분명하게 보여 주는 인물도 짐이지요.</p>
+      <p>톰 소여는 허크의 가장 친한 친구이자 대조되는 인물이에요. 톰은 모험 소설을 읽고 그 규칙대로 세상을 놀아 보지요. 그에게 도둑떼도, 구조 작전도 ‘이야기’예요. 소설 후반부에서 톰이 짐의 탈출을 위해 벌이는 과장된 작전은 웃음을 주지만, 동시에 어린 독자에게는 찜찜함을 남겨요. 짐이 이미 자유인이라는 사실을 알고 있으면서도 톰은 “모험”을 위해 그 사실을 숨긴 채 작전을 꾸미지요.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>《허클베리 핀의 모험》 주요 인물 한눈에 보기</caption>
+          <thead>
+            <tr><th scope="col">인물</th><th scope="col">자리</th><th scope="col">한 줄 요약</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>허클베리 핀(허크)</td><td>주인공 · 서술자</td><td>문명의 규율을 견디지 못하는 소년. 강 위에서 자기 양심의 소리를 처음으로 들어요.</td></tr>
+            <tr><td>짐</td><td>왓슨 양의 노예 · 도망자</td><td>허크의 뗏목 동료. 미신을 믿고 장난에 속지만, 누구보다 사람답게 행동해요.</td></tr>
+            <tr><td>톰 소여</td><td>허크의 가장 친한 친구</td><td>모험담의 규칙에 따라 세상을 움직이려는 소년. 후반부 작전의 설계자.</td></tr>
+            <tr><td>파 핀(Pap)</td><td>허크의 아버지</td><td>알코올 중독자. 허크의 재산을 탐내고 아들을 오두막에 가두지요.</td></tr>
+            <tr><td>더글러스 과부</td><td>허크의 후견인</td><td>허크를 ‘문명화’하려는 선의의 여인. 허크가 가장 답답해하는 사람.</td></tr>
+            <tr><td>왓슨 양</td><td>더글러스 과부의 여동생</td><td>짐의 주인. 유언장으로 짐을 자유롭게 해요.</td></tr>
+            <tr><td>주디스 로프터스</td><td>강가 마을의 여인</td><td>여장을 한 허크를 간파하는 관찰자. 짐을 쫓는 사람들의 정보를 허크에게 흘리지요.</td></tr>
+            <tr><td>그레인저퍼드가·셰퍼드슨가</td><td>강 연안의 두 명문 가문</td><td>삼십 년 원한으로 서로 죽이고 죽는 사이. 허크가 강 위로 돌아가는 계기.</td></tr>
+            <tr><td>‘왕’과 ‘공작’</td><td>뗏목에 올라탄 두 사기꾼</td><td>허크와 짐을 먹여 살리며 갖은 사기를 쳐요. 끝에는 온 마을의 손에 응징당하지요.</td></tr>
+            <tr><td>메리 제인 윌크스</td><td>윌크스 가의 조카</td><td>사기꾼들에게 속아 넘어갈 뻔한 사람. 허크가 진실을 알려 주는 상대.</td></tr>
+            <tr><td>샐리·실라스 펠프스 부부</td><td>짐을 산 농장 주인</td><td>허크를 톰으로 착각하고 받아들여요. 톰의 ‘작전’이 벌어지는 무대예요.</td></tr>
+            <tr><td>폴리 아주머니</td><td>톰의 이모</td><td>마지막에 등장해 모든 신분을 밝혀 놓는 사람.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diagram" role="group" aria-labelledby="dg-huck-2-title">
+        <p class="diagram-title" id="dg-huck-2-title">도해 2 · 강과 기슭 — 허크와 짐의 자유와 문명의 규칙</p>
+        <p class="diagram-sub">《허클베리 핀의 모험》에서 되풀이되는 두 공간의 규칙을 여섯 갈래로 맞세운 도표.</p>
+        <div class="pair-grid">
+          <div class="pair-col">
+            <div class="pair-head">강 위 · 뗏목</div>
+            <div class="pair-cell pair-us"><b>관계</b> — 허크와 짐이 같은 키로 나란히 있는 자리.</div>
+            <div class="pair-cell pair-us"><b>규칙</b> — “이런 곳보다 뗏목만 한 집은 없다. 숨 막히지 않고 자유롭고 편안하다.”</div>
+            <div class="pair-cell pair-us"><b>시간</b> — 밤과 낮이 흐르고, 별과 안개로 시간을 읽어요.</div>
+            <div class="pair-cell pair-us"><b>진실</b> — 허크가 짐에게 자기 이야기를 털어놓지요.</div>
+            <div class="pair-cell pair-us"><b>양심</b> — “좋아, 그럼 지옥에 가겠어”라고 말한 뒤 편지를 찢는 자리.</div>
+            <div class="pair-cell pair-us"><b>끝</b> — 짐은 자유인이 되고, 허크는 다시 테리토리로 떠나요.</div>
+          </div>
+          <div class="pair-col">
+            <div class="pair-head">기슭 · 마을</div>
+            <div class="pair-cell pair-them"><b>관계</b> — 피부색과 재산으로 사람의 값이 정해지는 곳.</div>
+            <div class="pair-cell pair-them"><b>규칙</b> — 과부의 기도, 학교의 예절, ‘sivilize’라는 명령.</div>
+            <div class="pair-cell pair-them"><b>시간</b> — 시계와 장례식과 부엌의 식사 시간으로 짜인 하루.</div>
+            <div class="pair-cell pair-them"><b>진실</b> — 가족의 원한, 유산 사기, 이웃의 험담.</div>
+            <div class="pair-cell pair-them"><b>양심</b> — 짐을 도망하게 만든 것은 ‘남의 재산을 훔친 일’이라 가르치는 곳.</div>
+            <div class="pair-cell pair-them"><b>끝</b> — 펠프스 농장의 마당에서 모든 신분이 밝혀지지요.</div>
+          </div>
+        </div>
+        <p class="diagram-cap">도해 2 — 본문 제12~14절에서 다룬 대조를 바탕으로 제작한 HTML/CSS 인포그래픽이에요. 왼쪽은 강 위, 오른쪽은 기슭이지요.</p>
+      </div>
+
+      <p>주변 인물들도 각자 한 시대의 얼굴을 보여 줘요. 파 핀은 아들에게서 재산을 빼앗으려는 아버지이고, 더글러스 과부와 왓슨 양은 ‘선의’로 허크를 문명의 틀에 끼워 넣으려는 어른들이에요. 그레인저퍼드가와 셰퍼드슨가는 명예를 지키려다 서로를 멸족시키는 남부의 귀족적 풍경을 대표하지요. ‘왕’과 ‘공작’은 거짓 신분으로 사람들을 속이는 사기꾼이지만, 마지막에는 군중에게 온갖 창피를 당해요. 허크가 그들을 보며 “사람은 사람에게 정말 잔인할 수 있다”고 말하는 장면은 이 소설에서 가장 냉정한 문장으로 남지요.</p>
+
+      <h2 id="sec-8">1~11장 — 도망자 둘, 잭슨스 섬에서 카이로를 향하여</h2>
+      <p>소설은 허크가 과부의 집에서 보내는 하루하루를 소개하는 것으로 시작해요. 더글러스 과부는 그를 아들처럼 받아들여 ‘문명화’하려 하고, 왓슨 양은 기도와 자세와 옷차림을 가르치지요. 허크는 예절을 배우는 것보다 톰과 어울려 도둑떼 놀이를 하는 쪽을 좋아해요. 그러던 어느 날, 술에 취한 아버지 파 핀이 마을에 돌아오지요. 그는 판사에게 “나는 이제 남에게 잘 보이려 하지 않겠다”고 호언했다가 얼마 안 가 다시 술을 마시고, 허크를 데려가 외딴 오두막에 가둬요.</p>
+      <p>허크는 오두막에서 탈출을 계획해요. 톱으로 벽을 조금씩 오려내고, 아버지 몰래 돼지를 잡아 피를 사방에 뿌린 뒤 자기 머리카락을 곁들여요. 마을 사람들은 허크가 강에 빠져 죽은 줄로 믿게 되지요. 이 ‘가짜 살인’ 장면은 《허클베리 핀의 모험》이 《톰 소여의 모험》의 연장선에 있다는 것을 보여 주는 동시에, 허크가 이제 어른들의 세상에서 스스로를 지워 버리는 소년이라는 것을 알려 줘요.</p>
+      <p>허크는 배를 타고 미시시피 강 한가운데의 잭슨스 섬으로 가요. 그곳에서 그는 왓슨 양의 노예 짐과 마주치지요. 짐은 왓슨 양이 자신을 강 아래로 팔아넘기려 한다는 말을 엿듣고 도망쳐 온 참이었어요. 도망자 소년과 도망자 노예, 두 사람은 이렇게 같은 섬에서 서로의 처지를 알아보지요. 허크는 짐에게 “네가 도망친 걸 나는 알리지 않겠다”고 약속하고, 두 사람은 떠내려온 집에서 짐을 챙기며 뗏목을 준비해요.</p>
+      <p>그 집 안에는 총에 맞아 죽은 남자가 누워 있었지만, 짐은 허크에게 그 얼굴을 보여 주지 않아요. 이 장면은 소설의 마지막에 밝혀지는 사실—그 시체가 허크의 아버지 파 핀이었다는 것—과 이어지지요. 허크는 그때는 아무것도 모른 채, 잭슨스 섬을 떠나 카이로를 향해요. 카이로는 일리노이 주 남단, 오하이오 강이 미시시피 강에 합류하는 지점이에요. 그곳에서 증기선을 타고 오하이오 강을 거슬러 올라가면 노예제가 없는 자유주에 닿을 수 있었지요.</p>
+      <p>섬을 떠나기 전, 허크는 여자 옷을 입고 마을에 몰래 들어가 정보를 캐는 작전을 펼쳐요. 그러다 주디스 로프터스라는 여인에게 정체를 간파당하지요. 그녀는 허크가 여자가 아니라는 것을 금방 알아보고, 짐을 쫓는 사람들이 강에 그물을 치고 있다는 정보를 흘려요. 허크는 그 자리를 빠져나와 짐에게로 돌아가지요. 11장의 이 장면은 ‘허크의 거짓말’이 처음으로 시험받는 대목이면서, 이 소설의 모험담이 단순한 장난이 아니라는 것을 알려 주는 신호탄이기도 해요.</p>
+
+      <h2 id="sec-9">12~18장 — 난파선, 안개, 그리고 그레인저퍼드의 피비린내</h2>
+      <p>뗏목을 타고 강을 내려가던 두 사람은 난파된 증기선 ‘월터 스콧호’를 만나요. 허크는 호기심에 배 안으로 들어갔다가, 배를 털려는 도둑들과 마주치지요. 그는 짐과 함께 도둑들의 배를 훔쳐 달아나고, 강 위에서 그 배를 가라앉혀 버려요. 이 일화는 모험담의 재미를 주면서도, 허크가 위험한 자리에 스스로 뛰어드는 성격을 보여 주지요.</p>
+      <p>14장에서는 ‘솔로몬의 재판’을 두고 허크와 짐이 말다툼을 벌여요. 짐은 “솔로몬 왕이 아기를 반으로 나누려 했다”는 이야기에 대해 자기 식의 논리를 펼치고, 허크는 그런 짐을 보고 답답해하지요. 이 장면은 짐이 단순한 ‘선한 노예’가 아니라 자기 생각을 가진 사람이라는 것을 보여 주는 첫 대목이에요. 트웨인은 짐의 말투를 우스꽝스럽게 그리면서도, 그의 논리에 나름의 진실을 담아 둬요.</p>
+      <p>가장 중요한 장면은 15장의 안개예요. 허크와 짐은 뗏목에서 떨어져 안개 속에서 서로를 잃어요. 허크는 겨우 뗏목을 찾지만, 짐은 며칠을 기다린 것처럼 기뻐하지요. 허크는 장난삼아 짐에게 “네가 꿈을 꾼 거야”라고 속여요. 짐이 진짜로 그랬다고 믿는 순간, 허크는 진실을 말해 버려요. 짐은 허크에게 실망한 표정을 짓지요. 그리고 허크는 그에게 무릎을 굽혀 사과해요. “그에게 사과하기까지 십오 분이 걸렸다. 그러나 하고 나니 한 번도 후회하지 않았다”는 이 짧은 독백은 제13절에서 전문과 함께 다시 다뤄요.</p>
+      <p>이 작은 장면은 이 소설의 도덕적 중심을 보여 줘요. 허크는 짐에게 사과하는 일이 ‘노예에게 굽히는 일’이라고 배웠지만, 실제로 해 보고 나니 후회가 없었어요. 사회가 가르친 것과 자기 마음이 느끼는 것이 어긋나는 순간, 허크는 후자를 택하지요. 16장에서 카이로를 안개 속에서 지나쳐 버린 두 사람은 결국 강을 따라 계속 내려가기로 해요.</p>
+      <p>17~18장에서는 그레인저퍼드가의 집에 머물게 돼요. 그곳에서 허크는 그레인저퍼드가와 셰퍼드슨가가 삼십 년 동안 이어 온 원한을 목격하지요. 두 가문은 주일 예배를 같이 보면서도 총을 든 채이고, 그레인저퍼드가의 딸이 셰퍼드슨가의 아들과 도망치자 마을은 피로 물들어요. 허크가 가장 좋아했던 소년 벅 그레인저퍼드도 이 원한 속에 죽지요. 허크는 이 장면을 겪고 나서야 “사람은 사람에게 정말 잔인할 수 있다”는 것을 조금씩 배워요. 그리고 강으로 돌아가 짐과 재회하지요. “뗏목만 한 집은 없다”는 문장은 이 직후에 나와요.</p>
+
+      <h2 id="sec-10">19~31장 — ‘왕’과 ‘공작’, 그리고 양심의 재판정</h2>
+      <p>뗏목에 두 남자가 올라타요. 한 사람은 자신을 잃어버린 프랑스의 왕자, ‘도팽’이라고 소개하고, 다른 한 사람은 ‘브리지워터 공작’이라고 하지요. 허크는 두 사람이 사기꾼이라는 것을 금방 알아채지만, 짐과 함께 그들의 주장을 받아 주는 척해요. ‘왕’과 ‘공작’은 강가 마을을 돌며 각종 사기를 쳐요. 어떤 마을에서는 ‘로열 노네서치(The Royal Nonesuch)’라는 천박한 공연으로 사람들을 속이고, 어떤 마을에서는 죽은 피터 윌크스의 유산을 가로채려 하지요.</p>
+      <p>이 구간에서 가장 유명한 장면은 21~22장의 셔번 대령과 보그스 사건이에요. 늙은 보그스가 술에 취해 셔번 대령을 욕하자, 셔번은 무리에 둘러싸인 보그스를 총으로 쏘아 죽여요. 군중이 셔번의 집을 에워싸자 그는 담장 위에 올라서서 이렇게 말하지요. “너희는 겁쟁이다. … 너희는 용감한 국민이라고 생각하겠지만, 다른 민족보다 용감하지 않다. 너희는 인간이다.” 이 장면은 강가 사회의 폭력과 허세를 적나라하게 보여 줘요.</p>
+      <p>24~29장의 윌크스 유산 사기는 허크의 성장에서 중요한 자리를 차지해요. ‘왕’과 ‘공작’은 죽은 피터 윌크스의 영국인 형제 행세를 하며 유산을 가로채려 하지요. 허크는 그 사기를 막기 위해 고민하다가, 피터의 조카 메리 제인에게 진실을 알리고, 관 속에 숨겨진 돈을 빼돌려 유족에게 돌려 줘요.</p>
+      <p>31장에서 사태는 절정에 이르러요. ‘왕’이 짐을 마흔 달러에 펠프스 씨에게 팔아넘긴 것이지요. 허크는 짐을 구해야 하는지, 아니면 짐을 도망치게 만든 것이 ‘남의 재산을 훔친 일’이니 왓슨 양에게 편지를 써야 하는지 고민해요. 그는 편지를 써서 “짐이 지금 어디에 있다”고 알리려고 하지요. 그리고 그 편지를 들고 무릎을 꿇고 기도하려는 순간, 그는 기도가 되지 않는다는 것을 깨달아요. “거짓말은 기도가 되지 않는다는 것을 그때 알았다.” 그리고 그는 편지를 찢지요. 그 장면의 전문은 제13절에서 다뤄요.</p>
+      <p>이 장면이 이 소설의 절정이에요. 허크는 자기가 틀렸다고 생각해요. 사회가 가르친 대로라면 짐은 ‘도망친 재산’이고, 그것을 숨겨 주는 것은 지옥에 갈 죄지요. 그러나 허크는 “지옥에 가겠다”고 말하며 편지를 찢어요. 그가 옳다고 믿는 것이 아니라, 틀릴 것을 무릅쓰고 짐을 선택한 거예요. 트웨인은 훗날 강연 노트에서 이 소설을 “건전한 심장과 뒤틀린 양심이 충돌하여 양심이 패배하는 책”이라고 표현했지요.</p>
+
+      <h2 id="sec-11">32~43장 — 펠프스 농장, 톰의 계획, 그리고 마지막 문장</h2>
+      <p>허크는 펠프스 농장에 닿아요. 펠프스 부인은 그를 조카 톰 소여로 착각하고 반갑게 맞아들이지요. 허크는 그 착각을 바로잡지 못한 채 톰 행세를 해요. 그러던 중 진짜 톰 소여가 등장하고, 톰은 허크를 ‘시드’라는 동생으로 소개하면서 마을 사람들의 눈을 속이지요. 두 소년은 짐을 탈출시키기 위한 ‘작전’을 세워요.</p>
+      <p>톰의 작전은 우습도록 과장되어 있어요. 밧줄 사다리를 파이 속에 숨겨 넣고, 짐에게 ‘죄수’의 규칙을 가르치고, 벽장에 뱀과 쥐를 넣고, 삽 대신 작은 주머니칼로 땅을 파고, 문에 경고문을 거는 식이지요. 톰은 이 모든 것이 ‘모험담의 규칙’이라고 믿어요. 허크는 그 작전이 짐의 처지를 더 위험하게 만든다는 것을 알지만, 톰의 계획에 끌려가듯 참여하지요.</p>
+      <p>탈출 작전은 결국 실패로 끝나요. 톰이 다리에 총을 맞고, 짐은 도망치지 않고 톰을 간호하다가 다시 붙잡히지요. 이 장면에서 짐의 사람됨이 가장 선명하게 드러나요. 그는 자신을 자유롭게 해 줄 탈출을 눈앞에 두고도 다친 소년을 버리지 않았어요. 그리고 톰은 마침내 진실을 고백하지요. 왓슨 양은 두 달 전에 세상을 떠났고, 유언장으로 짐을 자유인으로 만들었다는 것이에요. 톰은 그 사실을 알고 있었으면서도 “모험”을 위해 숨기고 있었지요.</p>
+      <p>폴리 아주머니가 마지막에 등장해 모든 신분을 밝혀요. 허크와 톰은 각자 제자리를 찾고, 짐은 자유인이 되지요. 그리고 짐은 허크에게 한 가지 사실을 더 알려 줘요. 떠내려온 집에서 본 시체가 바로 허크의 아버지 파 핀이었다는 것이지요. 소설의 첫 장에서 허크를 가두었던 아버지는 이렇게 뒤늦게 이야기 밖으로 사라져요.</p>
+      <p>이 마지막 문장 뒤에 해설은 없어요. 허크는 다시 문명 밖으로 나가겠다고 말할 뿐이고, 독자는 그가 어디로 가는지 모른 채 책을 덮지요. 《허클베리 핀의 모험》의 결말이 오랫동안 논쟁이 된 이유도 여기에 있어요. 어떤 비평가는 마지막 열두 장이 너무 길고 과장되어 소설의 힘을 빼앗는다고 말하고, 어떤 비평가는 그 ‘과장’이야말로 문명의 규칙이 얼마나 우스꽝스러운지 보여 주는 장치라고 옹호하지요. 어느 쪽이든, 이 결말은 독자에게 질문을 남겨요. 허크가 떠난 ‘테리토리’는 어디인가.</p>
+
+      <h2 id="sec-12">핵심 상징과 주제 다섯</h2>
+      <h3>5-1. 건전한 심장과 뒤틀린 양심</h3>
+      <p>이 소설의 중심 주제는 ‘양심은 어디서 오는가’예요. 허크는 짐을 숨겨 주는 일이 죄라고 배웠어요. 주위의 모든 어른이 그렇게 말하고, 법도 그렇게 정해 놓았지요. 그러나 허크의 심장은 짐이 사람이라고 말해요. 트웨인은 이 충돌을 “건전한 심장과 뒤틀린 양심이 부딪쳐 양심이 패배하는 이야기”라고 불렀지요. “지옥에 가겠다”는 말은 그래서 반항이 아니라, 허크가 처음으로 자기 심장의 소리를 인정하는 순간이에요.</p>
+      <h3>5-2. 강과 기슭 — 자유로운 곳과 문명의 곳</h3>
+      <p>강 위의 뗏목은 이 소설에서 유일하게 허크와 짐이 나란히 있는 공간이에요. 그곳에서는 피부색도 재산도 묻지 않지요. 반면 기슭의 마을은 가문의 원한, 유산 다툼, 노예제, ‘sivilize’의 명령이 뒤엉킨 곳이에요. 그러나 강이 언제나 안전한 것은 아니에요. 안개는 둘을 갈라놓고, 난파선은 위험을 실어 오고, ‘왕’과 ‘공작’ 같은 사기꾼도 뗏목에 올라타지요. 강은 자유의 상징이면서 동시에 끊임없이 기슭의 세계가 침입해 오는 통로예요.</p>
+      <h3>5-3. ‘sivilize’ — 말투와 문명</h3>
+      <p>트웨인은 허크의 문법과 철자를 고치지 않았어요. ‘sivilize’는 그 대표적인 예로, 허크가 ‘civilize’를 자기 식으로 적은 말이지요. 이 철자 하나에 소설의 주제가 들어 있어요. 문명을 뜻하는 단어를 허크는 제대로 쓰지 못하지만, 정작 문명인들은 그 단어로 다른 사람을 길들이려 하지요. 트웨인은 방언을 ‘틀린 말’이 아니라 하나의 문학 언어로 끌어올림으로써, 표준어로 쓰인 사회의 허위를 비스듬히 비춰요.</p>
+      <h3>5-4. 자유와 소유 — “나는 내 자신의 주인이고, 팔백 달러 값어치가 있다”</h3>
+      <p>잭슨스 섬에서 짐은 허크에게 이렇게 말해요. “나는 이제 내 자신의 주인이고, 팔백 달러 값어치가 있지.” 노예제 사회에서 사람의 몸값을 말하던 언어를, 짐은 자기 자유의 값으로 바꿔 말하지요. 짐은 화폐로 환산되는 존재에서 스스로 값어치를 매기는 존재로 나아가요. 그런데 소설의 끝에서 밝혀지는 사실—왓슨 양이 이미 유언으로 짐을 자유인으로 만들었다는 것—은 이 자유를 더 복잡하게 만들어요. 짐은 처음부터 자유인이었지만, 사회는 그 사실을 알려 주지 않았지요.</p>
+      <h3>5-5. 거짓말과 연대 — 허크의 도덕</h3>
+      <p>허크는 거짓말을 자주 해요. 자신을 ‘사라진 톰’이라고 속이고, 짐을 숨기기 위해 사람들을 속이고, 여장을 하고 마을을 돌아다니지요. 그러나 그의 거짓말은 대개 약자를 지키기 위한 것이에요. 반대로 ‘왕’과 ‘공작’의 거짓말은 사람들의 돈을 가로채기 위한 것이지요. 같은 거짓말이라도 누구를 위해 쓰이는지에 따라 전혀 다른 것이 된다는 것—이것이 허크의 도덕이고, 이 소설이 오늘날에도 읽히는 이유예요.</p>
+
+      <h2 id="sec-13">명문장·명장면 — 일곱 장면으로 다시 읽기</h2>
+      <p>트웨인의 문장은 장식이 거의 없어요. 허크의 입에서 나오는 말은 짧고, 구어체이고, 맞춤법이 어긋나지요. 그런데 그 문장들이 쌓이면 한 시대의 풍경과 한 소년의 양심이 통째로 드러나요. 아래 일곱 대목은 이 책에서 가장 자주 인용되는 장면들이고, 영문 원문은 모두 프로젝트 구텐베르크 #76 전자본에서 그대로 옮겨 왔어요.</p>
+      <h3>1. 권두의 ‘주의’ — 독자에게 던지는 농담</h3>
+      <blockquote>
+        <p lang="en">Persons attempting to find a motive in this narrative will be prosecuted; persons attempting to find a moral in it will be banished; persons attempting to find a plot in it will be shot.</p>
+        <p class="trans">이 이야기에서 동기를 찾으려는 사람은 기소될 것이고, 교훈을 찾으려는 사람은 추방될 것이며, 줄거리를 찾으려는 사람은 총살될 것이다. — ‘주의(Notice)’</p>
+      </blockquote>
+      <p>소설의 첫 페이지에 붙은 이 문장은 작가의 포부를 농담으로 감싼 선언이에요. 트웨인은 이 책이 ‘교훈’이나 ‘줄거리’를 뽑아 먹으라고 쓴 책이 아니라고 미리 말해 두지요. 그런데 정작 이 책만큼 도덕적 질문을 많이 던진 미국 소설도 드물어요. 그 역설이 트웨인다운 방식이에요.</p>
+      <h3>2. 제1장 — “당신은 내 얘기를 모를 거예요”</h3>
+      <blockquote>
+        <p lang="en">You don’t know about me without you have read a book by the name of <em>The Adventures of Tom Sawyer</em>; but that ain’t no matter.</p>
+        <p class="trans">당신은 내 얘기를 모를 거예요. 《톰 소여의 모험》이라는 책을 읽지 않았다면 말이에요. 하지만 그건 상관없어요. — 제1장 첫 문장</p>
+      </blockquote>
+      <p>이 첫 문장은 허크가 이미 독자를 향해 말을 걸고 있다는 점에서 특별해요. 그는 자신의 이야기를 ‘책’으로 만들겠다는 것을 알고 있고, 독자가 자기 이전에 《톰 소여의 모험》을 읽었을지도 모른다고 짐작하지요. 소설의 첫 문장이 이렇게 ‘책에 대한 이야기’로 시작된다는 것은, 이 책이 문학의 규칙을 기꺼이 비틀어 놓는 작품이라는 예고편이에요.</p>
+      <h3>3. 제15장 — “십오 분이 걸렸다”</h3>
+      <blockquote>
+        <p lang="en">It was fifteen minutes before I could work myself up to go and humble myself […] but I done it, and I warn’t ever sorry for it afterwards, neither.</p>
+        <p class="trans">나는 그에게 무릎을 굽혀 사과하기까지 십오 분이 걸렸다. […] 그러나 나는 그렇게 했고, 그 뒤로 한 번도 후회하지 않았다. — 제15장</p>
+      </blockquote>
+      <p>안개 속에서 짐을 속인 허크가 진심으로 사과하는 장면이에요. 그는 ‘노예에게 사과하는 것’이 자기 체면에 맞지 않는다는 것을 알지만, 마음이 무거워서 결국 사과하고 말지요. 이 장면은 허크가 짐을 어떤 존재로 보기 시작했는지 보여 주는 작은 이정표예요.</p>
+
+      <div class="figure">
+          <div class="figure-slot" style="max-width:480px;margin:0 auto">
+            [##_Image|kage@7gV1k/dJMcah8mSaK/AAAAAAAAAAAAAAAAAAAAAHm_aOV-rgUWCoSiuK_Xsk4N1lBWt85TwsZmVq04OhQ9/img.jpg|CDM|1.3|{"originWidth": 697, "originHeight": 1028, "style": "alignCenter", "alt": "1884년 E. W. 케블이 그린 흑백 삽화. 밀짚모자를 쓴 소년 허크가 한 손에 토끼를 들고 다른 손에 소총을 쥔 채 통나무 위에 서 있다. 아래에 HUCKLEBERRY FINN이라는 글자와 E. W. Kemble 1884 서명이 보인다.", "filename": "huck-kemble-frontispiece-1884.jpg"}_##]
+          </div>
+          <p class="figure-cap">E. W. 케블이 그린 초판의 앞 그림이에요. 허크가 토끼를 들고 소총을 쥔 모습이 마치 모험 소설의 주인공처럼 그려져 있지요. 그림 아래에 ‘HUCKLEBERRY FINN.’이라는 캡션이 있어요.<span class="credit">출처: Project Gutenberg #76 삽화 파일(1885년 미국 초판 수록, E. W. 케블 그림 1884년 서명). 1884~85년 간행으로 퍼블릭 도메인.</span></p>
+      </div>
+
+      <h3>4. 제18장 — “뗏목만 한 집은 없다”</h3>
+      <blockquote>
+        <p lang="en">We said there warn’t no home like a raft, after all. Other places do seem so cramped up and smothery, but a raft don’t. You feel mighty free and easy and comfortable on a raft.</p>
+        <p class="trans">우리는 결국 뗏목만 한 집은 없다고 말했다. 다른 곳은 아주 비좁고 숨막히는 것 같지만 뗏목은 그렇지 않았다. 뗏목 위에서는 참으로 자유롭고 편안하고 아늑하다. — 제18장</p>
+      </blockquote>
+      <p>그레인저퍼드가의 피비린내 나는 원한에서 겨우 빠져나온 두 사람이 뗏목에 오른 직후의 문장이에요. 강 위의 뗏목은 이 소설에서 유일하게 사람이 사람답게 숨 쉴 수 있는 공간이지요. 그러나 이 문장이 소설의 중간에 놓여 있다는 점을 기억할 필요가 있어요. 편안함은 오래가지 않고, 다음 장에서 ‘왕’과 ‘공작’이 뗏목에 올라타니까요.</p>
+      <h3>5. 제31장 — “좋아, 그럼 지옥에 가겠어”</h3>
+      <blockquote>
+        <p lang="en">I studied a minute, sort of holding my breath, and then says to myself: “All right, then, I’ll <em>go</em> to hell”—and tore it up.</p>
+        <p class="trans">잠깐 숨을 죽이고 생각하다가, 나는 속으로 이렇게 말했다. “좋아, 그럼 지옥에 가겠어.” 그리고 편지를 찢어 버렸다. — 제31장</p>
+      </blockquote>
+      <p>이 한 문장이 《허클베리 핀의 모험》의 심장이에요. 허크는 자기가 사회의 규칙을 어기고 있다는 것을 알아요. 그러나 그는 그 벌을 받기로 선택하지요. “양심이 패배했다”는 트웨인의 표현은 이 장면을 두고 한 말이에요. 허크의 ‘양심’은 사회가 가르친 것이었고, 그 양심이 ‘건전한 심장’에게 진 것이지요.</p>
+      <h3>6. 제33장 — “사람은 사람에게 잔인할 수 있다”</h3>
+      <blockquote>
+        <p lang="en">Human beings <em>can</em> be awful cruel to one another.</p>
+        <p class="trans">사람은 사람에게 정말 잔인할 수 있다. — 제33장</p>
+      </blockquote>
+      <p>‘왕’과 ‘공작’이 마을 사람들에게 붙잡혀 온갖 창피를 당하는 것을 지켜본 허크가 던지는 한 줄이에요. 그는 그들을 미워하지 않아요. 오히려 불쌍해하지요. 이 문장은 소설의 유머 뒤에 숨어 있는 냉정한 시선을 보여 줘요. 트웨인의 유머는 사람을 비웃는 데서 끝나지 않고, 사람이 사람을 어떻게 다루는지까지 보여 주지요.</p>
+      <h3>7. 제43장 — “테리토리로 떠나야 할 것 같다”</h3>
+      <blockquote>
+        <p lang="en">But I reckon I got to light out for the Territory ahead of the rest, because Aunt Sally she’s going to adopt me and sivilize me, and I can’t stand it. I been there before.</p>
+        <p class="trans">하지만 나는 다른 사람들보다 먼저 테리토리로 떠나야 할 것 같다. 펠프스 아주머니가 나를 입양해서 문명인으로 만들 작정이니까, 나는 그걸 견딜 수 없다. 나는 이미 그런 데 가 봤다. — 제43장(마지막 장)</p>
+      </blockquote>
+      <p>마지막 문장은 허크가 ‘문명’을 향해 손을 흔드는 장면이에요. 그는 자유인이 된 짐과 작별하고, 다시 미개척지로 떠나겠다고 말하지요. 독자는 그가 어디로 가는지 알지 못해요. 《허클베리 핀의 모험》은 이렇게 ‘어디론가’를 향한 채 끝나지요.</p>
+
+      <h2 id="sec-14">오늘의 독해 — 《허클베리 핀》은 인종차별적인가</h2>
+      <p>《허클베리 핀의 모험》을 둘러싼 가장 뜨거운 논쟁은 ‘이 책이 인종차별적인가, 아니면 반인종차별적인가’예요. 이 소설에는 인종 비하어가 수없이 반복되지요. 당시의 일상 언어였지만, 오늘의 독자에게는 불편한 단어예요. 1885년 콩코드 공립도서관의 금지 결정 이후로도 이 책은 꾸준히 학교 교육 현장에서 문제가 되어 왔어요. 1990년대에 미국도서관협회가 집계한 ‘가장 자주 이의가 제기된 책’ 가운데 이 책은 다섯 번째로 꼽혔지요. 1955년 CBS가 텔레비전으로 각색할 때는 노예제에 관한 언급과 짐이라는 인물 자체를 아예 지워 버리기도 했어요.</p>
+      <p>논쟁의 한쪽 편에는 이렇게 말하는 사람들이 있어요. 트웨인은 짐을 인간적으로 그려 냄으로써 노예제의 허구를 고발했고, 허크가 “지옥에 가겠다”고 말하는 장면이야말로 반인종차별의 핵심이라는 것이지요. 다른 쪽은 이렇게 말해요. 짐은 여전히 우스꽝스러운 미신에 빠지고 허크의 장난에 속아 넘어가는 인물로 그려지며, 후반부에서는 톰의 모험을 위해 다시 ‘구출되는 존재’로 전락한다는 것이에요. 버지니아 대학교의 스티븐 레일턴 같은 학자는 트웨인이 당대 백인 독자가 기대하는 흑인 이미지를 완전히 벗어나지 못했다고 보지요.</p>
+      <p>이 논쟁은 어느 한쪽으로 쉽게 결론 내리기 어려워요. 다만 확실한 것은, 이 소설이 인종차별을 ‘비판’하려는 의도만으로 읽히지도 않고, ‘재생산’하는 텍스트로만 읽히지도 않는다는 점이에요. 허크가 짐을 ‘사람’으로 보는 순간은 사회의 언어를 거스르는 순간이고, 그 순간이 소설의 중심에 놓여 있지요. 동시에 소설의 후반부는 그 결심이 얼마나 쉽게 ‘모험’으로 희화화될 수 있는지를 보여 줘요. 오늘의 독자는 이 두 층을 함께 읽어야 해요.</p>
+      <p>2011년에는 뉴사우스 출판사가 인종 비하어를 ‘노예’라는 말로 바꾼 개정판을 내놓아 또 한 번 논쟁을 불러일으켰어요. 편집자 앨런 그리븐은 교실에서 이 책을 계속 읽히게 하려는 선택이라고 설명했지만, “아이들이 허크 같은 아이가 왜 그런 말을 쓸 수 있는지 물어보게 하는 것이 낫다”는 비판도 나왔지요. 2024년에는 퍼시벌 에버렛이 짐의 시점에서 이 이야기를 다시 쓴 소설 《제임스》를 발표했고, 이 작품은 퓰리처상을 받았어요. 같은 해 이 책을 새롭게 읽는 또 하나의 방식이 생긴 것이지요.</p>
+
+      <h2 id="sec-15">원작과 각색 — 영화, 뮤지컬, 그리고 《제임스》</h2>
+      <p>《허클베리 핀의 모험》은 발표된 지 얼마 안 되어부터 무대와 화면으로 옮겨졌어요. 20세기 초반의 무성영화를 거쳐, 1939년 MGM의 《허클베리 핀》(리처드 소프 연출, 미키 루니 주연)이 대표적인 고전 영화로 남았지요. 1960년에는 마이클 커티즈가 연출하고 에디 하지스와 아치 무어가 주연한 영화가 나왔고, 1975년에는 론 하워드가 허크를 연기한 ABC 방송 영화가 방영되었어요.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>《허클베리 핀의 모험》 주요 각색 작품</caption>
+          <thead>
+            <tr><th scope="col">연도</th><th scope="col">매체</th><th scope="col">제목 · 만든 이</th><th scope="col">메모</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1939</td><td>영화</td><td>《허클베리 핀》 — MGM, 리처드 소프 연출</td><td>미키 루니가 허크를 연기한 고전 영화판.</td></tr>
+            <tr><td>1960</td><td>영화</td><td>《허클베리 핀의 모험》 — 마이클 커티즈 연출</td><td>에디 하지스, 아치 무어 출연.</td></tr>
+            <tr><td>1975</td><td>TV 영화</td><td>《허클베리 핀》 — ABC</td><td>론 하워드가 허크를 연기했어요.</td></tr>
+            <tr><td>1976</td><td>TV 애니메이션</td><td>《허클베리 노 보켄》 — 일본, 26화</td><td>일본에서 제작된 TV 애니메이션 시리즈.</td></tr>
+            <tr><td>1979</td><td>TV 드라마</td><td>《허클베리 핀과 그의 친구들》</td><td>이언 트레이시 주연의 캐나다 드라마 시리즈.</td></tr>
+            <tr><td>1985</td><td>뮤지컬</td><td>《빅 리버》 — 로저 밀러 작곡</td><td>브로드웨이 뮤지컬. 로저 밀러의 음악으로 큰 인기를 얻었지요.</td></tr>
+            <tr><td>1993</td><td>영화</td><td>《허클베리 핀의 모험》 — 월트 디즈니</td><td>일라이저 우드, 코트니 B. 밴스 출연.</td></tr>
+            <tr><td>2012</td><td>영화</td><td>《허클베리 핀의 모험》 — 독일</td><td>헤르미네 훈트게부르트 연출, 레온 자이델 주연.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>각색을 볼 때 가장 큰 변화는 ‘짐’의 비중이에요. 1960년대까지의 영화는 허크의 모험담에 초점을 맞추고 짐을 조연으로 두는 경우가 많았지요. 반면 1993년 디즈니판은 허크와 짐의 우정을 더 전면에 내세웠고, 2024년의 소설 《제임스》는 아예 짐을 주인공으로 삼아 이야기 전체를 다시 써요. 같은 이야기를 누구의 시점에서 보느냐에 따라 전혀 다른 책이 된다는 것은, 이 소설이 아직도 열려 있는 텍스트라는 증거예요.</p>
+      <p>속편과 재해석도 많아요. 마크 트웨인 자신이 《톰 소여의 모험》의 후속으로 《톰 소여 해외로 가다》(1894)와 《톰 소여 탐정》(1896)을 썼고, 후대에는 《허클베리 핀의 모험》을 이어 쓰는 소설들—그레그 매슈스의 《허클베리 핀의 더 많은 모험》(1983), 낸시 롤스의 《나의 짐》(2005), 존 클린치의 《핀》(2007), 로버트 쿠버의 《허크 아웃 웨스트》(2017)—이 꾸준히 나왔어요. 원작을 고쳐 쓰는 일 자체가 이 소설의 영향력을 보여 주지요.</p>
+
+      <h2 id="sec-16">처음 펼치는 독자를 위한 실전 안내</h2>
+      <p>《허클베리 핀의 모험》은 43장이지만, 모든 장을 같은 무게로 읽을 필요는 없어요. 처음에는 아래 네 묶음으로 나누어 읽길 권해요.</p>
+      <ol class="steps">
+        <li><strong>1~11장</strong>: 과부의 집에서 탈출해 잭슨스 섬에서 짐을 만나기까지. 허크가 어떤 소년인지, 왜 도망치는지가 모두 나와요.</li>
+        <li><strong>12~18장</strong>: 난파선과 안개, 그레인저퍼드가의 원한. 강 위의 모험담이 가장 재미있는 구간이에요.</li>
+        <li><strong>19~31장</strong>: ‘왕’과 ‘공작’의 사기극, 그리고 “지옥에 가겠어”의 절정. 이 책의 주제가 가장 선명해지는 구간이에요.</li>
+        <li><strong>32~43장</strong>: 펠프스 농장과 톰의 작전, 그리고 마지막 문장. 이 부분은 호불호가 갈리니, 독자마다 해석이 다를 수 있다는 점을 기억하며 읽으면 좋아요.</li>
+      </ol>
+      <div class="table-scroll">
+        <table>
+          <caption>처음 읽을 때 알아 두면 좋은 주요 용어</caption>
+          <thead>
+            <tr><th scope="col">용어</th><th scope="col">원어</th><th scope="col">뜻</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>시빌라이즈</td><td>sivilize</td><td>허크가 ‘civilize(문명화하다)’를 자기 식으로 적은 말. 문명의 규율을 뜻해요.</td></tr>
+            <tr><td>세인트피터스버그</td><td>St. Petersburg</td><td>허니발을 모델로 한 허크의 고향 마을.</td></tr>
+            <tr><td>잭슨스 섬</td><td>Jackson’s Island</td><td>허크가 탈출 후 숨은 미시시피 강 한가운데의 섬.</td></tr>
+            <tr><td>카이로</td><td>Cairo</td><td>일리노이 주 남단, 오하이오 강이 미시시피 강에 합류하는 지점. 자유주로 가는 길목.</td></tr>
+            <tr><td>뗏목</td><td>raft</td><td>허크와 짐이 강을 내려가는 배. 이 소설에서 자유의 상징.</td></tr>
+            <tr><td>왕과 공작</td><td>the King and the Duke</td><td>뗏목에 올라탄 두 사기꾼. 강가 마을을 돌며 사기를 치지요.</td></tr>
+            <tr><td>테리토리</td><td>Territory</td><td>미국의 주로 편입되지 않은 영토. 작품 해설에서는 인디언 테리토리(오늘날 오클라호마 일대)로 봐요. 허크가 마지막에 향하는 곳이지요.</td></tr>
+            <tr><td>인종 비하어</td><td>N-word</td><td>원문에 반복해 나오는 노예제 시대의 비하 표현. 이 글에서는 줄임표로 처리했어요.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>원문은 프로젝트 구텐베르크 #76 전자본으로 무료로 읽을 수 있고, 삽화가 실린 판본은 구텐베르크의 ‘이미지 포함 HTML’로도 볼 수 있어요. 한국어로 읽으려면 민음사 세계문학전집 6(김욱동 옮김)이나 펭귄클래식 84(백낙승 옮김)를 권해요. 민음사 판은 1990년대에 발견된 원고를 반영한 ‘완전판’을 대본으로 삼았다고 밝히고 있으며, 펭귄클래식 판은 미국 초판본 계열의 원문을 따르지요.</p>
+
+      <h2 id="sec-17">판본 안내 — 영문판과 국내 번역본 비교</h2>
+      <p>이 글의 영문 인용은 모두 프로젝트 구텐베르크 #76 전자본을 따랐어요. 이 전자본은 E. W. 케블의 삽화를 포함한 판본으로, 권두에 ‘주의’와 ‘해설’이 실려 있지요. 판본을 고를 때 참고할 만한 것을 정리했어요.</p>
+      <div class="table-scroll">
+        <table>
+          <caption>《허클베리 핀의 모험》 주요 판본</caption>
+          <thead>
+            <tr><th scope="col">판본</th><th scope="col">연도·출판</th><th scope="col">특징</th><th scope="col">확인 경로</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>영국·캐나다 초판</td><td>1884-12-10, 채토 &amp; 윈더스 / 도슨 브러더스</td><td>미국판보다 먼저 나온 판본. 케블의 삽화 수록.</td><td>마크 트웨인 프로젝트 편집 노트</td></tr>
+            <tr><td>미국 초판</td><td>1885-02-18, 찰스 L. 웹스터 &amp; 컴퍼니</td><td>첫 인쇄 30,000부. 283쪽 삽화 변조 사건으로 판을 새로 만들었어요.</td><td>마크 트웨인 프로젝트 편집 노트</td></tr>
+            <tr><td>무료 전자본</td><td>Project Gutenberg #76</td><td>이 글의 영문 인용 출처예요. 케블 삽화를 포함한 HTML 판도 있지요.</td><td>gutenberg.org/ebooks/76</td></tr>
+            <tr><td>교정 전자본</td><td>Standard Ebooks</td><td>조판·교정을 거친 무료 전자본.</td><td>standardebooks.org</td></tr>
+            <tr><td>연구용 판본</td><td>마크 트웨인 프로젝트(캘리포니아 대학교 출판부, 2003)</td><td>원고 이본과 주석, 어휘 해설을 함께 실은 학술 판본.</td><td>marktwainproject.org</td></tr>
+            <tr><td>한국어판 ①</td><td>민음사 세계문학전집 6, 1998-08-05</td><td>김욱동 옮김. 672쪽, ISBN 9788937460067. 1996년 랜덤하우스 ‘유일 완전판’을 대본으로 삼았다고 밝힘.</td><td>민음사 공식 페이지·교보문고·알라딘</td></tr>
+            <tr><td>한국어판 ②</td><td>펭귄클래식 84, 2010-07-23</td><td>백낙승 옮김. 460쪽, ISBN 9788901110189. 미국 초판본 계열 원문을 따름.</td><td>알라딘(품절 확인 2025-03-26)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>국내에 다른 판본이 더 있을 수 있으나, 서지(역자·쪽수·ISBN)가 확인된 것은 위 두 종이에요. 확인하지 못한 판본의 역자나 ISBN은 짐작해 적지 않았어요. 판본을 고를 때는 ‘해설’에서 밝힌 방언 구분이 살아 있는지, 케블의 삽화가 실려 있는지를 먼저 보면 실수가 적어요.</p>
+
+      <h2 id="sec-18">독후감·토론 논제 — 다섯 질문과 작성 팁</h2>
+      <p>《허클베리 핀의 모험》은 논제를 만들기 좋은 소설이에요. 장면 하나를 고르고 “이 장면에서 허크는 무엇을 배웠는가”를 물으면 곧 글이 되지요.</p>
+      <ol class="steps">
+        <li><strong>허크의 양심은 누구의 양심인가.</strong> “지옥에 가겠다”는 말은 왜 그렇게 오래 인용되는가. 그가 어긴 것은 법인가, 도덕인가.</li>
+        <li><strong>짐은 어디까지 주인공인가.</strong> 짐의 말과 행동이 허크의 성장에 어떤 역할을 하는지, 그리고 마지막에 그가 ‘구출되는 존재’로 남는 것은 어떤 문제인지 생각해 보라.</li>
+        <li><strong>‘시빌라이즈’란 무엇인가.</strong> 과부의 집, 학교, 펠프스 농장은 허크에게 무엇을 가르치려 했는가.</li>
+        <li><strong>강은 자유인가.</strong> 뗏목 위의 자유와 안개·난파선·사기꾼을 함께 놓고 강의 의미를 평가하라.</li>
+        <li><strong>이 책은 오늘 학교에서 읽혀야 하는가.</strong> 인종 비하어 문제와 2011년 개정판, 2024년 《제임스》를 함께 다뤄 보라.</li>
+      </ol>
+      <h3>독후감 작성 팁</h3>
+      <ul class="key-list">
+        <li><strong>장 번호를 붙여 인용하라.</strong> “제31장에서 허크가 편지를 찢는 장면에서 …”처럼 위치를 밝히면 글이 구체해지고 인용의 신뢰도도 올라가요.</li>
+        <li><strong>장면 하나를 끝까지 따라가라.</strong> 안개의 사과, “지옥에 가겠다”, 마지막 ‘테리토리’ 같은 장면 가운데 하나를 골라 풍경·대화·감정을 차례로 적으면 글이 흩어지지 않아요.</li>
+        <li><strong>두 인물을 맞세워라.</strong> 허크와 톰, 허크와 파 핀, 짐과 ‘왕’을 비교하면 인물 파악이 훨씬 선명해져요.</li>
+        <li><strong>오늘의 사례를 하나 붙여라.</strong> ‘양심과 법이 충돌하는’ 오늘의 사건 하나를 붙이면 논제가 살아나요.</li>
+        <li><strong>결론은 단정 대신 질문으로.</strong> 트웨인은 허크가 어디로 갔는지 말하지 않아요. “허크는 지금 어디로 갔는가”로 끝내면 이 책에 어울려요.</li>
+      </ul>
+      <p>분량은 2,000자 안팎이면 충분해요. 도입에서 책을 한 문장으로 소개하고, 본문에서 장면 하나와 오늘의 사례를 맞세우고, 마지막에 남은 질문을 적는 구성이 가장 안정적이에요.</p>
+
+      <h2 id="sec-19">자주 묻는 질문</h2>
+<div class="faq">
+        <details><summary>《허클베리 핀의 모험》은 어떤 책인가요?</summary><p>미주리 주의 소년 허클베리 핀이 도망친 노예 짐과 함께 미시시피 강의 뗏목을 타고 내려가며 겪는 모험을, 허크 자신이 1인칭으로 들려주는 소설이에요. 1884년 영국에서, 1885년 미국에서 출간되었지요.</p></details>
+        <details><summary>《톰 소여의 모험》을 먼저 읽어야 하나요?</summary><p>꼭 그럴 필요는 없어요. 다만 허크는 《톰 소여의 모험》의 속편 격으로 쓰였고, 톰 소여와 허크의 관계를 알고 읽으면 후반부의 ‘작전’ 장면이 더 잘 이해되지요. 첫 문장에서도 《톰 소여의 모험》을 언급하지요.</p></details>
+        <details><summary>‘마크 트웨인’은 무슨 뜻인가요?</summary><p>미시시피 강의 뱃사람이 물의 깊이를 잴 때 외치던 말로, 두 길(열두 피트)의 깊이를 뜻해요. 작가 새뮤얼 클레먼스가 키잡이 시절에 얻은 필명이지요.</p></details>
+        <details><summary>‘허클베리’는 무슨 뜻인가요?</summary><p>미국 남부에 자생하는 베리(월귤과 비슷한 야생 열매)의 이름이에요. 작가가 작은 시골 소년에게 어울리는 이름으로 골랐고, ‘허크’는 그 줄임말이지요.</p></details>
+        <details><summary>왜 금서가 되었나요?</summary><p>1885년 콩코드 공립도서관이 거친 말버릇과 예의 없는 주인공을 이유로 서가에서 뺐어요. 이후에도 인종 비하어가 반복된다는 이유로 여러 학교에서 문제가 되었고, 1990년대에는 미국도서관협회의 ‘가장 자주 이의가 제기된 책’ 다섯 손가락 안에 들었지요.</p></details>
+        <details><summary>결말은 왜 논란이 되나요?</summary><p>후반부에서 톰 소여가 짐의 탈출을 위해 과장된 작전을 벌이는 부분이 원작의 힘을 떨어뜨린다는 비판이 있어요. 어니스트 헤밍웨이는 “짐이 팔려 간 뒤부터는 읽지 않는 편이 낫다”고까지 말했지요. 반면 랠프 엘리슨은 그 부분이야말로 소설의 구조적·상징적 핵심이라고 옹호했어요.</p></details>
+        <details><summary>국내 번역본은 무엇을 고르면 좋나요?</summary><p>민음사 세계문학전집 6(김욱동 옮김, 1998)과 펭귄클래식 84(백낙승 옮김, 2010)가 있어요. 민음사 판은 1996년 랜덤하우스의 ‘유일 완전판’을 대본으로 삼았다고 밝히고 있고, 펭귄클래식 판은 미국 초판본 계열의 원문을 따르지요. 펭귄클래식 판은 현재 온라인 서점에서 품절로 안내되어 있어요.</p></details>
+        <details><summary>속편이 있나요?</summary><p>마크 트웨인 자신이 《톰 소여 해외로 가다》(1894)와 《톰 소여 탐정》(1896)을 썼고, 두 책의 화자도 허크예요. 후대에는 퍼시벌 에버렛의 《제임스》(2024)처럼 짐의 시점에서 이야기를 다시 쓴 작품도 있지요.</p></details>
+      </div>
+
+      <h2 id="sec-20">출처 및 더 읽을거리</h2>
+      <ol class="sources">
+        <li><a href="https://www.gutenberg.org/ebooks/76">Project Gutenberg — Adventures of Huckleberry Finn (eBook #76)</a></li>
+        <li><a href="https://www.gutenberg.org/cache/epub/76/pg76.txt">Project Gutenberg — Adventures of Huckleberry Finn 전문 텍스트(#76, UTF-8)</a></li>
+        <li><a href="https://www.gutenberg.org/cache/epub/76/pg76-images.html">Project Gutenberg — Adventures of Huckleberry Finn 삽화 포함 HTML(#76)</a></li>
+        <li><a href="https://en.wikisource.org/wiki/Adventures_of_Huckleberry_Finn">Wikisource — Adventures of Huckleberry Finn</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Adventures_of_Huckleberry_Finn">Wikipedia — Adventures of Huckleberry Finn</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Mark_Twain">Wikipedia — Mark Twain</a></li>
+        <li><a href="https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn">Standard Ebooks — Adventures of Huckleberry Finn</a></li>
+        <li><a href="https://www.marktwainproject.org/writings/huck-finn/editorial_matter/back_matter/huck-finn-edition-introduction/">Mark Twain Project — Adventures of Huckleberry Finn 편집 노트(초판 간행 경위)</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Mark_Twain_by_AF_Bradley.jpg">Wikimedia Commons — File:Mark Twain by AF Bradley.jpg (1907년 초상 사진, 미국 퍼블릭 도메인)</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:E._W._Kemble_-_Adventures_of_Huckleberry_Finn_Cover.jpg">Wikimedia Commons — File:E. W. Kemble - Adventures of Huckleberry Finn Cover.jpg (1885년 초판 표지, 퍼블릭 도메인)</a></li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Huck_and_jim_on_raft.jpg">Wikimedia Commons — File:Huck and jim on raft.jpg (케블 삽화, 1884, 퍼블릭 도메인)</a></li>
+        <li><a href="https://minumsa.minumsa.com/book/1676/">민음사 — 《허클베리 핀의 모험》, 김욱동 옮김, 세계문학전집 6 (1998)</a></li>
+        <li><a href="https://product.kyobobook.co.kr/detail/S000000620143">교보문고 — 《허클베리 핀의 모험》, 김욱동 옮김, 민음사</a></li>
+        <li><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=169092">알라딘 — 《허클베리 핀의 모험》, 김욱동 옮김, 민음사 (1998)</a></li>
+        <li><a href="https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=7449373">알라딘 — 《허클베리 핀의 모험》, 백낙승 옮김, 펭귄클래식 84 (2010)</a></li>
+        <li><a href="https://www.americanheritage.com/one-hundred-years-huck-finn">American Heritage — One Hundred Years of Huck Finn (1984)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/James_(novel)">Wikipedia — James (novel)</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Big_River_(musical)">Wikipedia — Big River (musical)</a></li>
+      </ol>
+
+
+      <footer class="article-footer">
+        <p>이 글은 《Hidden Tomes》 에디토리얼이에요. 인용한 영문 원문은 프로젝트 구텐베르크 전자본(#76)을 따랐고, 한국어 옮김은 이 글을 위해 새로 했어요. 본문에 수록한 퍼블릭 도메인 도판(1907년 마크 트웨인 초상 사진, 1885년 미국 초판 표지, 1884년 E. W. 케블의 앞 그림)은 Wikimedia Commons와 프로젝트 구텐베르크에서 내려받았으며, 표지 디자인은 케블의 삽화를 바탕으로 새로 조판했어요.</p>
+      </footer>
+  
+</div>
