@@ -48,7 +48,8 @@
 ### 2027-01-02 20:30 추가 — 최신 영상·글 `GM51` (`#gm51`) 겨울밤 난방 탄소전기매트 10종
 - `#recent-channels` 안 `#gm50` 뒤에 **`#gm51` 겨울밤 난방 탄소전기매트 10종**(`data-rc="gm51"` · 커버 `assets/recent/gm51.webp` 480×600 · 실사 커버) 블록 추가. 카드 앵커 `#gm51-1`~`#gm51-4`, data-qs-tag `GM51` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **21편 · 92선**, 통합 검색 **181선**).
   - GM51(기준일 2026.12.31 · 한국소비자원 비교공감 제2025-22호): 01 [전자파없는 26년형] 한일의료기 탄소매트 국산 프리볼트 110v 220v 겸용 워셔블 절전형 전기요, 더블(135x180), 네이비(48,900원) → `https://link.coupang.com/re/AFFSDP?lptag=AF1108222&pageKey=8295617913&subid=dailyhub2040` · 02 오염방지 방수 온수매트커버 전기장판커버 싱글/슈퍼싱글/퀸, 화이트(26,800원) → `…pageKey=7719234473&subid=dailyhub2040` · 03 아날로그 타이머 콘센트 선풍기형 3시간이내제어 SJP-D3H 국산(17,000원) → `…pageKey=8316805878&subid=dailyhub2040` · 04 퍼투 MANTU 사계절용 밀크 벨벳 극세사 담요(14,790원) → `…pageKey=9086255080&subid=dailyhub2040`
-- 원본: `0-0-2040-gm51-52-v5.zip` (부하2 납품 · §5 3R 99.5 PASS) 중 `reel-01-carbon-mat`(GM51) 1편. 채널 공개 기록 `work/gm51-v5-publish-2027-01-02.md`. 패치 `work/2040-gm51-hub-patch/patch_hub_gm51.py`.
+- 채널 공개(GM51 · 2027-01-02 20:27~20:38 KST · 실사 릴스 v5): 유튜브 쇼츠 `Wuk_81LJJXE` · 인스타 릴스 `DhsRjkHzunf` · 틱톡 `7726172349220850945` · 스레드 `DhsSPt0gC5r`(첫 답글 고정 `DhsSYzLE9pt`) — 발행 기록 `work/gm51-v5-publish-2027-01-02.md`.
+- 원본: `0-0-2040-gm51-52-v5.zip` (부하2 납품 · §5 3R 99.5 PASS) 중 `reel-01-carbon-mat`(GM51) 1편. 패치 `work/2040-gm51-hub-patch/patch_hub_gm51.py` · `patch_hub_gm51_channels.py`.
 
 ### 2027-01-02 15:55 추가 — 최신 영상·글 `GM46` (`#gm46`) + `#gm49`·`#gm50` 딥링크 `subid=dailyhub2040` 패치
 - `#recent-channels` 안 `#gm45` 뒤에 **`#gm46` 연말 집 안 점검 건전지 14종**(`data-rc="gm46"` · 커버 `assets/recent/gm46.webp` 480×600 · 실사 커버) 블록 추가. 카드 앵커 `#gm46-1`~`#gm46-4`, data-qs-tag `GM46` → 통합 검색 인덱스에 자동 포함(최근 영상·글 **20편 · 88선**, 통합 검색 **177선**).
